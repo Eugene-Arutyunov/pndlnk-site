@@ -442,10 +442,23 @@
 .case-inappstory .case-company-attrs .promo-table tbody th {
   width: 11em;
   padding: 0.5em 1em 0.8em 0;
-  border-bottom: none;
+  border-bottom: 1px solid var(--ids__border);
   vertical-align: top;
   text-align: left;
   font-weight: 600;
+}
+
+.case-inappstory .case-company-attrs .promo-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.case-inappstory .case-company-attrs .promo-table tbody td ul {
+  margin: 0;
+  padding-left: 1.15em;
+}
+
+.case-inappstory .case-company-attrs .promo-table tbody td li + li {
+  margin-top: 0.35em;
 }
 
 .case-inappstory .case-logics {
@@ -491,15 +504,15 @@
 .case-inappstory .case-logics__figure svg {
   display: block;
   width: 100%;
-  height: 2.8em;
+  height: 4.2em;
 }
 
 .case-inappstory .case-logics__text {
   margin: 0;
-  font-family: var(--hand);
-  font-size: 0.8em;
-  line-height: 1.15;
-  color: var(--ids__ink);
+  font-family: var(--mono);
+  font-size: 0.75em;
+  line-height: 1.25;
+  color: color-mix(in srgb, var(--ids__text) 55%, transparent);
 }
 
 .case-inappstory .case-logics__cell.is-muted {
@@ -624,6 +637,33 @@
 /* Цитата — просто крупная, без псевдокурсива; кегль — ступень p.loud */
 .case-page blockquote {
   font-size: 1.5em;
+}
+
+.case-page blockquote.case-quote-attribution {
+  position: relative;
+  padding-bottom: 2.2em;
+}
+
+.case-page .case-quote-attribution__author {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0;
+  font-size: 0.45em;
+  line-height: 1.2;
+  font-style: normal;
+  color: color-mix(in srgb, var(--ids__text) 70%, transparent);
+}
+
+.case-page .case-quote-attribution__photo {
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .case-page .case-ssp-cjm {
@@ -810,6 +850,146 @@
 .ids__wrapper.case-page:not(.L) .case-video-featured--text {
   width: 100%;
   max-width: none;
+}
+
+.ids__wrapper.case-page:not(.L) .case-narrative-frame {
+  width: 128%;
+  max-width: none;
+}
+
+.case-page .case-narrative-frame {
+  border: 1px solid var(--ids__border);
+  border-radius: 0.15em;
+  background: color-mix(in srgb, var(--ids__surface) 30%, transparent);
+  font-family: inherit;
+  font-size: 1em;
+  padding: 1em 0 1.2em;
+}
+
+.case-page .case-narrative-frame__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 1.75rem 0;
+  table-layout: fixed;
+}
+
+.case-page .case-narrative-frame__table td {
+  vertical-align: top;
+  padding: 0;
+  border: none;
+}
+
+.case-page .case-narrative-frame__table tr + tr.case-narrative-frame__pair td {
+  padding-top: 0.65rem;
+}
+
+.case-page .case-narrative-frame__table tr + tr.case-narrative-frame__heading td {
+  padding-top: 1.35rem;
+}
+
+.case-page .case-narrative-frame__table tr.case-narrative-frame__heading + tr.case-narrative-frame__pair td {
+  padding-top: 1.5rem;
+}
+
+.case-page .case-narrative-frame__args {
+  width: 30%;
+  padding-right: 0;
+  font-family: var(--mono);
+  font-size: 0.75em;
+  font-weight: 400;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--ids__text) 72%, transparent);
+}
+
+.case-page .case-narrative-frame__args p {
+  margin: 0;
+}
+
+.case-page .case-narrative-frame__heading .case-narrative-frame__args > p {
+  font-weight: 700;
+}
+
+.case-page .case-narrative-frame__args .case-narrative-frame__template {
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.case-page .case-narrative-frame__text {
+  width: 70%;
+  font-size: 1.35em;
+  line-height: 1.35;
+}
+
+.case-page .case-narrative-frame__text p {
+  margin: 0;
+}
+
+.case-page .case-narrative-frame__text p + p {
+  margin-top: 0.85em;
+}
+
+.case-page .case-narrative-frame__text ul {
+  margin: 0.85em 0 0;
+  padding-left: 1.2em;
+}
+
+.case-page .case-narrative-frame__text li + li {
+  margin-top: 0.35em;
+}
+
+.case-page .case-narrative-frame__text strong {
+  font-weight: inherit;
+}
+
+.case-page .case-narrative-frame__lead {
+  font-weight: 400;
+  font-size: 1.1em;
+  line-height: 1.25;
+}
+
+.case-page .case-narrative-frame__cta {
+  margin-top: 1.25em;
+}
+
+.case-page .case-narrative-frame__cta .lets-talk-button {
+  font-size: 1em;
+}
+
+@media (width < 768px) {
+  .ids__wrapper.case-page:not(.L) .case-narrative-frame {
+    width: 100%;
+  }
+
+  .case-page .case-narrative-frame__table,
+  .case-page .case-narrative-frame__table tbody,
+  .case-page .case-narrative-frame__table tr,
+  .case-page .case-narrative-frame__table td {
+    display: block;
+    width: 100%;
+  }
+
+  .case-page .case-narrative-frame__args {
+    padding-right: 0;
+    padding-bottom: 0.45em;
+    font-size: 0.8em;
+  }
+
+  .case-page .case-narrative-frame__table tr + tr td {
+    padding-top: 0;
+  }
+
+  .case-page .case-narrative-frame__table tr + tr.case-narrative-frame__pair {
+    margin-top: 0.65em;
+  }
+
+  .case-page .case-narrative-frame__table tr + tr.case-narrative-frame__heading {
+    margin-top: 1.25em;
+  }
+
+  .case-page .case-narrative-frame__table tr.case-narrative-frame__heading + tr.case-narrative-frame__pair {
+    margin-top: 1.5em;
+  }
 }
 
 /* Сноски чуть правее края текста/таблиц — небольшой зазор */
