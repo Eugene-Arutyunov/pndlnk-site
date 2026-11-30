@@ -851,143 +851,86 @@
   max-width: none;
 }
 
-.ids__wrapper.case-page:not(.L) .case-narrative-frame {
+/* Таблица мастер-нарратива: слева шаблон фразы, справа готовый текст.
+   Обычная promo-table (плашка, моно, тонкие линейки, см. dkcp-page.css);
+   шире текстовой колонки. Исключение одно — правая колонка: это сам
+   нарратив, он набран текстовым шрифтом и крупно */
+.ids__wrapper.case-page:not(.L) .promo-table-container.case-narrative-table {
   width: 128%;
   max-width: none;
-}
 
-.case-page .case-narrative-frame {
-  border: 1px solid var(--ids__border);
-  border-radius: 0.15em;
-  background: color-mix(in srgb, var(--ids__surface) 30%, transparent);
-  font-family: inherit;
-  font-size: 1em;
-  padding: 1em 0 1.2em;
-}
-
-.case-page .case-narrative-frame__table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 1.75rem 0;
-  table-layout: fixed;
-}
-
-.case-page .case-narrative-frame__table td {
-  vertical-align: top;
-  padding: 0;
-  border: none;
-}
-
-.case-page .case-narrative-frame__table tr + tr.case-narrative-frame__pair td {
-  padding-top: 0.65rem;
-}
-
-.case-page .case-narrative-frame__table tr + tr.case-narrative-frame__heading td {
-  padding-top: 1.35rem;
-}
-
-.case-page .case-narrative-frame__table tr.case-narrative-frame__heading + tr.case-narrative-frame__pair td {
-  padding-top: 1.5rem;
-}
-
-.case-page .case-narrative-frame__args {
-  width: 30%;
-  padding-right: 0;
-  font-family: var(--mono);
-  font-size: 0.75em;
-  font-weight: 400;
-  line-height: 1.35;
-  color: color-mix(in srgb, var(--ids__text) 72%, transparent);
-}
-
-.case-page .case-narrative-frame__args p {
-  margin: 0;
-}
-
-.case-page .case-narrative-frame__heading .case-narrative-frame__args > p {
-  font-weight: 700;
-}
-
-.case-page .case-narrative-frame__args .case-narrative-frame__template {
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.case-page .case-narrative-frame__text {
-  width: 70%;
-  font-size: 1.35em;
-  line-height: 1.35;
-}
-
-.case-page .case-narrative-frame__text p {
-  margin: 0;
-}
-
-.case-page .case-narrative-frame__text p + p {
-  margin-top: 0.85em;
-}
-
-.case-page .case-narrative-frame__text ul {
-  margin: 0.85em 0 0;
-  padding-left: 1.2em;
-}
-
-.case-page .case-narrative-frame__text li + li {
-  margin-top: 0.35em;
-}
-
-.case-page .case-narrative-frame__text strong {
-  font-weight: inherit;
-}
-
-.case-page .case-narrative-frame__lead {
-  font-weight: 400;
-  font-size: 1.1em;
-  line-height: 1.25;
-}
-
-.case-page .case-narrative-frame__cta {
-  margin-top: 1.25em;
-}
-
-.case-page .case-narrative-frame__cta .lets-talk-button {
-  font-size: 1em;
-}
-
-@media (width < 768px) {
-  .ids__wrapper.case-page:not(.L) .case-narrative-frame {
+  @media (width < 768px) {
     width: 100%;
   }
+}
 
-  .case-page .case-narrative-frame__table,
-  .case-page .case-narrative-frame__table tbody,
-  .case-page .case-narrative-frame__table tr,
-  .case-page .case-narrative-frame__table td {
-    display: block;
-    width: 100%;
+.case-page .promo-table-container.case-narrative-table {
+  & .promo-table {
+    table-layout: fixed;
   }
 
-  .case-page .case-narrative-frame__args {
+  /* Паддинги в rem: в колонках разный кегль, em-паддинги дали бы разную
+     высоту. Выравнивание по базовой линии первой строки — мелкий шаблон
+     и крупный текст стоят на одной строке */
+  & .promo-table > tbody > tr > td {
+    padding: 0.6rem 1rem 0.7rem 0;
+    vertical-align: baseline;
+  }
+
+  /* Ширину колонок задаёт colgroup: первая строка таблицы — заголовок
+     группы во всю ширину, по ней фиксированная раскладка её не узнает */
+  & .case-narrative-table__col-template {
+    width: 30%;
+  }
+
+  & .case-narrative-table__text {
     padding-right: 0;
-    padding-bottom: 0.45em;
-    font-size: 0.8em;
+    font-family: var(--gothic);
+    /* 1.35 кегля основного текста (кегль плашки — 0.75em) */
+    font-size: 1.8em;
+    line-height: 1.35;
   }
 
-  .case-page .case-narrative-frame__table tr + tr td {
+  & .promo-table td p {
+    margin: 0;
+  }
+
+  & .case-narrative-table__text p + p {
+    margin-top: 0.6em;
+  }
+
+  /* Заголовок группы — название аргумента: строка во всю ширину,
+     линейка как у шапки таблицы */
+  & .promo-table > tbody > tr.case-narrative-table__group > th {
+    padding: 1.5rem 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--ids__border);
+    font-weight: 700;
+  }
+
+  & .promo-table > tbody > tr.case-narrative-table__group:first-child > th {
     padding-top: 0;
   }
 
-  .case-page .case-narrative-frame__table tr + tr.case-narrative-frame__pair {
-    margin-top: 0.65em;
-  }
+  /* На мобиле колонки встают друг под друга: шаблон, под ним текст;
+     линейка — под парой */
+  @media (width < 768px) {
+    & .promo-table,
+    & .promo-table > tbody,
+    & .promo-table > tbody > tr,
+    & .promo-table > tbody > tr > td,
+    & .promo-table > tbody > tr > th {
+      display: block;
+      width: 100%;
+    }
 
-  .case-page .case-narrative-frame__table tr + tr.case-narrative-frame__heading {
-    margin-top: 1.25em;
-  }
+    & .promo-table > tbody > tr > td.case-narrative-table__template {
+      padding-bottom: 0.2rem;
+      border-bottom: none;
+    }
 
-  .case-page .case-narrative-frame__table tr.case-narrative-frame__heading + tr.case-narrative-frame__pair {
-    margin-top: 1.5em;
+    & .promo-table > tbody > tr > td.case-narrative-table__text {
+      padding-top: 0;
+    }
   }
 }
 
