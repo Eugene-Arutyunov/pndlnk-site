@@ -56,21 +56,27 @@ export class LogicsRenderer extends BaseRenderer {
       this.getColorFromCSS(this.config.backgroundColor, this.config.surfaceAlpha) ||
       `rgba(255, 255, 255, ${this.config.surfaceAlpha})`;
 
-    const arrows = model.getArrows(time);
+    const { arrows, ripples } = model.getState(time);
+    const drawRipples = layer =>
+      ripples.filter(r => r.layer === layer).forEach(r => this.drawRipple(r, model, accent));
 
     // От дальнего к ближнему: дальняя стенка рукава, задние половины колец,
     // стрелки внутри, ближняя стенка, затем всё, что перед ней
+    this.drawDots(model.dots.filter(d => d.layer !== 'front'), accent);
     this.fillPolygons(model.wallBack, surface);
     this.strokeSegments(model.ringsBack, ink, this.config.lineWidth);
     arrows.forEach(arrow => this.drawArrow(arrow, 'back', accent));
+    drawRipples('back');
 
     this.fillPolygons(model.veil, surface);
+    drawRipples('surface');
     this.strokePolygons(model.outline, ink, this.config.lineWidth);
 
     this.strokeSegments(model.ringsFront, ink, this.config.lineWidth);
     arrows.forEach(arrow => this.drawArrow(arrow, 'front', accent));
+    drawRipples('front');
 
-    this.drawDots(model.dots, accent);
+    this.drawDots(model.dots.filter(d => d.layer === 'front'), accent);
   }
 
   strokeSegments(segments, color, width) {
@@ -121,6 +127,36 @@ export class LogicsRenderer extends BaseRenderer {
     });
   }
 
+  /**
+   * «Круг на воде»: окружность расходится в своей плоскости и гаснет.
+   * В проекции окружность — эллипс с полуосями e1, e2
+   */
+  drawRipple(ripple, model, color) {
+    const ctx = this.ctx;
+    const t = ripple.age;
+    const radius = model.rippleRadius * (1 - (1 - t) * (1 - t)); // быстро в начале, затухая
+    ctx.save();
+    if (model.clip) {
+      ctx.beginPath();
+      model.clip.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      ctx.closePath();
+      ctx.clip();
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = this.config.arrowWidth * 0.6;
+    ctx.globalAlpha = 1 - t;
+    ctx.beginPath();
+    for (let j = 0; j <= 48; j++) {
+      const a = (j / 48) * Math.PI * 2;
+      const x = ripple.x + (ripple.e1.x * Math.cos(a) + ripple.e2.x * Math.sin(a)) * radius;
+      const y = ripple.y + (ripple.e1.y * Math.cos(a) + ripple.e2.y * Math.sin(a)) * radius;
+      if (j) ctx.lineTo(x, y);
+      else ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
   /** Точка пути на длине s и индекс отрезка, на котором она лежит */
   pointAt(path, s) {
     const points = path.points;
@@ -137,7 +173,8 @@ export class LogicsRenderer extends BaseRenderer {
    * Древко — отрезок пути от хвоста до острия; остриё вырастает вместе
    * со стрелкой в начале и схлопывается первым в конце
    */
-  drawArrow({ path, head, length }, layer, color) {
+  drawArrow(arrow, layer, color) {
+    const { path, head, length } = arrow;
     const ctx = this.ctx;
     const points = path.points;
     const tipS = Math.min(head, path.total);
@@ -162,6 +199,7 @@ export class LogicsRenderer extends BaseRenderer {
     ctx.stroke();
 
     // Остриё: в слое того отрезка, где оно сейчас
+    if (!this.config.arrowHeads) return;
     if (points[tip.index].layer !== layer) return;
     const size = this.config.arrowWidth * 5;
     const grow = Math.min(1, head / size); // вырастает из точки

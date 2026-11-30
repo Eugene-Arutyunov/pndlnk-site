@@ -42,7 +42,13 @@ export class LogicsModel {
     this.outline = []; // замкнутые чёрные контуры (плоскость сети)
     this.dots = []; // точки сети
 
-    this.paths = []; // пути стрелок
+    this.zoom = 1; // общий масштаб сюжета
+    this.perspective = 0; // расстояние до камеры; 0 — ортогональная проекция
+    this.pan = { x: 0, y: 0 }; // сдвиг сюжета в кадре
+    this.paths = []; // пути стрелок вдоль оси рукава
+    this.rippleDuration = 0.85; // секунд живёт «круг на воде»
+    this.rippleRadius = 132;
+    this.clip = null; // многоугольник, которым обрезаются круги (плоскость сети)
     this.netArrows = [];
     this.nextSpawn = 0;
 
@@ -53,9 +59,15 @@ export class LogicsModel {
 
   /** Поворот камеры и проекция точки модели в 2D */
   project(point) {
-    let p = rotateY(point, this.camera.y);
+    const scaled = { x: point.x * this.zoom, y: point.y * this.zoom, z: point.z * this.zoom };
+    let p = rotateY(scaled, this.camera.y);
     p = rotateX(p, this.camera.x);
-    return project3DTo2D(p, { centerX: WIDTH / 2, centerY: HEIGHT / 2 });
+    if (this.perspective) {
+      // Чем дальше точка (больше z), тем она мельче и ближе к центру
+      const k = this.perspective / (this.perspective + p.z);
+      p = { x: p.x * k, y: p.y * k, z: p.z };
+    }
+    return project3DTo2D(p, { centerX: WIDTH / 2 + this.pan.x, centerY: HEIGHT / 2 + this.pan.y });
   }
 
   /* ---------- Рукав (цепочка и мастерская) ---------- */
@@ -109,9 +121,11 @@ export class LogicsModel {
 
   /**
    * Собирает рукав: кольца (передние и задние половины), силуэт поверхности
-   * и путь стрелки вдоль оси с выступами за оба конца
+   * и путь стрелки вдоль оси с выступами за оба конца: overhangIn — до входа,
+   * overhangOut — после выхода (по умолчанию — шаг колец: стрелка исчезает
+   * там, где стояло бы следующее кольцо)
    */
-  buildTube({ centerline, radius, ringCount, overhang }) {
+  buildTube({ centerline, radius, ringCount, overhangIn, overhangOut }) {
     const samples = this.sampleCenterline(centerline);
     const total = samples[samples.length - 1].s;
 
@@ -157,19 +171,33 @@ export class LogicsModel {
 
     // Путь стрелки: выступ до входа, ось, выступ после выхода.
     // Выступ, обращённый к зрителю, рисуется поверх поверхности
+    const out = overhangOut ?? total / (ringCount - 1);
     const first = samples[0];
     const last = samples[samples.length - 1];
-    const head = { x: first.x - first.tx * overhang, y: first.y - first.ty * overhang, z: 0 };
-    const tail = { x: last.x + last.tx * overhang, y: last.y + last.ty * overhang, z: 0 };
+    const head = { x: first.x - first.tx * overhangIn, y: first.y - first.ty * overhangIn, z: 0 };
+    const tail = { x: last.x + last.tx * out, y: last.y + last.ty * out, z: 0 };
     const headFront = this.project(head).z < this.project(first).z;
     const tailFront = this.project(tail).z < this.project(last).z;
 
-    const path = [];
-    path.push({ ...this.project(head), layer: headFront ? 'front' : 'back' });
-    samples.forEach(p => path.push({ ...this.project(p), layer: 'back' }));
-    path[path.length - 1].layer = tailFront ? 'front' : 'back';
-    path.push({ ...this.project(tail), layer: 'back' });
-    this.paths.push(this.measurePath(path));
+    const points = [];
+    points.push({ ...this.project(head), layer: headFront ? 'front' : 'back' });
+    samples.forEach(p => points.push({ ...this.project(p), layer: 'back' }));
+    points[points.length - 1].layer = tailFront ? 'front' : 'back';
+    points.push({ ...this.project(tail), layer: tailFront ? 'front' : 'back' });
+    const path = this.measurePath(points);
+
+    // Плоскость поперёк пути в точке, где стрелка исчезает: на ней расходится
+    // круг. e1, e2 — проекции единичных векторов этой плоскости; ими же
+    // стрелка смещается от оси
+    const end = points[points.length - 1];
+    const unitN = this.project({ x: tail.x - last.ty, y: tail.y + last.tx, z: 0 });
+    const unitB = this.project({ x: tail.x, y: tail.y, z: 1 });
+    path.plane = {
+      e1: { x: (unitN.x - end.x) / this.zoom, y: (unitN.y - end.y) / this.zoom },
+      e2: { x: (unitB.x - end.x) / this.zoom, y: (unitB.y - end.y) / this.zoom }
+    };
+    path.rippleLayer = tailFront ? 'front' : 'back';
+    this.paths.push(path);
   }
 
   /** Единый обход многоугольников: без него перекрытия в одном пути вычитаются */
@@ -192,21 +220,67 @@ export class LogicsModel {
   }
 
   buildChain() {
-    // Смотрим слева и чуть снизу: окружности — узкие эллипсы, а ось
-    // поднимается слева направо
-    this.camera = { x: rad(14), y: rad(-50) };
-    const half = 700;
+    // Смотрим справа и чуть сверху, с настоящей перспективой: дальние кольца
+    // мельче, ближние крупнее; ось поднимается слева направо, стрелки летят
+    // на зрителя
+    this.camera = { x: rad(-14), y: rad(50) };
+    this.perspective = 9000;
+    // Дальний конец длиннее ближнего: в перспективе он сжимается,
+    // и рукав встаёт по центру кадра
+    const from = -800;
+    const to = 640;
+    const radius = 170;
+    const overhangIn = 420; // стрелки рождаются поодаль от рукава, на виду
+    const overhangOut = 150;
     const centerline = [];
-    for (let x = -half; x <= half; x += 20) centerline.push({ x, y: 0 });
-    this.buildTube({ centerline, radius: 190, ringCount: 9, overhang: 300 });
+    for (let x = from; x <= to; x += 20) centerline.push({ x, y: 0 });
+    this.buildTube({ centerline, radius, ringCount: 9, overhangIn, overhangOut });
 
-    this.arrowLength = 250;
-    this.arrowSpeed = 340;
-    this.arrowGap = 420; // шаг между стрелками в потоке
+    // Опорные точки пути стрелки вдоль оси x: до входа, сам рукав, после выхода
+    const xs = [from - overhangIn];
+    for (let i = 0; i <= 12; i++) xs.push(from + ((to - from) * i) / 12);
+    xs.push(to + overhangOut);
+    this.chainXs = xs;
+    this.chainPaths = new Map(); // пути стрелок по номеру стрелки
+
+    this.arrowLength = 330;
+    this.arrowSpeed = 1000; // вдоль оси, в единицах модели
+    this.arrowGap = 400; // средний шаг между стрелками в потоке
+    this.arrowJitter = 0.7; // разброс момента появления, в долях шага
+    this.arrowSpread = radius * 0.62; // дальше от оси стрелки не летят: не у стенок
+    this.rippleRadius = 110;
+  }
+
+  /**
+   * Путь стрелки цепочки: прямая, параллельная оси, со сдвигом (dy, dz).
+   * Длина пути меряется в 3D — на экране стрелка разгоняется и растёт,
+   * приближаясь к зрителю
+   */
+  chainPath(dy, dz) {
+    const xs = this.chainXs;
+    const last = xs.length - 1;
+    const points = xs.map((x, i) => ({
+      ...this.project({ x, y: dy, z: dz }),
+      s: x - xs[0],
+      // Выступ за ближним торцом — перед стенкой рукава
+      layer: i >= last - 1 ? 'front' : 'back'
+    }));
+    const end = points[last];
+    const unitN = this.project({ x: xs[last], y: dy + 1, z: dz });
+    const unitB = this.project({ x: xs[last], y: dy, z: dz + 1 });
+    return {
+      points,
+      total: end.s,
+      plane: {
+        e1: { x: unitN.x - end.x, y: unitN.y - end.y },
+        e2: { x: unitB.x - end.x, y: unitB.y - end.y }
+      }
+    };
   }
 
   buildShop() {
     this.camera = { x: rad(-24), y: rad(-30) };
+    this.zoom = 1.1;
     // Прямые участки короткие: сюжет горизонтальный
     const legX = 330;
     const top = -200;
@@ -219,88 +293,96 @@ export class LogicsModel {
       centerline.push({ x: Math.cos(a) * legX, y: arcY + Math.sin(a) * legX });
     }
     for (let y = arcY - 20; y >= top; y -= 20) centerline.push({ x: legX, y });
-    this.buildTube({ centerline, radius: 125, ringCount: 11, overhang: 210 });
+    this.buildTube({ centerline, radius: 125, ringCount: 11, overhangIn: 210 });
+    this.rippleRadius = 137 * this.zoom; // круг — чуть шире следующего кольца рукава
 
     this.arrowLength = 330;
-    this.arrowSpeed = 520;
+    this.arrowSpeed = 660;
     this.arrowPause = 0.7; // секунд между проходами
   }
 
   /* ---------- Сеть ---------- */
 
   buildNet() {
-    // Плоскость почти с торца: 10° от ребра, лёгкий наклон делает её
-    // параллелограммом
-    this.camera = { x: rad(-12), y: rad(80) };
-    const side = 640;
-    const half = side / 2;
-    // Квадрат лежит в плоскости xy модели и после поворота встаёт ребром
-    const corners = [
-      { x: -half, y: -half, z: 0 },
-      { x: half, y: -half, z: 0 },
-      { x: half, y: half, z: 0 },
-      { x: -half, y: half, z: 0 }
-    ].map(p => this.project(p));
-    this.veil.push(this.orient(corners));
-    this.outline.push(corners);
+    // Диск развёрнут на 20° от ребра, с лёгким наклоном; вместе с ним
+    // повёрнута вся сцена с точками
+    this.camera = { x: rad(-12), y: rad(70) };
+    this.pan = { x: 0, y: -50 }; // наклон уводит дальнюю группу точек вниз
+    // Диск лежит в плоскости xy модели, его нормаль — ось z
+    const half = 390;
+    const disc = [];
+    for (let i = 0; i < 64; i++) {
+      const a = (i / 64) * Math.PI * 2;
+      disc.push(this.project({ x: Math.cos(a) * half, y: Math.sin(a) * half, z: 0 }));
+    }
+    this.veil.push(this.orient(disc));
+    this.outline.push(disc);
+    this.clip = disc; // круг на воде не выходит за диск
 
-    // Какая сторона экрана перед плоскостью: нормаль плоскости — ось z модели
-    const normal = this.project({ x: 0, y: 0, z: 1 });
-    const nx = normal.x - WIDTH / 2;
-    const nz = normal.z;
-    // Точка слева (x < центра) перед плоскостью, если нормаль с её стороны
-    // смотрит на зрителя (z уменьшается)
-    const leftIsFront = (nx < 0) === (nz < 0);
+    // Сторона диска, обращённая к зрителю: та, куда смотрит нормаль,
+    // если после поворота её z уменьшается
+    const positiveIsFront = this.project({ x: 0, y: 0, z: 1 }).z < 0;
+    this.netLayers = {
+      positive: positiveIsFront ? 'front' : 'back',
+      negative: positiveIsFront ? 'back' : 'front'
+    };
 
-    // Точки: сетка со случайным сдвигом — хаотично, но равномерно
+    // Точки сидят на двух невидимых плоскостях, параллельных диску, и вписаны
+    // в такие же круги: раскладка по спирали даёт равномерность, сдвиги
+    // в плоскости и поперёк неё — хаос. В проекции каждая группа читается
+    // эллипсом — повёрнутым диском
     const random = mulberry32(7);
-    const columns = 3;
-    const rows = 4;
-    const sides = { left: [], right: [] };
-    for (const [name, x0, x1] of [
-      ['left', 40, 650],
-      ['right', WIDTH - 650, WIDTH - 40]
-    ]) {
-      const cellW = (x1 - x0) / columns;
-      const cellH = (HEIGHT - 80) / rows;
-      for (let c = 0; c < columns; c++) {
-        for (let r = 0; r < rows; r++) {
-          const dot = {
-            x: x0 + (c + 0.1 + random() * 0.8) * cellW,
-            y: 40 + (r + 0.1 + random() * 0.8) * cellH
-          };
-          sides[name].push(dot);
-          this.dots.push(dot);
-        }
+    const perSide = 28;
+    const distance = 500; // от диска до плоскости точек
+    const spread = 430; // радиус круга точек
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    const sides = { positive: [], negative: [] };
+    for (const name of ['positive', 'negative']) {
+      const sign = name === 'positive' ? 1 : -1;
+      const turn = random() * Math.PI * 2;
+      for (let i = 0; i < perSide; i++) {
+        const r = spread * Math.sqrt((i + 0.6) / perSide);
+        const a = turn + i * golden;
+        const dot = this.project({
+          x: Math.cos(a) * r + (random() - 0.5) * 60,
+          y: Math.sin(a) * r + (random() - 0.5) * 60,
+          z: sign * distance + (random() - 0.5) * 70
+        });
+        dot.layer = this.netLayers[name];
+        sides[name].push(dot);
+        this.dots.push(dot);
       }
     }
     this.netSides = sides;
-    this.netLayers = { left: leftIsFront ? 'front' : 'back', right: leftIsFront ? 'back' : 'front' };
-    // Плоскость в 2D: центр и две полуоси параллелограмма
+
+    // Плоскость диска в 2D: центр и две полуоси
     const center = this.project({ x: 0, y: 0, z: 0 });
     const axisU = this.project({ x: half, y: 0, z: 0 });
     const axisV = this.project({ x: 0, y: half, z: 0 });
+    this.netRadius = half;
     this.netPlane = {
       c: center,
       u: { x: axisU.x - center.x, y: axisU.y - center.y },
       v: { x: axisV.x - center.x, y: axisV.y - center.y }
     };
 
+    this.rippleRadius = 220;
     this.arrowLength = 200;
-    this.arrowSpeed = 430;
-    this.spawnEvery = 0.55; // секунд между новыми стрелками
+    this.arrowSpeed = 900;
+    this.spawnEvery = 0.35; // секунд между новыми стрелками
   }
 
   /**
-   * Место прохода через плоскость. Путь стремится быть прямой a → b:
-   * берём точку, где эта прямая пересекает случайную вертикаль квадрата.
-   * Если прямая идёт мимо квадрата или слишком близко к его краю,
+   * Место прохода через диск. Путь стремится быть прямой a → b:
+   * берём точку, где эта прямая пересекает случайную вертикаль диска.
+   * Если прямая идёт мимо диска или слишком близко к его краю,
    * точка сдвигается внутрь — только тогда путь получает излом
    */
   netGate(a, b) {
     const { c, u, v } = this.netPlane;
-    const margin = 0.7; // доля полустороны, дальше которой проход не пускаем
-    const ku = (Math.random() * 2 - 1) * 0.6;
+    const margin = 0.7; // доля радиуса, дальше которой проход не пускаем
+    const ku = (Math.random() * 2 - 1) * 0.5;
+    const limit = Math.sqrt(margin * margin - ku * ku);
     const origin = { x: c.x + u.x * ku, y: c.y + u.y * ku };
     // a + t·(b − a) = origin + kv·v
     const dx = b.x - a.x;
@@ -312,15 +394,15 @@ export class LogicsModel {
       const oy = origin.y - a.y;
       kv = (dx * oy - dy * ox) / det;
     }
-    kv = Math.max(-margin, Math.min(margin, kv));
+    kv = Math.max(-limit, Math.min(limit, kv));
     return { x: origin.x + v.x * kv, y: origin.y + v.y * kv };
   }
 
   spawnNetArrow(time) {
     const pick = list => list[Math.floor(Math.random() * list.length)];
-    const fromLeft = Math.random() < 0.5;
-    const from = fromLeft ? 'left' : 'right';
-    const to = fromLeft ? 'right' : 'left';
+    const forward = Math.random() < 0.5;
+    const from = forward ? 'positive' : 'negative';
+    const to = forward ? 'negative' : 'positive';
     const a = pick(this.netSides[from]);
     const b = pick(this.netSides[to]);
     const gate = this.netGate(a, b);
@@ -332,45 +414,95 @@ export class LogicsModel {
     this.netArrows.push({ path, born: time });
   }
 
-  /* ---------- Стрелки ---------- */
+  /* ---------- Стрелки и круги ---------- */
 
   /**
-   * Стрелки на момент времени time (секунды).
-   * @returns {Array<{path, head: number, length: number}>} head — путь,
-   *   пройденный остриём; может быть больше длины пути, пока втягивается древко
+   * Состояние на момент времени time (секунды).
+   * arrows: {path, head, length} — head — путь, пройденный остриём; может
+   *   быть больше длины пути, пока втягивается древко.
+   * ripples: {x, y, e1, e2, age, layer} — «круги на воде»: центр, две полуоси
+   *   единичной окружности в плоскости кругов и возраст в долях (0…1)
    */
-  getArrows(time) {
+  getState(time) {
     const speed = this.arrowSpeed * this.config.speed;
     const length = this.arrowLength;
+    const rippleSpan = this.rippleDuration * speed; // путь острия за жизнь кругов
+    const arrows = [];
+    const ripples = [];
 
     if (this.config.logic === 'net') {
       if (time >= this.nextSpawn) {
         this.spawnNetArrow(time);
         this.nextSpawn = time + this.spawnEvery / this.config.speed;
       }
-      this.netArrows = this.netArrows.filter(a => (time - a.born) * speed < a.path.total + length);
-      return this.netArrows.map(a => ({ path: a.path, head: (time - a.born) * speed, length }));
+      const { u, v } = this.netPlane;
+      const scale = 1 / this.netRadius;
+      const e1 = { x: u.x * scale, y: u.y * scale };
+      const e2 = { x: v.x * scale, y: v.y * scale };
+      this.netArrows = this.netArrows.filter(a => {
+        const head = (time - a.born) * speed;
+        return head < Math.max(a.path.total + length, a.path.points[1].s + rippleSpan);
+      });
+      this.netArrows.forEach(a => {
+        const head = (time - a.born) * speed;
+        if (head < a.path.total + length) arrows.push({ path: a.path, head, length });
+        // Круги — там и тогда, где остриё прошло через диск
+        const gate = a.path.points[1];
+        const passed = head - gate.s;
+        if (passed > 0 && passed < rippleSpan) {
+          ripples.push({ x: gate.x, y: gate.y, e1, e2, age: passed / rippleSpan, layer: 'surface' });
+        }
+      });
+      return { arrows, ripples };
     }
 
     const path = this.paths[0];
     const life = path.total + length; // путь острия от рождения до исчезновения
+    const span = path.total + Math.max(length, rippleSpan);
+    const end = path.points[path.points.length - 1];
+    const { e1, e2 } = path.plane;
 
     if (this.config.logic === 'chain') {
-      // Непрерывный поток: стрелки идут с равным шагом
-      const count = Math.ceil(life / this.arrowGap);
-      const cycle = count * this.arrowGap;
-      const arrows = [];
-      for (let k = 0; k < count; k++) {
-        const head = (time * speed + k * this.arrowGap) % cycle;
-        if (head < life) arrows.push({ path, head, length });
+      // Непрерывный поток. У каждой стрелки свой номер; по нему
+      // детерминированно выбираются момент появления и место в сечении
+      // рукава — случайное, но не у стенок
+      const gap = this.arrowGap;
+      const axis = this.chainXs[this.chainXs.length - 1] - this.chainXs[0];
+      const chainLife = axis + length;
+      const chainSpan = axis + Math.max(length, rippleSpan);
+      const travelled = time * speed;
+      const alive = new Set();
+      for (let j = Math.floor((travelled - chainSpan) / gap) - 1; j <= Math.ceil(travelled / gap); j++) {
+        const random = mulberry32(j * 7919 + 13);
+        const head = travelled - (j + random() * this.arrowJitter) * gap;
+        if (head <= 0 || head >= chainSpan) continue;
+        alive.add(j);
+        if (!this.chainPaths.has(j)) {
+          const angle = random() * Math.PI * 2;
+          const distance = Math.sqrt(random()) * this.arrowSpread;
+          this.chainPaths.set(j, this.chainPath(Math.cos(angle) * distance, Math.sin(angle) * distance));
+        }
+        const lane = this.chainPaths.get(j);
+        if (head < chainLife) arrows.push({ path: lane, head, length });
+        const passed = head - lane.total;
+        if (passed > 0 && passed < rippleSpan) {
+          const tip = lane.points[lane.points.length - 1];
+          ripples.push({ x: tip.x, y: tip.y, ...lane.plane, age: passed / rippleSpan, layer: 'front' });
+        }
       }
-      return arrows;
+      for (const j of this.chainPaths.keys()) if (!alive.has(j)) this.chainPaths.delete(j);
+      return { arrows, ripples };
     }
 
     // Мастерская: строго одна стрелка, между проходами пауза
-    const cycle = life + this.arrowPause * speed;
+    const cycle = span + this.arrowPause * speed;
     const head = (time * speed) % cycle;
-    return head < life ? [{ path, head, length }] : [];
+    if (head < life) arrows.push({ path, head, length });
+    const passed = head - path.total;
+    if (passed > 0 && passed < rippleSpan) {
+      ripples.push({ x: end.x, y: end.y, e1, e2, age: passed / rippleSpan, layer: path.rippleLayer });
+    }
+    return { arrows, ripples };
   }
 
   /** Момент для статичного кадра (prefers-reduced-motion) */

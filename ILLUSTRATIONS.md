@@ -489,6 +489,6 @@ stopAllIllustrations();
 </div>
 ```
 
-Data-атрибуты: `data-logic` (`chain` | `shop` | `net`), `data-line-width` (9), `data-arrow-width` (11),
+Data-атрибуты: `data-logic` (`chain` | `shop` | `net`), `data-line-width` (9), `data-arrow-width` (11), `data-arrow-heads` (`true`; `false` — по путям идут отрезки без острия),
 `data-speed` (1), `data-surface-alpha` (0.7), `data-text-color` (`--ids__text`),
 `data-accent-color` (`--ids__accent`), `data-background-color` (`--ids__background`).

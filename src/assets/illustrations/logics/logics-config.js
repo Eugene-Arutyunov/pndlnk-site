@@ -15,6 +15,7 @@ export function parseLogicsConfig(container) {
     surfaceAlpha: 0.7, // прозрачность поверхностей (рукав, плоскость)
     lineWidth: 9, // толщина чёрных линий, в единицах модели
     arrowWidth: 11, // толщина стрелок
+    arrowHeads: true, // рисовать ли остриё; без него по пути идут отрезки
     speed: 1 // множитель скорости стрелок
   };
 
@@ -32,6 +33,7 @@ export function parseLogicsConfig(container) {
   if (data.surfaceAlpha) config.surfaceAlpha = parseFloat(data.surfaceAlpha);
   if (data.lineWidth) config.lineWidth = parseFloat(data.lineWidth);
   if (data.arrowWidth) config.arrowWidth = parseFloat(data.arrowWidth);
+  if (data.arrowHeads) config.arrowHeads = data.arrowHeads === 'true';
   if (data.speed) config.speed = parseFloat(data.speed);
 
   return config;
