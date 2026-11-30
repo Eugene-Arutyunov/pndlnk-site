@@ -781,6 +781,24 @@ content %}
 
       <div class="ids__space L"></div>
       <section>
+        <h3>Три логики артефакта</h3>
+      </section>
+      <div class="ids__sequence XL gap-S">
+        {% for logic in ['chain', 'shop', 'net'] %}
+          <div class="ids__sequence-item">
+            <div
+              class="illustration-container"
+              data-illustration-type="logics"
+              data-logic="{{ logic }}"
+              style="aspect-ratio: 3 / 2">
+              <canvas class="illustration-canvas"></canvas>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="ids__space L"></div>
+      <section>
         <h3>Иконки продуктов</h3>
       </section>
       <div class="style-product-icons-grid">

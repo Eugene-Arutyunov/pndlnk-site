@@ -501,10 +501,9 @@
   margin-bottom: 0.65em;
 }
 
-.case-inappstory .case-logics__figure svg {
-  display: block;
-  width: 100%;
-  height: 4.2em;
+/* Канвас-иллюстрация логики (assets/illustrations/logics), формат 3:2 */
+.case-inappstory .case-logics__figure .illustration-container {
+  aspect-ratio: 3 / 2;
 }
 
 .case-inappstory .case-logics__text {
