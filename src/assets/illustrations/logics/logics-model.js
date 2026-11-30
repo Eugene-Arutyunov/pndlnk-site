@@ -307,7 +307,7 @@ export class LogicsModel {
     // Диск развёрнут на 20° от ребра, с лёгким наклоном; вместе с ним
     // повёрнута вся сцена с точками
     this.camera = { x: rad(-12), y: rad(70) };
-    this.pan = { x: 0, y: -50 }; // наклон уводит дальнюю группу точек вниз
+    this.pan = { x: 0, y: -22 }; // наклон уводит дальнюю группу точек вниз
     // Диск лежит в плоскости xy модели, его нормаль — ось z
     const half = 390;
     const disc = [];
@@ -334,7 +334,7 @@ export class LogicsModel {
     const random = mulberry32(7);
     const perSide = 28;
     const distance = 500; // от диска до плоскости точек
-    const spread = 430; // радиус круга точек
+    const spread = 400; // радиус круга точек
     const golden = Math.PI * (3 - Math.sqrt(5));
     const sides = { positive: [], negative: [] };
     for (const name of ['positive', 'negative']) {
@@ -344,10 +344,13 @@ export class LogicsModel {
         const r = spread * Math.sqrt((i + 0.6) / perSide);
         const a = turn + i * golden;
         const dot = this.project({
-          x: Math.cos(a) * r + (random() - 0.5) * 60,
-          y: Math.sin(a) * r + (random() - 0.5) * 60,
-          z: sign * distance + (random() - 0.5) * 70
+          x: Math.cos(a) * r + (random() - 0.5) * 280,
+          y: Math.sin(a) * r + (random() - 0.5) * 280,
+          z: sign * distance + (random() - 0.5) * 520
         });
+        // Облако рыхлое: крайние точки держим в кадре
+        dot.x = Math.max(30, Math.min(WIDTH - 30, dot.x));
+        dot.y = Math.max(30, Math.min(HEIGHT - 30, dot.y));
         dot.layer = this.netLayers[name];
         sides[name].push(dot);
         this.dots.push(dot);

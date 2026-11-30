@@ -469,32 +469,29 @@
 .case-inappstory .case-logics__row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.1em;
+  column-gap: 1.1em;
   align-items: stretch;
 }
 
+/* Ячейка наследует строки ряда (subgrid): название, иллюстрация, описание
+   и пример стоят на общих горизонталях во всех трёх ячейках, какой бы длины
+   ни были тексты */
 .case-inappstory .case-logics__cell {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  align-content: start;
   border-top: 2px solid var(--ids__text);
   border-left: 2px solid var(--ids__text);
   padding: 0.65em 0.7em 0.85em;
 }
 
-.case-inappstory .case-logics__name,
-.case-inappstory .case-logics__title {
-  margin: 0;
+.case-inappstory .case-logics__name {
+  margin: 0 0 0.55em;
   font-family: var(--mono);
+  font-size: 0.85em;
   font-weight: 500;
   line-height: 1.2;
-}
-
-.case-inappstory .case-logics__name {
-  margin-bottom: 0.55em;
-  font-size: 0.85em;
-}
-
-.case-inappstory .case-logics__title {
-  margin-bottom: 0.3em;
-  font-size: 0.75em;
 }
 
 .case-inappstory .case-logics__figure {
@@ -514,6 +511,19 @@
   color: color-mix(in srgb, var(--ids__text) 55%, transparent);
 }
 
+/* Пример под описанием — через пустую строку */
+.case-inappstory .case-logics__example {
+  margin-top: 1.25em;
+}
+
+/* Подпись «от руки»: то, чем логику заполнили для конкретной компании */
+.case-inappstory .case-logics__text--hand {
+  font-family: var(--hand);
+  font-size: 0.8em;
+  line-height: 1.15;
+  color: var(--ids__ink);
+}
+
 .case-inappstory .case-logics__cell.is-muted {
   border-top-color: color-mix(in srgb, var(--ids__text) 28%, transparent);
   border-left-color: color-mix(in srgb, var(--ids__text) 28%, transparent);
@@ -522,6 +532,12 @@
 @media (width < 700px) {
   .case-inappstory .case-logics__row {
     grid-template-columns: 1fr;
+    row-gap: 1.1em;
+  }
+
+  /* В одну колонку общие горизонтали не нужны */
+  .case-inappstory .case-logics__cell {
+    display: block;
   }
 
   .case-inappstory .case-logics__cell {
@@ -877,10 +893,13 @@
     vertical-align: baseline;
   }
 
-  /* Ширину колонок задаёт colgroup: первая строка таблицы — заголовок
-     группы во всю ширину, по ней фиксированная раскладка её не узнает */
   & .case-narrative-table__col-template {
     width: 30%;
+  }
+
+  & .promo-table > tbody > tr > td.case-narrative-table__text {
+    padding-top: 1.2rem;
+    padding-bottom: 1.1rem;
   }
 
   & .case-narrative-table__text {
@@ -888,7 +907,7 @@
     font-family: var(--gothic);
     /* 1.35 кегля основного текста (кегль плашки — 0.75em) */
     font-size: 1.8em;
-    line-height: 1.35;
+    line-height: 1.2;
   }
 
   & .promo-table td p {
@@ -899,16 +918,19 @@
     margin-top: 0.6em;
   }
 
-  /* Заголовок группы — название аргумента: строка во всю ширину,
-     линейка как у шапки таблицы */
-  & .promo-table > tbody > tr.case-narrative-table__group > th {
-    padding: 1.5rem 1rem 0.5rem 0;
-    border-bottom: 1px solid var(--ids__border);
-    font-weight: 700;
+  & .case-narrative-table__text ul {
+    margin: 0.4em 0 0;
+    padding-left: 0;
   }
 
-  & .promo-table > tbody > tr.case-narrative-table__group:first-child > th {
-    padding-top: 0;
+  & .case-narrative-table__text li + li {
+    margin-top: 0.4em;
+  }
+
+  /* Название аргумента — в ячейке шаблона, перед первым шаблоном группы */
+  & .promo-table td p.case-narrative-table__group {
+    margin-bottom: 0.5em;
+    font-weight: 700;
   }
 
   /* На мобиле колонки встают друг под друга: шаблон, под ним текст;
@@ -917,8 +939,7 @@
     & .promo-table,
     & .promo-table > tbody,
     & .promo-table > tbody > tr,
-    & .promo-table > tbody > tr > td,
-    & .promo-table > tbody > tr > th {
+    & .promo-table > tbody > tr > td {
       display: block;
       width: 100%;
     }
