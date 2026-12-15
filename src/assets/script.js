@@ -68,9 +68,9 @@ function initStickyObserver() {
   }
 
   updateNavHeight();
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(updateNavHeight);
-  }
+  // При переносе пунктов высота меню может измениться уже после resize.
+  // Под ним должны оставаться видны и якоря, и переключатель схемы.
+  new ResizeObserver(updateNavHeight).observe(stickyElement);
 
   function checkSticky() {
     const rect = stickyElement.getBoundingClientRect();

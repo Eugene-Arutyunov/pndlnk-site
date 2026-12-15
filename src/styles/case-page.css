@@ -317,8 +317,7 @@
   }
 }
 
-/* Восемь пунктов не влезают в строку: «Демо-день» падает один на вторую.
-   На десктопе держим оглавление в одну строку. */
+/* На десктопе держим оглавление в одну строку. */
 @media (width >= 960px) {
   .case-inappstory .article-title-nav.case-summary__nav {
     flex-wrap: nowrap;
@@ -349,11 +348,155 @@
   color: color-mix(in srgb, var(--ids__text) 45%, transparent);
 }
 
+.case-model-comparison {
+  margin-top: var(--ids__gap-m);
+
+  & .case-model-comparison__bar {
+    position: sticky;
+    top: var(--sticky-nav-height, 3rem);
+    z-index: 1;
+    padding-block: var(--ids__gap-s);
+    background: var(--ids__background);
+  }
+
+  & .promo-switcher__item {
+    position: relative;
+    padding: var(--ids__gap-s) var(--ids__gap-l);
+    font-family: var(--mono);
+    text-align: center;
+    flex: 1 0 auto;
+    transition-duration: var(--ids__duration-instant);
+
+    & input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+      opacity: 0;
+    }
+
+    &:has(:checked) {
+      background: var(--ids__text);
+      color: var(--ids__background);
+    }
+
+    &:has(:focus-visible) {
+      outline: var(--ids__border-width-m) solid var(--ids__accent);
+      outline-offset: calc(-2 * var(--ids__border-width-m));
+    }
+  }
+
+  /* Обе версии занимают одни и те же строки. Высоту каждой задаёт более длинная запись. */
+  & .dkcp-scheme--final {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    & > .dkcp-component {
+      grid-area: 1 / 1;
+    }
+
+    @supports (grid-template-rows: subgrid) {
+      & > .dkcp-component {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: 1 / span 4;
+      }
+
+      & .dkcp-facade {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 2;
+      }
+
+      & .dkcp-bottom {
+        display: grid;
+      }
+
+      @media (width < 768px) {
+        & > .dkcp-component {
+          grid-row: 1 / span 6;
+        }
+
+        & .dkcp-facade {
+          grid-row: span 4;
+        }
+
+        & .dkcp-row.columns {
+          grid-template-rows: subgrid;
+          grid-row: span 3;
+        }
+      }
+    }
+  }
+
+  & .dkcp-component:first-child {
+    visibility: hidden;
+  }
+
+  &:has([value="before"]:checked) {
+    & .dkcp-component:first-child {
+      visibility: visible;
+    }
+
+    & .dkcp-component:last-child {
+      visibility: hidden;
+    }
+  }
+}
+
+.case-inappstory .case-page #case-reviews {
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--sticky-nav-height, 3rem) + var(--ids__gap-s));
+}
+
+@media (width < 768px) {
+  .case-inappstory .review-author {
+    flex-wrap: wrap;
+  }
+
+  .case-inappstory .review-name {
+    flex-basis: min-content;
+  }
+
+  .case-inappstory #case-final-model,
+  .case-inappstory .case-page #case-reviews {
+    scroll-margin-top: calc(var(--sticky-nav-height, 3rem) + var(--ids__gap-m));
+  }
+
+  /* В итоговой схеме читаем каждую пару блоков рядом, а аргументы — во всю ширину. */
+  .case-inappstory .dkcp-scheme--final {
+    & .dkcp-row.columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    & .dkcp-row.columns > .dkcp-block {
+      width: auto;
+      min-height: 0;
+    }
+
+    & .dkcp-row.columns > .arguments {
+      grid-column: 1 / -1;
+    }
+
+    & .dkcp-block :is(.dkcp-digit, .dkcp-title, .dkcp-definition) {
+      font-size: 0.8em; /* шаг шкалы --smaller */
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
 .case-inappstory .dkcp-scheme--after-client .dkcp-component--draft :is(.segment, .conflict) .dkcp-definition p:not(:has(.is-struck)),
 .case-inappstory .dkcp-scheme--after-company .dkcp-component--draft :is(.segment, .conflict, .values, .company) .dkcp-definition p:not(:has(.is-struck)),
 .case-inappstory .dkcp-scheme--after-product .dkcp-component--draft :is(.segment, .conflict, .values, .company, .artifact, .artifact-attrs) .dkcp-definition p:not(:has(.is-struck)),
-.case-inappstory .dkcp-scheme--final .dkcp-component--draft :is(.segment, .conflict, .values, .company, .artifact, .artifact-attrs, .price, .exchange, .arguments) .dkcp-definition p:not(:has(.is-struck)) {
+.case-inappstory .dkcp-scheme--final .dkcp-component--draft:last-child .dkcp-definition {
   color: var(--ids__ink);
+}
+
+.case-inappstory .dkcp-scheme--final .dkcp-component--draft:first-child .dkcp-definition {
+  color: var(--ids__text);
 }
 
 /* Две строки в ценности не влезают в крышу и садятся на её нижнюю грань. */

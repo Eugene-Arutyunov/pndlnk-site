@@ -1,0 +1,24 @@
+{# Внутри .ids__text-width обычного .ids__wrapper. Абзацы передаются
+   через call, заключительный вопрос можно выделить штатным p.loud. #}
+{% macro directSpeech(name, portrait, role='', style='bubble') %}
+  <figure class="direct-speech{% if style == 'quote' %} direct-speech--quote{% endif %}">
+    <blockquote class="direct-speech__text">
+      {{ caller() }}
+      {% if style != 'quote' %}
+        <svg class="direct-speech__tail" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="direct-speech__seam" d="M0 14V50" />
+          <path d="M0 14C0 18 18 25 49 28C20 37 0 44 0 50" />
+        </svg>
+      {% endif %}
+    </blockquote>
+    <figcaption class="direct-speech__speaker">
+      <span class="direct-speech__portrait">
+        <img src="{{ portrait | escape }}" alt="" />
+      </span>
+      <span class="direct-speech__credit">
+        <strong>{{ name | escape }}</strong>
+        {% if role %}<span>{{ role | escape }}</span>{% endif %}
+      </span>
+    </figcaption>
+  </figure>
+{% endmacro %}

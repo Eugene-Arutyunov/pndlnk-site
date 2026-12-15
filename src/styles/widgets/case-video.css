@@ -16,3 +16,81 @@
   line-height: 1.35;
 }
 
+/* Короткое видео на полях статьи. */
+.case-page .with-sidenote:has(.case-video-note) {
+  scroll-margin-top: calc(var(--sticky-nav-height, 3rem) + var(--ids__gap-m));
+}
+
+@media (width < 768px) {
+  .case-page .ids__text-width .with-sidenote figure.case-video-note {
+    width: 100%;
+    font-size: var(--smaller);
+    margin-bottom: var(--ids__gap-s);
+  }
+}
+
+.case-page figure.case-video-note {
+  margin: 0;
+
+  & figcaption {
+    margin-top: var(--ids__gap-s);
+    color: var(--ids__text);
+    font: inherit;
+    text-wrap: balance;
+  }
+
+  & .case-video-note__player {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--ids__radius-l);
+  }
+
+  & video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  & button {
+    position: absolute;
+    inset: 0;
+    padding: var(--ids__spacer-s);
+    border: 0;
+    background: transparent;
+    color: var(--ids__inverted-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  & button:not([hidden]) {
+    display: flex;
+    align-items: end;
+  }
+
+  & button:focus-visible {
+    outline: var(--ids__border-width-m) solid var(--ids__inverted-text);
+    outline-offset: calc(-1 * var(--ids__gap-s));
+  }
+
+  & button span {
+    display: flex;
+    align-items: center;
+    gap: var(--ids__gap-s);
+    border-radius: var(--ids__radius-pill);
+    padding: var(--ids__gap-s) var(--ids__spacer-s);
+    font-family: var(--mono);
+    line-height: 1;
+    background: color-mix(in srgb, var(--ids__text) 80%, transparent);
+  }
+
+  & button:is(:hover, :focus-visible) span {
+    background: var(--ids__text);
+  }
+
+  & svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+  }
+}
+

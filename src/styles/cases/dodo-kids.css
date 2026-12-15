@@ -22,12 +22,15 @@ button.lets-talk-button.case-kids-cta {
   }
 }
 
-/* Длиннее «Обсудить проект»: на узком экране nowrap обрезает края */
+/* На кнопке КСЦ длинная подпись переносится после названия программы. */
+button.lets-talk-button.case-kids-cta.case-ksc-cta {
+  white-space: normal;
+  line-height: 1.05;
+}
+
 @media (width < 768px) {
   button.lets-talk-button.case-kids-cta.case-ksc-cta {
     font-size: 1.45em;
-    white-space: normal;
-    line-height: 1.05;
     padding: 0.4em 0.6em;
   }
 }

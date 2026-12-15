@@ -50,6 +50,7 @@
 | `promo-switcher.css` | Сегментед-контрол (обёртка `.ids` сохраняет специфичность) | ДКЦП, КШЦ, кейсы, продукты |
 | `pndlnk-promo-link.css` | Карточка материала `a.pndlnk-promo-link` (+`.inverted` — всегда тёмная) | главная, ДКЦП |
 | `logo-wall.css` | Стена логотипов клиентов | главная, ДКЦП База |
+| `direct-speech.css` | Прямая речь с портретом на полях. Макрос `directSpeech` из `macros/direct-speech.njk` вызывается через `call` внутри `.ids__text-width` | эпиграф кейса InAppStory |
 | `review.css` | Отзыв `.review` (имя с подписью + текст; фотка `.review-portrait` и видео `.review-video` — опциональные свойства отзыва) + сетка страницы `.reviews-grid`: всегда 3 колонки, всегда в `ids__wrapper L`, строки 2+1/1+2 (`.wide` = 2 колонки); сами отзывы — инклюды `src/includes/reviews/*` и своей ширины не знают + карточка автора `.author-box` | /ksc-open, /ksc, /dkcp, кейсы, /reviews |
 | `initiative-card.css` | Карточка инициативы, сетка, пилюли принципов | кейс Додо Kids (спроектированы для любого кейса) |
 | `logo-downloads.css` | Плашки скачивания логотипов | витрина |
@@ -66,7 +67,7 @@
 | `promo-rows.css` | Промо-строки продуктов: аккордеон задач/продуктов с иконками | /products, промо-таблицы |
 | `initiative-catalog.css` | Фильтр-панель каталога инициатив | Додо Kids |
 | `case-field-promo.css` | Полевой промо-блок: фото/скрины с гармошкой и транскриптами | Додо Kids |
-| `case-video.css` | Главное видео и сетка видео-отзывов кейса | Додо Kids |
+| `case-video.css` | Главное видео кейса и короткое видео на полях `.case-video-note` | Додо Kids, InAppStory |
 | `case-summary.css` | Саммари-дашборд кейса: плашка `article-title` с шапкой, запросом/контекстом и результатом + стики-строка навигации по процессу. Пока исключение кейса Додо Kids; скорее конструктор элементов для будущих длинных кейсов, чем жёсткий шаблон | Додо Kids |
 
 ## Страницы и семейства
@@ -84,6 +85,7 @@
 - Pages: `src/projects/*.html` (~67 штук) → `/projects/<slug>/`
 - Styles: `src/styles/case-page.css` (общие стили кейсов)
 - Data: `src/data/loadProjects.js`, скрытые слаги — `src/data/projectHidden.js`
+- В кейсе InAppStory блок `.case-model-comparison` соединяет штатный переключатель `.promo-switcher` и две схемы ДКЦП. Для «Было» повторно используется первая схема из «Подготовки».
 
 ### Царь-кейс Додо Пицца Kids
 - Pages: `src/projects/dodo-pizza-kids.html` (длинная версия, noindex, не согласована с заказчиком, доступна по ссылке) + 6 подстраниц в `src/projects/dodo-pizza-kids/`; `src/projects/dodo-pizza-kids-case-v1.html` — опубликованная версия, открывается со страницы проектов
