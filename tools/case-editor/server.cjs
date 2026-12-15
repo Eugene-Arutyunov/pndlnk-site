@@ -106,14 +106,34 @@ function validate(html, original) {
   visit(parseDocument(original), true);
   visit(parseDocument(html), false);
 }
-function patch(current, inputChanges) {
+// Предложение хранится рядом с локальной сборкой. Смещения блоков имеют
+// смысл только для той версии исходника, на которой его подготовили.
+function readProposal(filename, current) {
+  if (!fs.existsSync(filename)) return [];
+  const proposal = JSON.parse(fs.readFileSync(filename, "utf8"));
+  if (proposal.version !== current.version) return [];
+  // В макете возможны ссылки на существующие разделы этого же кейса.
+  const links = [...current.raw.matchAll(/\bid="(case-[a-z0-9-]+)"/g)]
+    .map(([, id]) => `<a href="#${id}"></a>`)
+    .join("");
+  const seen = new Set();
+  return proposal.changes.map(({ id, html }) => {
+    const block = current.blocks.find((b) => b.id === id);
+    if (!block || seen.has(id)) throw Error("Проверь блоки предложения");
+    seen.add(id);
+    validate(html, block.html + links);
+    return { id, html };
+  });
+}
+function patch(current, inputChanges, proposal = []) {
   if (!Array.isArray(inputChanges)) throw Error("Нет списка правок");
   const seen = new Set();
   const changes = inputChanges.map((change) => {
     const b = current.blocks.find((b) => b.id === change.id);
     if (!b || seen.has(b.id)) throw Error("Неизвестный или повторный блок");
     seen.add(b.id);
-    validate(change.html, b.html);
+    const offered = proposal.find((item) => item.id === b.id);
+    validate(change.html, b.html + (offered?.html || ""));
     return { ...b, replacement: change.html };
   });
   let next = current.raw;
@@ -136,11 +156,25 @@ function editorPage(html, version) {
   return html
     .replace(
       /<\/head>/i,
-      `<meta name="case-editor-version" content="${version}"><link rel="stylesheet" href="/__case-editor/inline.css"><script src="/__case-editor/inline.js" defer></script></head>`,
+      `<meta name="case-editor-version" content="${version}"><link rel="stylesheet" href="/__case-editor/inline.css"><script src="/__case-editor/diff.js" defer></script><script src="/__case-editor/inline.js" defer></script></head>`,
     )
     .replace(
       /<\/body>/i,
-      '<aside id="case-editor-bar" aria-label="Редактирование текста"><span id="case-editor-status" role="status" aria-live="polite">Загрузка редактора…</span><button id="case-editor-save" type="button" disabled>Сохранить</button></aside></body>',
+      `<section id="case-changes" aria-label="Сравнение правок" hidden></section>
+       <div id="case-reading" hidden></div>
+       <div id="case-editor-bar" role="region" aria-label="Редактирование текста">
+         <div class="case-editor-switch">
+           <select id="case-editor-mode" aria-label="Режим чтения" disabled>
+             <option value="layout">Вёрстка</option>
+             <option value="source">Исходник</option>
+             <option value="scan">По диагонали</option>
+             <option value="plain">Текст подряд</option>
+           </select>
+           <button id="case-compare" aria-pressed="false" aria-controls="case-changes" disabled>Сравнить</button>
+         </div>
+         <span id="case-editor-status" role="status" aria-live="polite">Загрузка редактора…</span>
+         <button id="case-editor-save" disabled>Сохранить</button>
+       </div></body>`,
     );
 }
 function build(outputPath = preview) {
@@ -167,14 +201,48 @@ const types = {
   ".ttf": "font/ttf",
   ".json": "application/json",
   ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
   ".pdf": "application/pdf",
 };
+
+// Видеоплеер может запрашивать начало файла и нужные фрагменты отдельно.
+function serveVideo(file, range, res) {
+  const { size } = fs.statSync(file);
+  const headers = {
+    "Content-Type": types[".mp4"],
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "no-store",
+  };
+  const part = /^bytes=(\d*)-(\d*)$/.exec(range || "");
+  let start = 0, end = size - 1;
+  if (part && (part[1] || part[2])) {
+    if (!part[1]) start = Math.max(0, size - Number(part[2]));
+    else {
+      start = Number(part[1]);
+      if (part[2]) end = Math.min(end, Number(part[2]));
+    }
+    if (start > end) {
+      res.writeHead(416, { "Content-Range": `bytes */${size}` });
+      return res.end();
+    }
+    headers["Content-Range"] = `bytes ${start}-${end}/${size}`;
+  }
+  headers["Content-Length"] = end - start + 1;
+  res.writeHead(headers["Content-Range"] ? 206 : 200, headers);
+  if (!size) return res.end();
+  const stream = fs.createReadStream(file, { start, end });
+  res.on("close", () => stream.destroy());
+  stream.on("error", () => res.destroy()).pipe(res);
+}
 
 function createEditorServer(options = {}) {
   const sourcePath = options.sourcePath || source;
   const outputPath = options.outputPath || preview;
   const backupDir =
     options.backupDir || path.join(root, "_preview/case-editor-backups");
+  const proposalPath =
+    options.proposalPath ||
+    path.join(outputPath, "../case-editor-proposal.json");
   const rebuild = options.build || (() => build(outputPath));
   const token = crypto.randomBytes(24).toString("hex");
   const currentModel = () => model(fs.readFileSync(sourcePath, "utf8"));
@@ -193,7 +261,8 @@ function createEditorServer(options = {}) {
       const url = new URL(req.url, origin);
       if (url.pathname === "/api/case" && req.method === "GET") {
         const { raw, ...data } = currentModel();
-        return reply(200, { ...data, token });
+        const proposal = readProposal(proposalPath, { raw, ...data });
+        return reply(200, { ...data, proposal, token });
       }
       if (url.pathname === "/api/apply" && req.method === "POST") {
         if (
@@ -213,7 +282,11 @@ function createEditorServer(options = {}) {
             error:
               "Исходник изменился. Правки остались в браузере; сообщи мне, чтобы перенести их в новую версию.",
           });
-        const next = patch(current, input.changes);
+        const next = patch(
+          current,
+          input.changes,
+          readProposal(proposalPath, current),
+        );
         if (next === current.raw) return reply(200, { message: "Сохранено" });
         fs.mkdirSync(backupDir, { recursive: true });
         fs.writeFileSync(
@@ -239,7 +312,10 @@ function createEditorServer(options = {}) {
       }
       if (req.method !== "GET")
         return reply(405, { error: "Метод не поддерживается" });
-      if (url.pathname === "/") {
+      if (
+        url.pathname === "/" ||
+        /^\/inappstory-(read|speech)(?:\/(?:index.html)?)?$/.test(url.pathname)
+      ) {
         res.writeHead(302, {
           Location: "/projects/inappstory/",
           "Cache-Control": "no-store",
@@ -248,9 +324,11 @@ function createEditorServer(options = {}) {
       }
       let file;
       if (
-        ["/__case-editor/inline.js", "/__case-editor/inline.css"].includes(
-          url.pathname,
-        )
+        [
+          "/__case-editor/inline.js",
+          "/__case-editor/inline.css",
+          "/__case-editor/diff.js",
+        ].includes(url.pathname)
       )
         file = path.join(__dirname, path.basename(url.pathname));
       else {
@@ -264,6 +342,8 @@ function createEditorServer(options = {}) {
           file = path.join(file, "index.html");
       }
       if (!fs.existsSync(file)) return reply(404, { error: "Файл не найден" });
+      if (path.extname(file) === ".mp4")
+        return serveVideo(file, req.headers.range, res);
       res.writeHead(200, {
         "Content-Type": types[path.extname(file)] || "application/octet-stream",
         "Cache-Control": "no-store",
@@ -287,6 +367,7 @@ if (require.main === module) {
 }
 module.exports = {
   model,
+  readProposal,
   validate,
   patch,
   annotate,

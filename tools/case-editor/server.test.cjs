@@ -177,3 +177,132 @@ test("saving inline text backs up the source and rejects stale or unauthorised w
     original.replace("Первый", "Новый"),
   );
 });
+
+test("the inline player can fetch video ranges and Russian captions", async (t) => {
+  const outputPath = fs.mkdtempSync(path.join(os.tmpdir(), "case-video-"));
+  fs.writeFileSync(path.join(outputPath, "clip.mp4"), "abcdef");
+  fs.writeFileSync(path.join(outputPath, "clip.vtt"), "WEBVTT\n");
+  const server = createEditorServer({ outputPath });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(async () => {
+    await new Promise((resolve) => server.close(resolve));
+    fs.rmSync(outputPath, { recursive: true, force: true });
+  });
+  const base = `http://127.0.0.1:${server.address().port}/clip`;
+  for (const [range, status, contentRange, text] of [
+    [null, 200, null, "abcdef"],
+    ["bytes=0-1", 206, "bytes 0-1/6", "ab"],
+    ["bytes=2-", 206, "bytes 2-5/6", "cdef"],
+    ["bytes=-2", 206, "bytes 4-5/6", "ef"],
+    ["bytes=6-", 416, "bytes */6", ""],
+  ]) {
+    const r = await fetch(base + ".mp4", { headers: range ? { range } : {} });
+    assert.equal(r.status, status);
+    assert.equal(r.headers.get("content-range"), contentRange);
+    assert.equal(await r.text(), text);
+  }
+  const captions = await fetch(base + ".vtt");
+  assert.match(captions.headers.get("content-type"), /^text\/vtt/);
+});
+
+test("Russian word comparison returns original offsets, ignores layout spaces and bounds large edits", () => {
+  const { caseWordDiff } = require("./diff.js");
+  function words(before, after) {
+    return caseWordDiff(before, after).map((spans, i) =>
+      spans.map(([from, to]) => [before, after][i].slice(from, to)),
+    );
+  }
+  assert.deepEqual(words("Соня и студия", "Соня\u00a0и\n  студия"), [[], []]);
+  assert.deepEqual(words("Это Соня?", "А это Соня!"), [
+    ["Это", "?"],
+    ["А это", "!"],
+  ]);
+  assert.deepEqual(words("Найти клиента", "Найти нового клиента"), [
+    [],
+    ["нового"],
+  ]);
+  assert.deepEqual(words("Найти клиента", ""), [["Найти клиента"], []]);
+  assert.deepEqual(words("👋 Найти и найти", "👋 Найти и связаться"), [
+    ["найти"],
+    ["связаться"],
+  ]);
+  assert.equal(
+    caseWordDiff("облако ".repeat(600), "туча ".repeat(600))[0].length,
+    1,
+  );
+});
+
+test("suggestions stay local, preserve the original and allow only the offered section link", async (t) => {
+  const { readProposal } = require("./server.cjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "case-comparison-"));
+  const sourcePath = path.join(dir, "source.html");
+  const proposalPath = path.join(dir, "proposal.json");
+  const original =
+    '<h2 id="case-product">Продукт</h2><p>Первый.</p><p>Второй.</p>';
+  fs.writeFileSync(sourcePath, original);
+  const m = model(original);
+  const id = m.blocks[1].id;
+  const suggestion = { id, html: 'Читай <a href="#case-product">дальше</a>.' };
+  const saveProposal = (changes) =>
+    fs.writeFileSync(
+      proposalPath,
+      JSON.stringify({ version: m.version, changes }),
+    );
+  assert.deepEqual(readProposal(proposalPath, m), []);
+  for (const html of [
+    '<a href="#case-other">Иное</a>',
+    '<img src="x">',
+    '<span onclick="x()">x</span>',
+    "{{ x }}",
+  ]) {
+    saveProposal([{ id, html }]);
+    assert.throws(() => readProposal(proposalPath, m));
+  }
+  saveProposal([suggestion, suggestion]);
+  assert.throws(() => readProposal(proposalPath, m));
+  saveProposal([
+    suggestion,
+    { id: m.blocks[2].id, html: "Изменённый второй." },
+  ]);
+  const proposals = readProposal(proposalPath, m);
+  assert.throws(() =>
+    patch(m, [{ ...suggestion, id: m.blocks[2].id }], proposals),
+  );
+  assert.deepEqual(readProposal(proposalPath, model(original + " ")), []);
+  const server = createEditorServer({
+    sourcePath,
+    proposalPath,
+    outputPath: path.join(dir, "out"),
+    backupDir: path.join(dir, "backups"),
+    build: () => {},
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(async () => {
+    await new Promise((resolve) => server.close(resolve));
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const read = async () => (await fetch(origin + "/api/case")).json();
+  const data = await read();
+  assert.equal(data.proposal.length, 2);
+  assert.equal(fs.readFileSync(sourcePath, "utf8"), original);
+  for (const url of ["/inappstory-read/", "/inappstory-speech/index.html"]) {
+    const res = await fetch(origin + url, { redirect: "manual" });
+    assert.equal(res.headers.get("location"), "/projects/inappstory/");
+  }
+  const edited = suggestion.html.replace("Читай", "Смотри");
+  const result = await fetch(origin + "/api/apply", {
+    method: "POST",
+    headers: { Origin: origin, "X-Editor-Token": data.token },
+    body: JSON.stringify({
+      version: m.version,
+      changes: [{ id, html: edited }],
+    }),
+  });
+  assert.equal(result.status, 200);
+  assert.equal(
+    fs.readFileSync(sourcePath, "utf8"),
+    original.replace("Первый.", edited),
+  );
+  assert.deepEqual((await read()).proposal, []);
+});

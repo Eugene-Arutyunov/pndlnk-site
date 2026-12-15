@@ -1,53 +1,288 @@
 [data-case-edit][contenteditable="true"] {
   cursor: text;
   outline: none;
+  scroll-margin-block: var(--ids__spacer-xl);
 }
-[data-case-edit][contenteditable="true"]:hover,
-[data-case-edit][contenteditable="true"]:focus {
+[data-case-edit][contenteditable="true"]:is(:hover, :focus) {
   outline: 1px dashed color-mix(in srgb, var(--ids__text) 40%, transparent);
   outline-offset: var(--ids__spacer-xs);
 }
+[data-case-changed] {
+  box-shadow:
+    calc(-1 * var(--ids__gap-s)) 0 var(--ids__background),
+    calc(-1 * var(--ids__gap-s) - var(--ids__border-width-m)) 0 var(--ids__ink);
+}
+#proof-first-model {
+  scroll-margin-top: calc(var(--sticky-nav-height, 3rem) + var(--ids__gap-m));
+}
+
 #case-editor-bar {
   position: fixed;
   z-index: 2147483000;
   inset: auto var(--ids__spacer-s) var(--ids__spacer-s) auto;
   display: flex;
   align-items: center;
-  gap: var(--ids__spacer-s);
+  flex-wrap: wrap;
+  gap: var(--ids__gap-s);
   max-width: calc(100vw - 2 * var(--ids__spacer-s));
-  padding: var(--ids__spacer-xs) var(--ids__spacer-xs) var(--ids__spacer-xs)
-    var(--ids__spacer-s);
-  border: 1px solid var(--ids__border);
+  padding: var(--ids__spacer-xs);
+  border: var(--ids__border-width-s) solid var(--ids__border);
   border-radius: var(--ids__radius-l);
   background: var(--ids__background);
   color: var(--ids__text);
-  font-family: var(--gothic), sans-serif;
-  font-size: 0.8em; /* ступень --smaller */
-  line-height: inherit;
+  font:
+    var(--smaller)/var(--ids__density) var(--gothic),
+    sans-serif;
+  box-shadow: 0 var(--ids__radius-s) var(--ids__gap-m)
+    color-mix(in srgb, var(--ids__text) 9%, transparent);
 }
 #case-editor-status {
   min-width: 0;
+  max-width: 38ch;
+  padding-inline: var(--ids__gap-s);
 }
-#case-editor-save {
-  flex: none;
-  padding: var(--ids__spacer-xs) var(--ids__spacer-s);
-  border: 1px solid var(--ids__text);
-  border-radius: var(--ids__radius-s);
-  background: var(--ids__text);
-  color: var(--ids__background);
+#case-editor-status:empty,
+body[data-case-view="compare"] #case-editor-mode {
+  display: none;
+}
+#case-editor-bar .case-editor-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--ids__spacer-xs);
+}
+#case-editor-bar :is(button, select),
+#case-changes button {
+  padding: var(--ids__gap-s) var(--ids__spacer-s);
   font: inherit;
   cursor: pointer;
+  border: 0;
+  border-radius: var(--ids__radius-m);
+  background: color-mix(in srgb, var(--ids__surface) 52%, transparent);
+  color: inherit;
 }
-#case-editor-save:disabled {
-  opacity: 0.4;
+#case-editor-bar #case-editor-save {
+  background: var(--ids__text);
+  color: var(--ids__background);
+}
+#case-editor-bar :is(button, select):hover:enabled,
+#case-changes button:hover:enabled {
+  background: var(--ids__surface);
+}
+#case-editor-bar #case-editor-save:hover:enabled {
+  background: var(--ids__ink);
+}
+:is(#case-editor-bar, #case-changes) :disabled {
+  opacity: 0.5;
   cursor: default;
 }
-#case-editor-save:focus-visible {
-  outline: 2px solid var(--ids__text);
-  outline-offset: var(--ids__spacer-xs);
+:is(#case-editor-bar, #case-changes) :is(button, select):focus-visible {
+  outline: var(--ids__border-width-m) solid var(--ids__ink);
+  outline-offset: var(--ids__border-width-m);
+}
+body[data-case-view="compare"] > :not(#case-editor-bar, #case-changes),
+body[data-case-view="plain"] > :not(#case-editor-bar, #case-reading),
+#case-changes[hidden],
+#case-reading[hidden] {
+  display: none !important;
+}
+#case-reading {
+  margin: var(--ids__spacer-l) auto;
+  padding-bottom: var(--ids__spacer-xl);
+  width: min(66ch, 92%);
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+body[data-case-view="scan"]
+  .case-inappstory
+  :is(
+    .ids__text-width p,
+    .ids__text-width li,
+    .review-text p,
+    .case-narrative-table__text p,
+    .case-narrative-table__template p
+  ):not(
+    :is(
+        blockquote,
+        .case-summary,
+        .dkcp-scheme,
+        .case-field-promo,
+        .case-people,
+        figure,
+        .case-ksc-module,
+        .case-tight-list,
+        .case-narrative-table__group
+      )
+      *,
+    .caption,
+    .loud,
+    .case-logics__name,
+    .case-logics__text--hand
+  ) {
+  color: transparent;
+  background: linear-gradient(
+      to bottom,
+      transparent 11%,
+      var(--ids__surface) 11% 90%,
+      transparent 90%
+    )
+    0 0/100% 1lh;
+  & :is(strong, b, mark, a, em, i) {
+    color: var(--ids__text);
+    background: var(--ids__background);
+  }
+}
+
+body[data-case-view="compare"] {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  --review-side: max(8%, (100% - 68rem) / 2);
+}
+body[data-case-view="compare"] #case-editor-bar {
+  position: static;
+  flex: none;
+  max-width: none;
+  padding: var(--ids__gap-s) var(--review-side);
+  justify-content: space-between;
+  border: 0;
+  border-top: var(--ids__border-width-s) solid var(--ids__border);
+  border-radius: 0;
+  box-shadow: none;
+}
+#case-changes {
+  overflow: auto;
+  flex: 1;
+  padding: var(--ids__spacer-m) var(--review-side);
+  --review-old: color-mix(in srgb, var(--ids__hover) 12%, var(--ids__background));
+  --review-new: color-mix(in srgb, var(--ids__ink) 10%, var(--ids__background));
+}
+#case-changes .case-changes-title {
+  font: var(--smaller)/var(--ids__density) var(--mono);
+  margin-bottom: var(--ids__gap-m);
+}
+#case-changes :is(.case-change, .case-changes-labels) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--ids__spacer-l);
+}
+#case-changes .case-changes-labels {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding-block: var(--ids__gap-s);
+  background: var(--ids__background);
+  border-bottom: var(--ids__border-width-s) solid var(--ids__text);
+  font-weight: 600;
+  & span {
+    display: flex;
+    align-items: center;
+    gap: var(--ids__gap-s);
+  }
+  & span::before {
+    content: "";
+    width: var(--ids__gap-m);
+    height: var(--ids__gap-m);
+    border-radius: var(--ids__radius-s);
+    background: var(--review-old);
+  }
+  & span + span::before {
+    background: var(--review-new);
+  }
+}
+#case-changes h2 {
+  font-size: 1.65em; /* ступень h2.S */
+  margin-block: var(--ids__gap-s);
+}
+#case-changes .case-change {
+  align-items: start;
+  row-gap: var(--ids__gap-s);
+  padding-block: var(--ids__gap-m);
+  border-top: var(--ids__border-width-s) solid var(--ids__border);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#case-changes .case-change-before {
+  color: color-mix(in srgb, var(--ids__text) 80%, var(--ids__background));
+}
+#case-changes .case-change-after {
+  min-height: 1lh;
+  cursor: text;
+  outline-offset: var(--ids__radius-s);
+  scroll-margin-block: var(--ids__spacer-xl);
+  &:hover {
+    outline: var(--ids__border-width-s) dashed var(--ids__border);
+  }
+  &:focus {
+    outline: var(--ids__border-width-s) solid var(--ids__ink);
+  }
+}
+#case-changes .case-change-actions {
+  grid-column: 2;
+  display: flex;
+  gap: var(--ids__gap-s);
+  flex-wrap: wrap;
+  font-size: var(--smaller);
+}
+#case-changes button {
+  padding: var(--ids__spacer-xs) var(--ids__gap-s);
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-color: var(--ids__border);
+  text-underline-offset: var(--ids__radius-s);
+}
+#case-changes .case-change-actions button:first-child {
+  margin-left: calc(-1 * var(--ids__gap-s));
+}
+#case-changes .unchanged .case-change-before {
+  opacity: 0.55;
+}
+#case-changes ::highlight(case-removed) {
+  background-color: var(--review-old);
+}
+#case-changes ::highlight(case-added) {
+  background-color: var(--review-new);
+}
+@media (width < 768px) {
+  #case-editor-bar {
+    inset: auto var(--ids__gap-s) var(--ids__gap-s);
+    justify-content: space-between;
+    gap: var(--ids__spacer-xs);
+  }
+  #case-editor-status {
+    order: 1;
+    max-width: 100%;
+  }
+  #case-editor-bar :is(button, select) {
+    padding: var(--ids__gap-s);
+  }
+  body[data-case-view="compare"] {
+    --review-side: 4%;
+  }
+  #case-changes .case-changes-labels {
+    display: none;
+  }
+  #case-changes .case-change {
+    grid-template-columns: 1fr;
+  }
+  #case-changes .case-change-actions {
+    grid-column: 1;
+  }
+  #case-changes .case-change-before::before,
+  #case-changes .case-change-after::before {
+    display: block;
+    content: "Сохранено в кейсе";
+    font: var(--smaller)/var(--ids__density) var(--mono);
+    color: var(--ids__text);
+    margin-bottom: var(--ids__spacer-xs);
+  }
+  #case-changes .case-change-after::before {
+    content: "Вариант · можно редактировать";
+    color: var(--ids__ink);
+  }
 }
 @media print {
-  #case-editor-bar {
-    display: none;
+  #case-editor-bar,
+  .case-change-actions {
+    display: none !important;
   }
 }
