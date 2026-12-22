@@ -666,6 +666,25 @@
     border-top-width: 1px;
     border-left-width: 1px;
   }
+
+  /* В одну колонку плитки уже ряда и идут лесенкой:
+     первая у левого края, вторая по центру, третья у правого */
+  .case-inappstory .case-logics__cell {
+    width: 60%;
+    justify-self: start;
+
+    &:nth-child(2) {
+      justify-self: center;
+    }
+
+    &:nth-child(3) {
+      justify-self: end;
+    }
+  }
+
+  .case-inappstory .case-logics__figure {
+    width: 90%;
+  }
 }
 
 /* Цепочка вопросов — блоккуот: кегль и интерлиньяж его, без псевдокурсива */
