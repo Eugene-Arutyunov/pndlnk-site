@@ -212,6 +212,11 @@ ul:is(.case-summary__cross-list--wrap, .case-summary__rule-list--wrap) li {
   padding-bottom: 0.3em;
 }
 
+/* У многострочного списка линии только между пунктами: под последним её нет */
+ul:is(.case-summary__cross-list--wrap, .case-summary__rule-list--wrap) li:last-child {
+  border-bottom: none;
+}
+
 /* Ссылка «и ещё N» — под списком/таблицей, обычной ссылкой */
 p.case-summary__more {
   margin-top: 0.6em;

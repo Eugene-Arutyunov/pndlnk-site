@@ -1354,6 +1354,28 @@ function alignCaseArtifactRows() {
   });
 }
 
+// Сравнение моделей ДКЦП в кейсе: свитчер «Было / Стало» выставляет версию
+// на обёртке, видимость схем переключает CSS
+function initCaseModelComparison() {
+  document.querySelectorAll(".case-model-comparison").forEach((container) => {
+    const buttons = container.querySelectorAll("[data-case-model-version]");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("is-active")) return;
+
+        buttons.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-pressed", "true");
+
+        container.dataset.caseModel = btn.dataset.caseModelVersion;
+      });
+    });
+  });
+}
+
 function initCaseArtifactRows() {
   const run = () => requestAnimationFrame(alignCaseArtifactRows);
   run();
@@ -1383,6 +1405,7 @@ if (document.readyState === "loading") {
     initCaseToc();
     initCaseFieldPromoTranscripts();
     initCaseArtifactRows();
+    initCaseModelComparison();
   });
 } else {
   initStickyObserver();
@@ -1402,4 +1425,5 @@ if (document.readyState === "loading") {
   initCaseToc();
   initCaseFieldPromoTranscripts();
   initCaseArtifactRows();
+  initCaseModelComparison();
 }
