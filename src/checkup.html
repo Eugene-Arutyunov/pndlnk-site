@@ -1,0 +1,24 @@
+---
+# Старый адрес из статей и презентаций. Передаём метки кампании и якорь.
+noindex: true
+canonicalUrl: "/dkcp-checkup/"
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Чекап ценности вашего продукта — Понедельник</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://ponedelnik.ru{{ canonicalUrl }}" />
+    <script>
+      window.location.replace("{{ canonicalUrl }}" + window.location.search + window.location.hash);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url={{ canonicalUrl }}" />
+    </noscript>
+  </head>
+  <body>
+    <a href="{{ canonicalUrl }}">Чекап ценности вашего продукта</a>
+  </body>
+</html>

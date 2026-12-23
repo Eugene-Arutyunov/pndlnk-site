@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+{% set pageTitle = 'Открытая лекция по ДКЦП — Понедельник' %}
+{% set pageDesc = 'Михаил Руденко объясняет, как собрать ценностное предложение по модели ДКЦП. Запись лекции, пустой шаблон, заполненный пример, чек-лист и опросник.' %}
+{% block content %}
+{# Сохраняем якоря прежней страницы лекции. #}
+<div class="ids__space top-screen-space M"></div>
+<div class="ids__wrapper L">
+  <h1 class="S" id="1">Открытая лекция по ДКЦП</h1>
+  <p>Михаил Руденко, автор методологии · 26 минут</p>
+  <div class="ids__space S"></div>
+  <div class="dkcp-lecture">
+    {% include 'dkcp-lecture-player.html' %}
+    <section id="2">
+      <h2 class="S">Материалы лекции</h2>
+      <p>
+        Пустой шаблон ДКЦП<br />
+        <a href="/assets/dkcp/lecture/template.pdf" download>PDF для печати</a> ·
+        <a href="/assets/dkcp/lecture/template.png" download>PNG для доски</a>
+      </p>
+      <p><a href="/assets/dkcp/lecture/example.pdf" download>Пример с термоконтейнерами</a> · PDF</p>
+      <p><a href="/assets/dkcp/lecture/checklist.pdf" download>Чек-лист сходимости модели</a> · PDF</p>
+      <p><a href="/assets/dkcp/lecture/questionnaire.pdf" download>Опросник для чекапа</a> · PDF</p>
+    </section>
+  </div>
+  <div class="ids__space M"></div>
+  <div id="3">
+    <p><a href="/dkcp/">Как устроена модель ДКЦП</a></p>
+    <p>
+      <a href="/ksc/">Культура создания ценности</a> ·
+      <a href="/dkcp-checkup/">ДКЦП-чекап</a> ·
+      <a href="https://cxstrategy.ru/">Курс CX:SL</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

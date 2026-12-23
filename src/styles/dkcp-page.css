@@ -301,3 +301,15 @@
     }
   }
 }
+
+.dkcp-lecture {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ids__gap-l);
+
+  @media (width < 768px) {
+    grid-template-columns: 1fr;
+    gap: var(--ids__gap-m);
+  }
+}
