@@ -1,0 +1,149 @@
+/* Внутри .ids__text-width. Пропорции полей совпадают с маргиналиями
+   кейса (начало на 115%, ширина 42%). Подпись остаётся в потоке,
+   даже когда она длиннее самой реплики. */
+.ids figure.direct-speech {
+  display: grid;
+  width: min(157%, 92vw);
+  grid-template-columns: minmax(0, 100fr) 15fr minmax(0, 42fr);
+  align-items: start;
+  margin: 0;
+  --speech-line: var(--ids__border-width-s);
+
+  & .direct-speech__text {
+    position: relative;
+    margin: 0;
+    margin-inline-start: calc(-1 * var(--ids__gap-l));
+    padding: var(--ids__gap-l);
+    border: var(--speech-line) solid var(--ids__border);
+    border-radius: var(--ids__radius-l);
+    font-size: inherit;
+    text-wrap: pretty;
+
+    & p:not(.loud) {
+      font-size: 1.15em; /* ступень h3 */
+    }
+
+    & p.loud {
+      margin-top: var(--ids__gap-s);
+      text-wrap: balance;
+    }
+
+    & p:last-of-type {
+      margin-bottom: 0;
+    }
+  }
+
+  & .direct-speech__tail {
+    position: absolute;
+    top: var(--ids__gap-m);
+    left: calc(100% + var(--speech-line) / 2);
+    width: var(--ids__spacer-l);
+    overflow: visible;
+    fill: none;
+    stroke: var(--ids__border);
+    stroke-width: var(--speech-line);
+    stroke-linejoin: round;
+    pointer-events: none;
+
+    & path {
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* Закрываем только участок рамки между концами хвостика. */
+    & .direct-speech__seam {
+      stroke: var(--ids__background);
+      stroke-width: var(--ids__border-width-m);
+    }
+  }
+
+  & .direct-speech__speaker {
+    grid-column: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--ids__gap-s);
+    margin: 0;
+    font-size: inherit;
+    color: var(--ids__text);
+    opacity: 1;
+  }
+
+  & .direct-speech__portrait {
+    flex: none;
+    width: var(--ids__spacer-xl);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+
+  & .direct-speech__credit {
+    display: grid;
+    font: var(--smaller) / var(--ids__density) var(--mono);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  &.direct-speech--quote .direct-speech__text {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    font-family: var(--serif);
+
+    & p:first-of-type::before {
+      content: "«";
+      position: absolute;
+      right: 100%;
+      color: var(--ids__accent);
+      font: 2.8em / 0.4 var(--gothic); /* ступень h2 */
+      margin-inline-end: var(--ids__border-width-m);
+    }
+
+    & p:last-of-type::after {
+      content: "»";
+      color: var(--ids__accent);
+    }
+  }
+
+  @media (width < 768px) {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    row-gap: var(--ids__spacer-m);
+
+    & .direct-speech__text {
+      padding: var(--ids__gap-m);
+      margin: 0;
+
+      & p:not(.loud) {
+        font-size: inherit;
+      }
+    }
+
+    & .direct-speech__tail {
+      inset: calc(100% + var(--speech-line) / 2) var(--ids__gap-l) auto auto;
+      width: var(--ids__spacer-m);
+      transform: rotate(90deg);
+    }
+
+    & .direct-speech__speaker {
+      grid-column: 1;
+      flex-direction: row-reverse;
+      align-items: center;
+      text-align: right;
+      padding-inline-end: var(--ids__spacer-s);
+    }
+
+    & .direct-speech__portrait {
+      width: var(--ids__spacer-l);
+    }
+
+    &.direct-speech--quote {
+      row-gap: var(--ids__gap-m);
+
+      & .direct-speech__text p:first-of-type::before {
+        position: static;
+        margin: 0;
+        font: inherit;
+      }
+    }
+  }
+}

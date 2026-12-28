@@ -1,22 +1,3200 @@
 ---
-# дубль кейса: канонический адрес — раздел /projects/
 noindex: true
-canonicalUrl: "/projects/inappstory/"
 ---
 {% extends 'layout.html' %}
-{% set pageTitle = 'Кейс InAppStory' %}
-{% block extrahead %}
-<meta http-equiv="refresh" content="0; url=/projects/inappstory/" />
-{# canonical теперь ставит общий шаблон из canonicalUrl в начале файла — иначе тег дублировался #}
-{% endblock %}
+{%
+  from 'macros/case-page-meta.njk' import caseMeta
+  with context
+%}
+{% import 'dkcp-component.html' as dkcp %}
+{% from 'macros/direct-speech.njk' import directSpeech %}
+{% set pageTitle = 'Пересборка ценностного предложения' %}
 {% block content %}
-<div class="ids__wrapper L">
   <div class="ids__space top-screen-space M"></div>
-  <div class="ids__text-width">
-    <p>
-      Этот кейс перенесён в общий каталог:
-      <a href="/projects/inappstory/">InAppStory — пересборка ценностного предложения</a>.
-    </p>
+
+  <div class="article case-inappstory">
+    <div class="ids__wrapper L case-featured case-standard case-page">
+      <div class="article-title case-summary-title">
+        {{ caseMeta(page, topSpace=false, h1Space='none', h1Class='mobile-L') }}
+        <div class="case-summary">
+          <div class="case-summary__row case-summary__row--intro">
+            <div class="case-summary__block">
+              <h2 class="case-summary__heading">Контекст</h2>
+              <p>
+                InAppStory помогает компаниям общаться с&nbsp;клиентами внутри мобильных приложений.
+                Руководители компании по-разному отвечали на&nbsp;вопрос, кому и&nbsp;зачем нужен их сервис.
+              </p>
+            </div>
+            <div class="case-summary__block">
+              <h2 class="case-summary__heading">Запрос</h2>
+              <p>
+                <mark
+                  >«Такое ощущение, что наши представления о&nbsp;себе не&nbsp;сходятся с&nbsp;тем, какими мы хотим
+                  быть»</mark
+                >
+              </p>
+            </div>
+          </div>
+          <div class="case-summary__section">
+            <div class="case-summary__row case-summary__row--results">
+              <div class="case-summary__block case-summary__block--half">
+                <h2 class="case-summary__heading">Формат работы</h2>
+                <a class="case-summary__format" href="/ksc/">
+                  <div class="case-summary__format-text">
+                    <h3 class="case-summary__subheading">Культура создания ценности, КСЦ</h3>
+                    <p>
+                      Корпоративная трансформационная программа для&nbsp;продуктовых команд
+                      и&nbsp;их лидеров
+                    </p>
+                    <p><span class="case-summary__format-more">О&nbsp;программе</span></p>
+                  </div>
+                  <div class="case-summary__format-illustration">
+                    <div
+                      class="illustration-container"
+                      data-illustration-type="layered-house"
+                      data-accent-color="--case-summary-ink"
+                      data-background-color="--ids__surface"
+                      data-line-width="8"
+                      style="background-color: var(--ids__surface)"
+                    >
+                      <canvas class="illustration-canvas"></canvas>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="case-summary__block case-summary__block--half">
+                <h2 class="case-summary__heading">Результат</h2>
+                <h3 class="case-summary__subheading">О&nbsp;чём договорилась команда</h3>
+                <ul class="case-summary__rule-list case-summary__rule-list--wrap">
+                  <li>Клиент&nbsp;— продуктовый маркетолог мобильного приложения. Ему нужно быстро охватить всю аудиторию. Но&nbsp;чем больше групп пользователей, тем дольше готовить для&nbsp;каждой своё сообщение.</li>
+                  <li>На&nbsp;платформе можно запустить все варианты кампании разом. Подготовить их поможет креативная студия InAppStory.</li>
+                  <li>Общая ценность&nbsp;— заметность. Маркетологу важно, чтобы пользователи видели его предложения, а&nbsp;команде&nbsp;— чтобы рынок видел её работу.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ids__wrapper L sticky">
+      <div class="article-title-nav case-summary__nav dark">
+        <div class="title-nav-item accent">
+          <a href="#case-intro" class="promo-link">Читать полностью</a>
+        </div>
+        <div class="title-nav-item"><a href="#case-prep">Подготовка</a></div>
+        <div class="title-nav-item"><a href="#case-client">Клиент и&nbsp;конфликт</a></div>
+        <div class="title-nav-item"><a href="#case-company">Компания</a></div>
+        <div class="title-nav-item"><a href="#case-product">Продукт</a></div>
+        <div class="title-nav-item"><a href="#case-exchange">Вклад клиента</a></div>
+        <div class="title-nav-item"><a href="#case-narrative">Нарратив</a></div>
+        <div class="title-nav-item"><a href="#case-final-model">Модель</a></div>
+        <div class="title-nav-item"><a href="#case-reviews">Отзывы</a></div>
+      </div>
+    </div>
+
+    <div class="ids__space M case-summary__intro-anchor" id="case-intro"></div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__text-width">
+        {% call directSpeech('Михаил Руденко', '/assets/people/mikhail-rudenko.jpg', 'методолог') %}
+          <p>
+            Я читаю список свойств платформы InAppStory. Удобная админка&nbsp;— ок.
+            Кросс-платформенность&nbsp;— ок. Креативная студия&nbsp;— …?
+          </p>
+          <p>
+            У&nbsp;нас на&nbsp;интенсиве как раз учится Соня, которая руководит этой студией.
+            Они с&nbsp;командой придумывают сценарии кампаний, пишут тексты, оформляют сообщения.
+          </p>
+          <p class="loud">Но&nbsp;как она оказалась <em>свойством</em> платформы?</p>
+        {% endcall %}
+      </div>
+    </div>
+    <div class="ids__space L"></div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__text-width">
+        <h2 class="S case-toc-target" id="case-prep">Подготовка</h2>
+        <div class="case-ksc-module is-open">
+          {{ dkcp.previewIcon([]) }}
+          <div class="case-ksc-module__body">
+            <div class="ksc-program-row__summary">
+              Знакомимся с&nbsp;логикой ценностного предложения, оцениваем то, что у&nbsp;команды
+              есть сейчас, и&nbsp;договариваемся о&nbsp;плане работы.
+            </div>
+          </div>
+        </div>
+        <p>
+          Для&nbsp;начала мы попросили руководителей InAppStory рассказать, кому, что и&nbsp;на&nbsp;каких
+          условиях они предлагают. Их ответы разложили по&nbsp;девяти блокам модели
+          <a href="/dkcp/">«Дворец культуры ценностного предложения»</a> (ДКЦП).
+        </p>
+        <p>
+          Слева на&nbsp;схеме видно, кто клиент и&nbsp;что им движет, справа&nbsp;— что компания ему
+          предлагает. В&nbsp;центре&nbsp;— место для&nbsp;аргументов, которые объясняют клиенту,
+          почему предложение ему подходит.
+        </p>
+        <p>
+          А&nbsp;вот и&nbsp;Сонина студия&nbsp;— в&nbsp;последней строке блока №&nbsp;4 «Атрибуты артефакта».
+        </p>
+      </div>
+      <div class="ids__space M"></div>
+      {% set values = ['Вовлечение (гипотеза)'] %}
+      {%
+        set segment = [
+          'Product-менеджеры и маркетологи мобильных приложений с активной аудиторией'
+        ]
+      %}
+      {%
+        set conflict = [
+          'Есть потребность в коммуникации с пользователем, но нет инструментария'
+        ]
+      %}
+      {%
+        set artifact = [
+          'InAppStory — all-in-one платформа для визуальных коммуникаций внутри мобильных приложений'
+        ]
+      %}
+      {%
+        set artifactAttrs = [
+          'No-code: не требует постоянной разработки',
+          'Админка для создания и кастомизации контента',
+          '4 формата: сториз, in-app, баннеры, промо-игры',
+          'Кросс-платформенность',
+          'Креативная студия'
+        ]
+      %}
+      {%
+        set arguments = [
+          'InAppStory — all-in-one платформа для визуальных коммуникаций внутри мобильных приложений'
+        ]
+      %}
+      {%
+        set priceConditions = [
+          'Средний чек $2000/месяц, постоплата по результатам месяца',
+          'Интеграция: от 1 спринта разработки. Затем набор команды и контент-план'
+        ]
+      %}
+      {%
+        set exchangeConditions = [
+          'Бесплатный и неограниченный период интеграции',
+          'Пилот до 1 месяца на аудитории до 1 млн пользователей',
+          'Результат до оплаты'
+        ]
+      %}
+      {%
+        set companyAttrs = [
+          'Больше 6 лет на рынке, номер один в РФ',
+          'Работает с лидерами рынка, продукт в реестре ПО РФ',
+          'Отзывы на G2 и Capterra с рейтингом 5.0'
+        ]
+      %}
+      {% set initialModel = dkcp.dkcp(
+        values=values,
+        segment=segment,
+        conflict=conflict,
+        artifact=artifact,
+        artifactAttrs=artifactAttrs,
+        arguments=arguments,
+        priceConditions=priceConditions,
+        exchangeConditions=exchangeConditions,
+        companyAttrs=companyAttrs,
+        draft=true
+      ) %}
+      <div class="dkcp-scheme dkcp-scheme--first">
+        {{ initialModel | safe }}
+      </div>
+      <div class="ids__text-width">
+        <p class="caption">На&nbsp;крыше&nbsp;— ценность, которая объединяет компанию и&nbsp;клиента. В&nbsp;начале интенсива команда предполагала, что это вовлечение.</p>
+        <div class="ids__space M"></div>
+        <p>К&nbsp;Сониной студии мы вернёмся в&nbsp;главе <a href="#case-product">«Продукт»</a>. А&nbsp;проверку модели мы начали с&nbsp;того, кого в&nbsp;InAppStory считают своим клиентом.</p>
+        <p>В&nbsp;ДКЦП есть 34&nbsp;критерия корректности модели. Четыре из&nbsp;них относятся к&nbsp;описанию клиентского сегмента. Возьмём для&nbsp;примера один из&nbsp;них.</p>
+        <div class="with-sidenote">
+          <p><strong>Можем&nbsp;ли мы по&nbsp;описанию сегмента найти конкретных людей и&nbsp;обратиться к&nbsp;ним со&nbsp;своим предложением?</strong></p>
+          <div class="sidenote">
+            <p>
+              <strong class="case-sidenote-kicker">Корректность клиентского сегмента.</strong>
+              Формулировка проходит, только если в&nbsp;ней есть все четыре пункта.
+            </p>
+            <ul>
+              <li>Описывает конкретных людей, а&nbsp;не&nbsp;организацию и&nbsp;не&nbsp;абстракцию.</li>
+              <li>
+                Описывает длящееся состояние, а&nbsp;не&nbsp;событие из&nbsp;прошлого. Проверка: про&nbsp;человека можно
+                сказать «он такой и&nbsp;есть».
+              </li>
+              <li>По&nbsp;этим признакам людей можно найти и&nbsp;до&nbsp;них дотянуться.</li>
+              <li>Внутри нет мотивационного конфликта: ни&nbsp;желания, ни&nbsp;барьера, ни&nbsp;драйвера.</li>
+            </ul>
+          </div>
+        </div>
+        <p>
+          Команда назвала свой сегмент «продакт-менеджеры и&nbsp;маркетологи мобильных приложений с&nbsp;активной аудиторией» и&nbsp;перечислила признаки:
+        </p>
+        <ul class="case-tight-list case-hand-list--mixed">
+          <li><span class="case-hand-line case-hand-line--keep">аудитория больше 50 тысяч,</span></li>
+          <li>
+            <span class="case-hand-line case-hand-line--keep">несколько продуктов в&nbsp;приложении,</span>
+          </li>
+          <li><span class="case-hand-line case-hand-line--drop">хочет увеличить retention,</span></li>
+          <li>
+            <span class="case-hand-line case-hand-line--drop">хочет увеличить engagement,</span>
+          </li>
+          <li>
+            <span class="case-hand-line case-hand-line--keep">заходы чаще раза в&nbsp;неделю,</span>
+          </li>
+          <li>
+            <span class="case-hand-line">в&nbsp;бэклоге есть задача добавить сторис,</span>
+          </li>
+          <li><span class="case-hand-line case-hand-line--keep">средний доход на&nbsp;пользователя (ARPU) больше $10,</span></li>
+          <li><span class="case-hand-line">в&nbsp;команде нет ресурсов,</span></li>
+          <li><span class="case-hand-line">инструменты уже есть.</span></li>
+        </ul>
+        <p>По&nbsp;внутренней статистике InAppStory, за&nbsp;коммуникацию с&nbsp;пользователями приложения чаще отвечали маркетологи, чем продакт-менеджеры. <strong>Поэтому для&nbsp;этой модели мы выбрали продуктового маркетолога.</strong></p>
+        <p>Маркетолог хочет, чтобы пользователи возвращались в&nbsp;приложение (retention) и&nbsp;активнее им пользовались (engagement). Эти два желания мы убрали из&nbsp;описания сегмента и&nbsp;отложили до&nbsp;разбора мотивационного конфликта.</p>
+        <p>Ещё три пункта требовали уточнения. Как найти команды, у&nbsp;которых в&nbsp;бэклоге есть задача добавить сторис? Каких ресурсов им не&nbsp;хватает и&nbsp;для&nbsp;чего? Какие инструменты у&nbsp;них уже есть?</p>
+        <p>Для&nbsp;отбора приложений мы оставили четыре признака.</p>
+        <ul class="case-tight-list case-hand-list--keep">
+          <li><span class="case-hand-line">аудитория больше 50 тысяч,</span></li>
+          <li><span class="case-hand-line">несколько продуктов в&nbsp;приложении,</span></li>
+          <li><span class="case-hand-line">заходы чаще раза в&nbsp;неделю,</span></li>
+          <li><span class="case-hand-line">ARPU больше $10.</span></li>
+        </ul>
+        <p>Тем же&nbsp;способом прошлись по&nbsp;остальным блокам.</p>
+      </div>
+    </div>
+    <div class="ids__space XS"></div>
+    <div class="ids__wrapper L case-page">
+      <div class="case-jobs-bento case-field-promo">
+        <div class="case-field-promo-overflow-wrapper">
+          <div class="case-field-promo-stack">
+            <div class="case-field-promo-container case-field-promo-container--content">
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Клиентский сегмент</p>
+                  <p class="case-checkup-verdict case-checkup-verdict--bad">Некорректно</p>
+                  <p class="case-field-promo-transcript-heading">Текущая формулировка</p>
+                  <p>
+                    <strong>Название:</strong> Product-менеджеры и&nbsp;маркетологи мобильных приложений
+                    с&nbsp;активной аудиторией
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Критерии сегмента</p>
+                  <ul>
+                    <li>Отвечает за&nbsp;продукт или маркетинг мобильного приложения</li>
+                    <li>Аудитория мобильного приложения больше 50 тысяч</li>
+                    <li>В&nbsp;мобильном приложении больше 5 разных продуктов</li>
+                    <li>Пользователи заходят в&nbsp;мобильное приложение больше 1 раза в&nbsp;неделю</li>
+                    <li>Мобильное приложение постоянно обновляется</li>
+                    <li>ARPU приложения больше $10</li>
+                    <li>Высокая стоимость привлечения клиента</li>
+                    <li>Хочет увеличить retention мобильного приложения</li>
+                    <li>Хочет увеличить engagement мобильного приложения</li>
+                    <li>
+                      Конкуренты уже добавили сториз, геймификацию, inapp-сообщения или баннеры
+                    </li>
+                    <li>
+                      В&nbsp;беклоге есть задача добавить сториз, геймификацию, inapp-сообщения или
+                      баннеры
+                    </li>
+                    <li>В&nbsp;команде разработки нет ресурсов и/или компетенции для&nbsp;их добавления</li>
+                    <li>Или в&nbsp;приложении уже есть эти инструменты</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Критерии</p>
+                  <ul>
+                    <li>
+                      Описывает конкретных людей (физических лиц), а&nbsp;не&nbsp;организации или абстракции
+                    </li>
+                    <li>
+                      Описывает длящееся состояние, а&nbsp;не&nbsp;событие из&nbsp;прошлого (тест «ЯВЛЯЕТСЯ»)
+                    </li>
+                    <li>
+                      Критерии сегмента позволяют идентифицировать и&nbsp;достичь представителей (есть
+                      способ их найти и&nbsp;до&nbsp;них дотянуться)
+                    </li>
+                    <li>
+                      Не&nbsp;содержит элементов мотивационного конфликта (драйверов, барьеров, желаний)
+                    </li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Выявленные проблемы</p>
+                  <p><strong>Что сделано правильно</strong></p>
+                  <ul>
+                    <li>Описаны конкретные люди (product-менеджеры и&nbsp;маркетологи)</li>
+                    <li>
+                      Есть количественные критерии (MAU &gt; 50k, ARPU &gt; $10, заходы &gt; 1
+                      раз/неделю)
+                    </li>
+                    <li>Критерии позволяют идентифицировать представителей</li>
+                  </ul>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Мотивационный конфликт</p>
+                  <p class="case-checkup-verdict case-checkup-verdict--bad">Некорректно</p>
+                  <p class="case-field-promo-transcript-heading">Текущая формулировка</p>
+                  <p><strong>Конфликт 1: Маркетолог</strong></p>
+                  <ul>
+                    <li>Ситуация: Продукт-менеджер не&nbsp;добавляет инструменты для&nbsp;коммуникаций</li>
+                    <li>
+                      ОД: Использует другие каналы (SMS, push, email), ждёт реакции разработки
+                    </li>
+                    <li>Ущерб: Низкий ROMI, теряет уверенность, боится потерять работу</li>
+                    <li>Барьер: Известны все текущие инструменты</li>
+                    <li>ОД': Появятся создатели контента, быстрее тестирует гипотезы</li>
+                  </ul>
+                  <p><strong>Конфликт 2: Продукт-менеджер</strong></p>
+                  <ul>
+                    <li>Ситуация: Маркетинг требует инструменты, но&nbsp;нет ресурсов/экспертизы</li>
+                    <li>ОД: Делает временные решения, отнимающие ресурсы от&nbsp;основного продукта</li>
+                    <li>
+                      Ущерб: Недозарабатывает, тратит время разработки, не&nbsp;снижает отток, теряет
+                      уверенность
+                    </li>
+                    <li>Барьер: Контролирует разработку полностью</li>
+                    <li>ОД': Освободит ресурс, перестанет отвлекаться, успешнее онбоардит</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Критерии</p>
+                  <ul>
+                    <li>
+                      Определено чьё поведение меняется (представителя КС или другого человека в&nbsp;интересах КС)
+                    </li>
+                    <li>
+                      Определены основные элементы (Деятельность, ОД, ОД', Общая цель, драйвер и&nbsp;барьер)
+                    </li>
+                    <li>ОД и&nbsp;ОД' действительно несовместимы (существует П1П)</li>
+                    <li>Допущения драйверов и&nbsp;барьеров сходятся</li>
+                    <li>В&nbsp;мотивационном конфликте отсутствует упоминание артефакта компании</li>
+                    <li>Понятен ущерб от&nbsp;текущего образа действия</li>
+                    <li>Нет барьеров, сформулированных «через отсутствие»</li>
+                    <li>Нет искажения «хочу, но&nbsp;не&nbsp;могу»</li>
+                    <li>Представлены априорные и&nbsp;апостериорные конфликты</li>
+                    <li>Для&nbsp;B2B представлены личные и&nbsp;организационные конфликты</li>
+                    <li>Есть свидетельства из&nbsp;исследований о&nbsp;содержании МК</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Выявленные проблемы</p>
+                  <p><strong>Что сделано правильно</strong></p>
+                  <ul>
+                    <li>Определено, чьё поведение меняется (маркетолог и&nbsp;продукт-менеджер)</li>
+                    <li>Понятен ущерб от&nbsp;текущего ОД</li>
+                    <li>Отсутствует упоминание артефакта InAppStory</li>
+                  </ul>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Артефакт</p>
+                  <p class="case-checkup-verdict case-checkup-verdict--ok">Корректно</p>
+                  <p class="case-field-promo-transcript-heading">Текущая формулировка</p>
+                  <p>
+                    InAppStory — платформа (SaaS), которая позволяет создавать и&nbsp;настраивать
+                    визуальные коммуникации с&nbsp;помощью визуального редактора и&nbsp;публиковать их в&nbsp;мобильном приложении без&nbsp;привлечения команды разработки.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Критерии</p>
+                  <ul>
+                    <li>Указан класс артефакта (потребительская категория)</li>
+                    <li>
+                      Идентифицирован тип (цепочка, мастерская, сеть) артефакта и&nbsp;его составляющих
+                    </li>
+                    <li>Среди составляющих артефакта отсутствуют атрибуты</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Выявленные факты</p>
+                  <p><strong>Что сделано правильно</strong></p>
+                  <ul>
+                    <li>Указан класс артефакта: SaaS-платформа для&nbsp;визуальных коммуникаций</li>
+                    <li>Определена потребительская категория: инструменты для&nbsp;inapp-маркетинга</li>
+                    <li>Описание не&nbsp;содержит атрибутов, только суть артефакта</li>
+                  </ul>
+                  <p>
+                    <strong
+                      >Тип артефакта по&nbsp;Stabell &amp; Fjeldstad: мастерская (Value Shop)</strong
+                    >
+                    — решение уникальной проблемы клиента через предоставление инструментов и&nbsp;экспертизы.
+                  </p>
+                  <p>Признаки:</p>
+                  <ul>
+                    <li>Решает специфическую проблему (коммуникации в&nbsp;мобильном приложении)</li>
+                    <li>Предоставляет инструменты для&nbsp;самостоятельной работы</li>
+                    <li>Включает консультационную поддержку (креативная студия)</li>
+                    <li>
+                      Ценность создаётся через решение проблемы, а&nbsp;не&nbsp;через стандартизированный
+                      процесс
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Атрибуты</p>
+                  <p class="case-checkup-verdict case-checkup-verdict--bad">Некорректно</p>
+                  <p class="case-field-promo-transcript-heading">Текущая формулировка</p>
+                  <ul>
+                    <li>
+                      <strong>No-code решение</strong> — не&nbsp;требует постоянного привлечения команды
+                      разработки
+                    </li>
+                    <li>
+                      <strong>Удобная админка</strong> с&nbsp;широкими возможностями по&nbsp;созданию и&nbsp;кастомизации контента
+                    </li>
+                    <li>
+                      <strong>4 формата</strong> — сториз, inapp-сообщения, баннеры и&nbsp;промо-игры
+                      (уникально)
+                    </li>
+                    <li>
+                      <strong>Кросс-платформенность</strong> — работает на&nbsp;всех платформах и&nbsp;устройствах
+                    </li>
+                    <li>
+                      <strong>Креативная студия</strong> — может помочь экспертизой и&nbsp;ресурсом в&nbsp;создании контента (уникально)
+                    </li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Критерии</p>
+                  <ul>
+                    <li>Атрибуты отделены от&nbsp;артефактов по&nbsp;критериям</li>
+                    <li>Атрибуты артефакта отделены от&nbsp;атрибутов компании</li>
+                    <li>Атрибуты соответствуют своему типу (цепочка, мастерская, сеть)</li>
+                    <li>
+                      Атрибуты сформулированы как конкретные свойства или конкретные функции (набора
+                      или составных частей)
+                    </li>
+                    <li>
+                      Присутствуют уникальные атрибуты (таких, которых нет у&nbsp;категории и/или
+                      конкурентов)
+                    </li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Выявленные проблемы</p>
+                  <p><strong>Что сделано правильно</strong></p>
+                  <ul>
+                    <li>Есть уникальные атрибуты (4 формата, креативная студия)</li>
+                    <li>Атрибуты отделены от&nbsp;атрибутов компании</li>
+                    <li>Присутствует разнообразие типов атрибутов</li>
+                  </ul>
+                  <p><strong>Критические проблемы</strong></p>
+                  <p>
+                    <strong>Смешение артефактов и&nbsp;атрибутов.</strong> «Креативная студия» — это
+                    отдельный артефакт (услуга), а&nbsp;не&nbsp;атрибут платформы.
+                  </p>
+                  <p>
+                    <strong>Неконкретные формулировки.</strong> «Удобная админка» — оценочное
+                    суждение, а&nbsp;не&nbsp;конкретное свойство. «Широкие возможности» — размытая
+                    формулировка. Что значит «удобная»? Для&nbsp;кого? По&nbsp;каким критериям?
+                  </p>
+                  <p>
+                    <strong>Недостаточная детализация.</strong> «No-code решение» — слишком общо.
+                    Что конкретно можно делать без&nbsp;кода? «Кросс-платформенность» — какие именно
+                    платформы? iOS, Android, Web?
+                  </p>
+                  <p>
+                    <strong>Не&nbsp;все атрибуты соответствуют типу «мастерская».</strong> Для&nbsp;мастерской
+                    важны гибкость настройки, экспертиза, решение специфических задач. Текущие
+                    атрибуты больше похожи на&nbsp;атрибуты «цепочки» (стандартизированные функции).
+                  </p>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Вклад клиента</p>
+                  <p class="case-checkup-verdict case-checkup-verdict--ok">Корректно</p>
+                  <p class="case-field-promo-transcript-heading">Текущая формулировка</p>
+                  <p><strong>Материальный вклад</strong></p>
+                  <ul>
+                    <li>В&nbsp;зависимости от&nbsp;MAU и&nbsp;выбранных инструментов</li>
+                    <li>Средний чек: $2000/месяц</li>
+                    <li>Постоплата по&nbsp;результатам каждого месяца</li>
+                  </ul>
+                  <p><strong>Нематериальный вклад</strong></p>
+                  <ul>
+                    <li>Первый шаг — интеграция: от&nbsp;1 спринта команды разработки</li>
+                    <li>Второй шаг — набор и&nbsp;обучение команды</li>
+                    <li>Третий шаг — создание контент-плана и&nbsp;контента</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Критерии</p>
+                  <ul>
+                    <li>Определён материальный вклад</li>
+                    <li>Определён нематериальный вклад</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Выявленные факты</p>
+                  <p><strong>Что сделано правильно</strong></p>
+                  <ul>
+                    <li>Определён материальный вклад (деньги)</li>
+                    <li>Определён нематериальный вклад (время, усилия)</li>
+                    <li>Есть конкретика по&nbsp;срокам (1 спринт)</li>
+                  </ul>
+                  <p><strong>Что можно улучшить</strong></p>
+                  <ul>
+                    <li>Детализация нематериального вклада количественно отсутствует</li>
+                    <li>Не&nbsp;указано, сколько человек нужно в&nbsp;команде</li>
+                    <li>Не&nbsp;указаны временные затраты на&nbsp;каждый шаг</li>
+                  </ul>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Условия обмена</p>
+                  <p class="case-checkup-verdict case-checkup-verdict--ok">Корректно</p>
+                  <p class="case-field-promo-transcript-heading">Текущая формулировка</p>
+                  <ul>
+                    <li>Бесплатный и&nbsp;неограниченный период интеграции</li>
+                    <li>Период пилотного запуска (до&nbsp;1 мес, до&nbsp;1 млн пользователей)</li>
+                    <li>Подписание договора и&nbsp;выход в&nbsp;полноценную эксплуатацию</li>
+                    <li>Результат получается до&nbsp;оплаты — в&nbsp;рамках пилотного месяца</li>
+                  </ul>
+                  <p><strong>Гарантии</strong></p>
+                  <ul>
+                    <li>SLA на&nbsp;работу сервиса</li>
+                    <li>Постоплата по&nbsp;результатам каждого месяца</li>
+                    <li>Страховка профессиональной ответственности на $1 млн</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Критерии</p>
+                  <ul>
+                    <li>
+                      Описывает характеристики процесса или действий, которые необходимо клиенту
+                      предпринять для&nbsp;получения артефакта
+                    </li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Выявленные факты</p>
+                  <p><strong>Что сделано правильно</strong></p>
+                  <ul>
+                    <li>Чётко описан процесс от&nbsp;начала до&nbsp;результата</li>
+                    <li>Указаны этапы и&nbsp;их последовательность</li>
+                    <li>Описаны действия клиента на&nbsp;каждом этапе</li>
+                    <li>Гарантии снижают риски</li>
+                  </ul>
+                  <p><strong>Что можно улучшить</strong></p>
+                  <ul>
+                    <li>Детализация содержания каждого этапа отсутствует</li>
+                    <li>Не&nbsp;указаны критерии перехода между этапами</li>
+                  </ul>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Атрибуты компании</p>
+                  <p class="case-checkup-verdict case-checkup-verdict--bad">Некорректно</p>
+                  <p class="case-field-promo-transcript-heading">Текущая формулировка</p>
+                  <ul>
+                    <li>Больше 6 лет на&nbsp;рынке</li>
+                    <li>Номер один в&nbsp;РФ</li>
+                    <li>Работают с&nbsp;лидерами рынка</li>
+                    <li>Продукт в&nbsp;реестре ПО&nbsp;РФ</li>
+                    <li>Международная компания, клиенты по&nbsp;всему миру</li>
+                    <li>Публикации в&nbsp;СМИ</li>
+                    <li>Отзывы на&nbsp;G2 и&nbsp;Capterra с&nbsp;рейтингом 5.0</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Критерии</p>
+                  <ul>
+                    <li>Атрибуты сформулированы как проверяемые характеристики или особенности</li>
+                    <li>Нет перетёкших ценностей или недоказанных утверждений</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Выявленные проблемы</p>
+                  <p><strong>Что сделано правильно</strong></p>
+                  <ul>
+                    <li>Большинство атрибутов проверяемы (6 лет, рейтинг 5.0, реестр ПО)</li>
+                    <li>Есть социальные доказательства (отзывы, публикации)</li>
+                  </ul>
+                  <p><strong>Проблемы</strong></p>
+                  <p>
+                    <strong>Недоказанные утверждения.</strong> «Номер один в&nbsp;РФ» — по&nbsp;какому
+                    критерию? Кто это подтвердил? «Работают с&nbsp;лидерами рынка» — кто конкретно? Можно
+                    ли&nbsp;это проверить?
+                  </p>
+                  <p>
+                    <strong>Неконкретные формулировки.</strong> «Публикации в&nbsp;СМИ» — в&nbsp;каких?
+                    Сколько? О&nbsp;чём? «Клиенты по&nbsp;всему миру» — сколько? В&nbsp;каких странах?
+                  </p>
+                  <p>
+                    <strong>Отсутствие связи с&nbsp;ценностями и&nbsp;барьерами.</strong> Не&nbsp;ясно, как эти
+                    атрибуты снижают барьеры клиента. Не&nbsp;поддерживают заявленные ценности (которых
+                    тоже нет).
+                  </p>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Ценности</p>
+                  <p class="case-checkup-verdict">Невозможно определить</p>
+                  <p class="case-field-promo-transcript-heading">Текущая формулировка</p>
+                  <ul>
+                    <li><strong>Вовлечение</strong> (гипотеза)</li>
+                  </ul>
+                  <p>
+                    В&nbsp;брифе отсутствует детальная информация о&nbsp;ценностях. Требуется дополнительная
+                    проработка.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Критерии</p>
+                  <ul>
+                    <li>
+                      Формулировка в&nbsp;1–2 слова. Если хочется больше — скорее всего это аргумент
+                    </li>
+                    <li>
+                      Ценность описывает не&nbsp;физические свойства продукта, а&nbsp;то, что он
+                      символизирует. Можно ли&nbsp;потрогать, измерить или сфотографировать эту ценность?
+                      Если да — это скорее всего атрибут
+                    </li>
+                    <li>Можно предположить встраивание этой ценности в&nbsp;некоторую иерархию?</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Выявленные факты</p>
+                  <p>
+                    <strong>Проблема.</strong> Ценности практически не&nbsp;проработаны. Одно слово
+                    «Вовлечение» недостаточно для&nbsp;полноценного анализа.
+                  </p>
+                  <p><strong>Вопросы</strong></p>
+                  <ul>
+                    <li>
+                      «Вовлечение» — это ценность для&nbsp;клиента или результат использования продукта?
+                    </li>
+                    <li>Если это ценность, то в&nbsp;какую иерархию она встраивается?</li>
+                    <li>Какие ещё ценности важны для&nbsp;целевого сегмента?</li>
+                  </ul>
+                  <p><strong>Анализ «Вовлечения»</strong></p>
+                  <ul>
+                    <li>Формулировка: 1 слово</li>
+                    <li>Нельзя потрогать</li>
+                    <li>Но&nbsp;это скорее результат/метрика, чем символический смысл</li>
+                    <li>
+                      «Вовлечение» — это то, что клиент хочет получить для&nbsp;своих пользователей, но&nbsp;не&nbsp;обязательно его собственная ценность
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Аргументы</p>
+                  <p class="case-checkup-verdict case-checkup-verdict--bad">Некорректно</p>
+                  <p class="case-field-promo-transcript-heading">Текущая формулировка</p>
+                  <p>
+                    <strong>Аргумент о&nbsp;клиенте и&nbsp;артефакте (1 + 3):</strong> InAppStory — all-in-one
+                    платформа для&nbsp;визуальных коммуникаций внутри мобильных приложений.
+                  </p>
+                  <p>В&nbsp;брифе представлен только один готовый аргумент.</p>
+                  <p class="case-field-promo-transcript-heading">Критерии</p>
+                  <ul>
+                    <li>Аргументы представляют собой полные законченные предложения</li>
+                    <li>Нет аргументов, связанных менее чем с&nbsp;двумя элементами</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Выявленные проблемы</p>
+                  <p>
+                    <strong>Проблема.</strong> Представлен только 1 аргумент из&nbsp;8 обязательных.
+                    Модель не&nbsp;может функционировать без&nbsp;полного набора аргументов.
+                  </p>
+                  <p><strong>Текущий аргумент</strong></p>
+                  <ul>
+                    <li>Формально корректен (полное предложение)</li>
+                    <li>Связывает 2 элемента (клиент + артефакт)</li>
+                    <li>Но&nbsp;слишком общий, не&nbsp;раскрывает связь</li>
+                  </ul>
+                  <p><strong>Отсутствуют</strong></p>
+                  <ul>
+                    <li>О&nbsp;клиенте и&nbsp;конфликте (1 + 2 → 9)</li>
+                    <li>О&nbsp;конфликте, артефакте и&nbsp;атрибуте (2 + 3 + 4 → 9)</li>
+                    <li>Об&nbsp;артефакте и&nbsp;материальном вкладе (3 + 5 → 9)</li>
+                    <li>Об&nbsp;условиях обмена и&nbsp;нематериальном вкладе (6 + 5 → 9)</li>
+                    <li>О&nbsp;ценности и&nbsp;атрибутах компании (8 + 7 → 9)</li>
+                    <li>О&nbsp;клиенте и&nbsp;ценности (1 + 8 → 9)</li>
+                    <li>Об&nbsp;атрибуте и&nbsp;ценности (4 + 8 → 9)</li>
+                  </ul>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Метамодельные искажения</p>
+                  <p class="case-checkup-verdict case-checkup-verdict--bad">Некорректно</p>
+                  <p class="case-field-promo-transcript-heading">Критерии</p>
+                  <ul>
+                    <li>
+                      Все формулировки блоков модели не&nbsp;содержат невосстановимых из&nbsp;контекста
+                      метамодельных искажений
+                    </li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Выявленные искажения</p>
+                  <p><strong>Номинализации</strong> (процессы → существительные):</p>
+                  <ul>
+                    <li>«коммуникация с&nbsp;пользователями» → кто с&nbsp;кем коммуницирует? о&nbsp;чём? как?</li>
+                    <li>«вовлечение» → вовлечение во&nbsp;что? кем? как измеряется?</li>
+                    <li>«онбординг» → кто кого онбордит? какими действиями?</li>
+                    <li>«интеграция» → кто что интегрирует? как?</li>
+                  </ul>
+                  <p><strong>Неконкретные глаголы:</strong></p>
+                  <ul>
+                    <li>«увеличить retention» → на&nbsp;сколько? за&nbsp;какой период? как измерить?</li>
+                    <li>«освободить ресурс» → сколько времени? каких людей?</li>
+                    <li>«улучшить» → по&nbsp;каким критериям?</li>
+                  </ul>
+                  <p><strong>Универсальные кванторы (обобщения):</strong></p>
+                  <ul>
+                    <li>«все платформы и&nbsp;устройства» → какие конкретно?</li>
+                    <li>«лидеры рынка» → кто именно?</li>
+                    <li>«широкие возможности» → какие конкретно?</li>
+                  </ul>
+                  <p><strong>Модальные операторы:</strong></p>
+                  <ul>
+                    <li>«может помочь» → в&nbsp;каких случаях? насколько?</li>
+                    <li>«должен» → по&nbsp;чьему мнению? почему?</li>
+                  </ul>
+                  <p><strong>Пропущенные референтные индексы:</strong></p>
+                  <ul>
+                    <li>«команда разработки» → сколько человек? какой квалификации?</li>
+                    <li>«новый функционал» → какой именно?</li>
+                    <li>«удобная админка» → удобная для&nbsp;кого? по&nbsp;каким критериям?</li>
+                  </ul>
+                  <p><strong>Причинно-следственные связи:</strong></p>
+                  <ul>
+                    <li>«высокая стоимость привлечения → нужен retention» — связь не&nbsp;доказана</li>
+                    <li>
+                      «no-code → не&nbsp;нужны разработчики» — упрощение (интеграция всё равно нужна)
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="case-field-promo-container case-field-promo-container--stub">
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__space M"></div>
+      <div class="ids__text-width">
+        <p>По итогам проверки стало ясно, что доработать нужно пять блоков из&nbsp;девяти. Мы отметили их красным.</p>
+      </div>
+      {{
+        dkcp.dkcp(
+          values=values,
+          segment=segment,
+          conflict=conflict,
+          artifact=artifact,
+          artifactAttrs=artifactAttrs,
+          arguments=arguments,
+          priceConditions=priceConditions,
+          exchangeConditions=exchangeConditions,
+          companyAttrs=companyAttrs,
+          draft=true,
+          bad=[1, 2, 4, 7, 9]
+        )
+      }}
+      <div class="ids__text-width">
+        <div class="with-sidenote" id="case-ice-cream">
+          <p>При&nbsp;проверке ДКЦП мы сразу заметили в&nbsp;блоке №&nbsp;2 классическую ловушку. <strong>Когда у&nbsp;нас есть готовое решение, легко принять его отсутствие за&nbsp;проблему клиента.</strong></p>
+          <p>Аспирин не&nbsp;решает «проблему отсутствия аспирина». Он решает проблему головной боли, которая мешает работать.</p>
+          <p>А&nbsp;что мы узнаем о&nbsp;проблеме маркетолога, если уберём из&nbsp;формулировки команды упоминание об&nbsp;инструменте?</p>
+          <p>«Есть потребность в&nbsp;коммуникации с&nbsp;пользователем<s>, но&nbsp;нет инструментария</s>».</p>
+          <p>Пока только то, что маркетологу нужно общаться с&nbsp;пользователями. А&nbsp;чем его не&nbsp;устраивает привычный способ общения? Что он рискует потерять, если начнёт действовать иначе?</p>
+          <figure class="sidenote case-video-note">
+            <div class="case-video-note__player">
+              <video
+                width="960"
+                height="720"
+                controls
+                playsinline
+                preload="none"
+                aria-labelledby="case-ice-cream-caption"
+                poster="/assets/projects/inappstory/ice-cream.jpg"
+                src="/assets/projects/inappstory/ice-cream.mp4"
+              >
+                <track kind="captions" label="Русский" srclang="ru" src="/assets/projects/inappstory/ice-cream.vtt" default>
+                <a href="/assets/projects/inappstory/ice-cream.mp4">Смотреть видео</a>
+              </video>
+              <button type="button" aria-label="Смотреть спойлер от Жени Арутюнова, 4 секунды" hidden>
+                <span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5Z"/></svg>
+                  0:04
+                </span>
+              </button>
+            </div>
+            <figcaption id="case-ice-cream-caption">Женя Арутюнов, арт-директор</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__space M"></div>
+      <div class="ids__text-width">
+        <h2 class="S case-toc-target" id="case-client">Клиент и&nbsp;конфликт</h2>
+        <div class="case-ksc-module is-open">
+          {{ dkcp.previewIcon([1, 2]) }}
+          <div class="case-ksc-module__body">
+            <div class="ksc-program-row__summary">
+              Описываем клиента, формулируем гипотезы о&nbsp;его мотивационном конфликте
+              и&nbsp;проверяем их в&nbsp;интервью.
+            </div>
+          </div>
+        </div>
+        <p>«Запустили категорию, а&nbsp;её не&nbsp;заметили». Возьмём пример из&nbsp;ритейла. Покупатели по-прежнему заходили в&nbsp;приложение за&nbsp;привычными товарами и&nbsp;проходили мимо новой полки.</p>
+        <p>У&nbsp;обычного баннера в&nbsp;приложении было важное для&nbsp;маркетолога преимущество. Чтобы рассказать о&nbsp;новой категории, нужна была всего «одна картинка на&nbsp;всех».</p>
+        <p>У&nbsp;маркетолога есть веские причины и&nbsp;изменить привычный способ общения с&nbsp;покупателями, и&nbsp;сохранить его. В&nbsp;ДКЦП мы называем такое противоречие <strong>мотивационным конфликтом</strong>.</p>
+        <p>К&nbsp;началу интенсива команда InAppStory уже проводила интервью с&nbsp;клиентами. Но&nbsp;разглядеть в&nbsp;транскриптах противоречие нам тогда не&nbsp;удалось.</p>
+        <p>В&nbsp;гайд для&nbsp;новых интервью мы включили вопрос <strong>«Чем было удобно старое решение?»</strong> Так мы выясняли, что клиенту важно сохранить, даже когда он уже решил что-то изменить.</p>
+        <p>Вспомним пример с&nbsp;магазином. Один баннер на&nbsp;всех экономил маркетологу время. Как запустить кампанию так&nbsp;же быстро, если теперь для&nbsp;каждой группы покупателей нужно подготовить свой баннер?</p>
+      </div>
+    </div>
+    <div class="ids__space M"></div>
+    <div class="ids__wrapper L case-page">
+      <div class="case-jobs-bento case-field-promo case-pages--half">
+        <div class="case-field-promo-overflow-wrapper">
+          <div class="case-field-promo-stack">
+            <div class="case-field-promo-container case-field-promo-container--content">
+          <div
+            class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+            data-checkup-source
+          >
+            <div class="case-field-promo-transcript">
+              <p class="case-field-promo-transcript-title">Гайд интервью</p>
+              <p class="case-field-promo-transcript-heading">Жизнь до&nbsp;InAppStory</p>
+              <ul>
+                <li>Как вы коммуницировали с&nbsp;пользователями до&nbsp;InAppStory?</li>
+                <li>Чем было удобно старое решение?</li>
+                <li>Чего не&nbsp;хватало, из-за&nbsp;чего начали искать?</li>
+                <li>Почему решили сменить решение?</li>
+                <li>Какие инструменты in-app коммуникаций были до&nbsp;поиска нового?</li>
+                <li>Как синхронизируются продуктовые и&nbsp;маркетинговые команды?</li>
+                <li>Кто, когда и&nbsp;по&nbsp;какому поводу приходит с&nbsp;запросом?</li>
+                <li>О&nbsp;чём спорят продакты и&nbsp;маркетологи?</li>
+              </ul>
+              <p class="case-field-promo-transcript-heading">Проблема и&nbsp;поиск</p>
+              <ul>
+                <li>Кто инициирует поиск стороннего решения?</li>
+                <li>В&nbsp;какой момент поняли, что прежний способ не&nbsp;работает, и&nbsp;в&nbsp;чём была неэффективность?</li>
+                <li>Что стало триггером искать вендора?</li>
+                <li>Что произошло, после чего стало ясно, что как раньше жить нельзя?</li>
+                <li>Как был устроен поиск и&nbsp;кто в&nbsp;нём участвовал?</li>
+                <li>Где искали: запросы, чаты, промпты?</li>
+                <li>Рассматривали ли&nbsp;разработку инхаус и&nbsp;почему отказались?</li>
+                <li>Какие были кандидаты и&nbsp;в&nbsp;чём их сильные стороны?</li>
+                <li>Как сравнивают «делать самим» и&nbsp;«купить»?</li>
+                <li>Были ли&nbsp;ресурсы на&nbsp;своё решение и&nbsp;кто это стопорил?</li>
+              </ul>
+              <p class="case-field-promo-transcript-heading">Выбор и&nbsp;покупка</p>
+              <ul>
+                <li>По&nbsp;каким критериям выбирали?</li>
+                <li>Из&nbsp;каких вариантов в&nbsp;итоге выбирали и&nbsp;кто участвовал в&nbsp;решении?</li>
+                <li>Почему остановились на&nbsp;InAppStory?</li>
+                <li>Какой аргумент в&nbsp;пользу решения перевесил?</li>
+                <li>Кто владелец бюджета, который утвердил покупку?</li>
+                <li>Были ли&nbsp;строгие рамки по&nbsp;бюджету?</li>
+                <li>Кто был против и&nbsp;какие были аргументы?</li>
+                <li>Почему не&nbsp;выбрали разработку инхаус?</li>
+              </ul>
+              <p class="case-field-promo-transcript-heading">Жизнь с&nbsp;InAppStory</p>
+              <ul>
+                <li>Чем InAppStory нравится?</li>
+                <li>Какой функционал используете чаще?</li>
+                <li>Есть ли&nbsp;что-то, что хотелось бы&nbsp;добавить?</li>
+                <li>В&nbsp;чём ценность решения?</li>
+                <li>Какой эффект считаете самым ценным?</li>
+                <li>Что-то, о&nbsp;чём не&nbsp;думали раньше?</li>
+                <li>Решает ли&nbsp;InAppStory проблемы, которые были с&nbsp;прошлым решением?</li>
+                <li>Какие проблемы не&nbsp;удалось решить?</li>
+              </ul>
+            </div>
+          </div>
+            </div>
+          <div class="case-field-promo-container case-field-promo-container--stub">
+            <div class="case-field-promo-image"></div>
+            <div class="case-field-promo-image"></div>
+            <div class="case-field-promo-image"></div>
+            <div class="case-field-promo-image"></div>
+            <div class="case-field-promo-image"></div>
+            <div class="case-field-promo-image"></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ids__space M"></div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__text-width">
+        <p>Пока команда InAppStory проводила интервью с&nbsp;клиентами по&nbsp;этому гайду, Михаил Руденко поговорил с&nbsp;Максом Фёдоровым. Макс был клиентом InAppStory ещё в&nbsp;роли Global CMO Dodo Pizza.</p>
+        <p>Помните, в&nbsp;первой версии модели у&nbsp;маркетолога «нет инструментария»? А&nbsp;когда Макс пришёл в&nbsp;Dodo Pizza, <strong>в&nbsp;приложении уже были сторис.</strong> Одну и&nbsp;ту&nbsp;же историю можно было показать сразу всем пользователям. Зачем&nbsp;же Максу понадобилась InAppStory?</p>
+      </div>
+    </div>
+    <div class="ids__space XS"></div>
+    <div class="ids__wrapper L case-page">
+      <div class="case-jobs-bento case-field-promo">
+        <div class="case-field-promo-overflow-wrapper">
+          <div class="case-field-promo-stack">
+            <div class="case-field-promo-container case-field-promo-container--content">
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Интервью с&nbsp;Максом Фёдоровым</p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">00:00</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    Есть приложение, не&nbsp;у&nbsp;всех же&nbsp;продуктов есть приложение, он в&nbsp;Космобиле.
+                  </p>
+                  <p>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>
+                    Но&nbsp;когда вы то ты, понятное дело, хочешь его использовать для&nbsp;такой максимально
+                    эффективной коммуникации с&nbsp;клиентом.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и</mark
+                    >
+                  </p>
+                  <p>
+                    Но&nbsp;именно инструмент Stories, он стал де-факто каким-то стандартом очень
+                    популярным.
+                  </p>
+                  <p>
+                    <mark>Упс, это секретная информация, мы не&nbsp;можем вам</mark>
+                  </p>
+                  <p>Он же&nbsp;исторически пришел с&nbsp;инсты.</p>
+                  <p>
+                    <mark>Упс, это секретная информация, мы не&nbsp;можем вам это</mark>
+                  </p>
+                  <p>Это очень нативная штука истории.</p>
+                  <p>
+                    И&nbsp;был уже какой-то длительный период, когда их в&nbsp;приложениях редко где было, но,
+                    не&nbsp;знаю, условные лет 6-7 назад начался вот такой вот пик популярности истории в&nbsp;приложениях.
+                  </p>
+                  <p>
+                    Ну, соответственно, для&nbsp;меня это бесплатный прямой канал коммуникации с&nbsp;моими
+                    клиентами.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная информация, мы не&nbsp;можем
+                      вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология,
+                      с&nbsp;помощью которых можно управлять ценностным</mark
+                    >
+                  </p>
+                  <p>
+                    <mark
+                      >предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять,
+                      когда потребуется. Упс, это секретная информация, мы не&nbsp;можем вам это
+                      показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и</mark
+                    >
+                  </p>
+                  <p>
+                    А&nbsp;что получается обычно в&nbsp;командах, которые занимаются продуктом в&nbsp;компаниях
+                    таких?
+                  </p>
+                  <p>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>
+                    Есть продукты, ну&nbsp;и&nbsp;почти всегда, ну&nbsp;так не&nbsp;буду обобщать совсем, но, скорее
+                    всего, это прям, наверное, всегда.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная информация, мы не&nbsp;можем
+                      вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология,
+                      с&nbsp;помощью которых можно управлять ценностным</mark
+                    >
+                  </p>
+                  <p>
+                    <mark>предложением: анализировать его у&nbsp;конкурентов, создавать</mark>
+                  </p>
+                  <p>
+                    И&nbsp;в&nbsp;целом, и&nbsp;в&nbsp;Dodo, когда я приходил, и&nbsp;сюда, когда я пришел, базовые сторис
+                    были, то есть ты можешь что-то показать всем клиентам, но&nbsp;ты Там начинается
+                    дальше огромный список то, чего я не&nbsp;могу сделать, а&nbsp;мне хочется.
+                  </p>
+                  <p>То есть я не&nbsp;могу там медиа поставить, какой-то файл со&nbsp;звуком или видео.</p>
+                  <p>
+                    <mark>Упс, это секретная информация, мы не&nbsp;можем</mark>
+                  </p>
+                  <p>Я не&nbsp;могу персонализированно сделать.</p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП?</mark
+                    >
+                  </p>
+                  <p>
+                    Нет у&nbsp;меня возможности что-то понажимать, кнопочки сделать, сурвей и&nbsp;так далее.
+                  </p>
+                  <p>
+                    Нет у&nbsp;меня возможности построить ветки, что если он выбрал это в&nbsp;одной истории,
+                    покажи ему это.
+                  </p>
+                  <p>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>
+                    И&nbsp;ты, когда понимаешь этот гэп и&nbsp;приходишь к&nbsp;айтишникам и&nbsp;пытаешься им это
+                    присунуть, первичная реакция – это потрясающе, потому что я второй раз прохожу
+                    этот абсолютно идентичный процесс.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная информация, мы не&nbsp;можем
+                      вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология,
+                      с</mark
+                    >
+                  </p>
+                  <p>
+                    В&nbsp;смысле, у&nbsp;нас как бы&nbsp;давай хочешь, если это вносить в&nbsp;бэклог, ну, будем как бы&nbsp;смотреть, сравнивать это с&nbsp;другими приоритетами и&nbsp;искать как бы&nbsp;ресурсы.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте</mark
+                    >
+                  </p>
+                  <p>
+                    Плюс, ну, мы же&nbsp;знаем, что есть всегда этот эффект, что, ну, ладно, не&nbsp;всегда,
+                    но&nbsp;в&nbsp;большинстве случаев, по&nbsp;моему опыту, есть эффект, что айтишники все время
+                    на&nbsp;этапе планирования сильно underestimated.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная информация, мы не&nbsp;можем
+                      вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология,
+                      с&nbsp;помощью которых можно управлять ценностным</mark
+                    >
+                  </p>
+                  <p>
+                    <mark
+                      >предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять,
+                      когда потребуется. Упс, это секретная информация, мы не&nbsp;можем вам это
+                      показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная
+                      информация, мы не&nbsp;можем вам это показать. Давайте</mark
+                    >
+                  </p>
+                  <p>
+                    <mark
+                      >лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов,</mark
+                    >
+                  </p>
+                  <p>
+                    В&nbsp;тот момент еще особо конкурентов вообще не&nbsp;было, потом вот эти турки
+                    появились, но&nbsp;все равно они, ну, по&nbsp;сути, на&nbsp;самом деле, конкуренции вот именно
+                    такой серьезной этому продукту у&nbsp;нас здесь в&nbsp;России нету.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная информация, мы не&nbsp;можем
+                      вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология,
+                      с&nbsp;помощью которых можно управлять ценностным</mark
+                    >
+                  </p>
+                  <p>
+                    <mark
+                      >предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять,
+                      когда потребуется. Упс, это секретная информация, мы не&nbsp;можем вам это
+                      показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная
+                      информация, мы не&nbsp;можем вам это показать. Давайте</mark
+                    >
+                  </p>
+                  <p>
+                    <mark>лучше расскажем про&nbsp;ДКЦП? Это</mark>
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">07:23</span>
+                    <span class="case-field-promo-transcript-speaker">Миша Руденко</span>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно</mark
+                    >
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">07:35</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>
+                    Ты приходишь, делаешь инвентаризацию, что там есть, прямо на&nbsp;первом условном
+                    месяце онбординга, какие каналы собственных коммуникаций есть.
+                  </p>
+                  <p>
+                    Я же&nbsp;приходил в&nbsp;Dodo еще с&nbsp;аджендой, у&nbsp;меня было два основных, в&nbsp;моей
+                    предвыборной программе было две основных темы, то есть инвестируем в&nbsp;бренд,
+                    инвестируем в&nbsp;персонализацию.
+                  </p>
+                  <p>
+                    Персонализация или там Customer Value Management – это очень много про&nbsp;то, как
+                    достучаться до&nbsp;клиента.
+                  </p>
+                  <p>И&nbsp;там основное активы – это каналы коммуникации.</p>
+                  <p>
+                    Они могут быть собственные внутри, могут быть и&nbsp;внешние, потому что теоретически
+                    можешь и&nbsp;через внешние каналы персонализированно достучаться до&nbsp;своих клиентов.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением:</mark
+                    >
+                  </p>
+                  <p>То есть я в&nbsp;целом могу и&nbsp;внешние каналы использовать под&nbsp;это.</p>
+                  <p>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>Соответственно, когда я инвентаризацию провел, о, Stories есть прекрасно.</p>
+                  <p>Следующий вопрос, а&nbsp;что там в&nbsp;Stories?</p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте
+                      лучше</mark
+                    >
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">08:55</span>
+                    <span class="case-field-promo-transcript-speaker">Миша Руденко</span>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте</mark
+                    >
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">09:06</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    именно Stories, а&nbsp;не&nbsp;что-то другое, или вот ты лучше...
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">09:08</span>
+                    <span class="case-field-promo-transcript-speaker">Миша Руденко</span>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда</mark
+                    >
+                  </p>
+                  <p>Онбординг?</p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">09:28</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    Ну, онбординг, кстати, тоже я забыл про&nbsp;него.
+                  </p>
+                  <p>Ну, или работа с&nbsp;оттоком.</p>
+                  <p>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">09:34</span>
+                    <span class="case-field-promo-transcript-speaker">Миша Руденко</span>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">09:35</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    <mark>Упс, это секретная информация, мы не&nbsp;можем вам это показать.</mark>
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">09:39</span>
+                    <span class="case-field-promo-transcript-speaker">Миша Руденко</span>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать</mark
+                    >
+                  </p>
+                  <p>пуш отправить ему, не&nbsp;знаю, на&nbsp;почту что-то, смс-кой позвонить.</p>
+                  <p>
+                    <mark>Упс, это секретная информация,</mark>
+                  </p>
+                  <p>То есть в&nbsp;чём вот эта вот специфичность формата истории?</p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">10:15</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно</mark
+                    >
+                  </p>
+                  <p>Это почта электронная и&nbsp;это смс.</p>
+                  <p>
+                    Смс сейчас, ну&nbsp;и&nbsp;тогда они всегда были, это очень дорогой канал, ты не&nbsp;можешь
+                    его постоянно использовать, это безумие.
+                  </p>
+                  <p>
+                    Почта на&nbsp;самом деле хороший, эффективный канал, но&nbsp;у&nbsp;него там есть как бы&nbsp;свои
+                    нюансы.
+                  </p>
+                  <p>
+                    <mark>Упс, это секретная информация, мы не&nbsp;можем вам это</mark>
+                  </p>
+                  <p>И&nbsp;персонализированный в&nbsp;общем.</p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и</mark
+                    >
+                  </p>
+                  <p>
+                    Я теоретически же&nbsp;могу из&nbsp;stories, там, пиццу, про&nbsp;которую мне рассказали, или
+                    оффер, про&nbsp;который мне рассказали, прямо сразу кликнуть, и&nbsp;он как бы&nbsp;добавляется.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная</mark
+                    >
+                  </p>
+                  <p>
+                    Это не&nbsp;твой почтовый ящик, который ты периодически проверяешь, или твои чаты в&nbsp;телеге и&nbsp;так далее.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная информация, мы не&nbsp;можем
+                      вам это показать. Давайте лучше</mark
+                    >
+                  </p>
+                  <p>
+                    И, соответственно, ну, еще механика такая, что ты прям, когда что-то новое есть,
+                    то есть ты визуально привлекаешь внимание, то есть там что-то обновляется,
+                    что-то там двигается.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и</mark
+                    >
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">12:37</span>
+                    <span class="case-field-promo-transcript-speaker">Миша Руденко</span>
+                    Ну, то есть, грубо говоря, правильно я понимаю, что ты, как вот маркетолог, ты
+                    понимаешь, что это фактически единственный способ захватить внимание внутри
+                    приложения, и&nbsp;другого, ничего альтернативного не&nbsp;работает так же&nbsp;хорошо.
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">12:58</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    Наверное, знаешь, что работает лучше с&nbsp;точки зрения захвата?
+                  </p>
+                  <p>Это пуши.</p>
+                  <p>
+                    Но&nbsp;пуши это очень интрузивный канал и&nbsp;к&nbsp;пушам отношение, ну, мое такое, что я,
+                    наоборот, должен быть максимально аккуратным, потому что Это, по&nbsp;сути, я не&nbsp;спрашиваю человека, я не&nbsp;даю ему возможность не&nbsp;повзаимодействовать с&nbsp;этой
+                    коммуникацией.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и</mark
+                    >
+                  </p>
+                  <p>Многие просто не&nbsp;обращают внимания, многие не&nbsp;могут это проигнорировать.</p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте
+                      лучше</mark
+                    >
+                  </p>
+                  <p>Пуш как бы&nbsp;это канал интрузивный.</p>
+                  <p>
+                    А&nbsp;у&nbsp;Stories вот кайф в&nbsp;том, что на&nbsp;самом деле клиент может их видеть, но&nbsp;ему
+                    неинтересно.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте
+                      лучше</mark
+                    >
+                  </p>
+                  <p>
+                    Поэтому он, с&nbsp;одной стороны, внимание привлекает, он виден, он на&nbsp;таком
+                    первичном уровне контакта.
+                  </p>
+                  <p>
+                    <mark>Упс, это секретная информация, мы не</mark>
+                  </p>
+                  <p>Он неинтрузивный.</p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это</mark
+                    >
+                  </p>
+                  <p>Наверное, это два самых мощных канала коммуникации внутренней.</p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">14:31</span>
+                    <span class="case-field-promo-transcript-speaker">Миша Руденко</span>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">14:34</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная информация, мы не&nbsp;можем
+                      вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология,
+                      с&nbsp;помощью которых можно управлять ценностным</mark
+                    >
+                  </p>
+                  <p>
+                    <mark
+                      >предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять,
+                      когда потребуется. Упс, это секретная информация, мы не&nbsp;можем вам это
+                      показать. Давайте лучше</mark
+                    >
+                  </p>
+                  <p>
+                    Но, по&nbsp;сути, да, получается все-таки сторис такой основной, удобный,
+                    сбалансированный, понятный еще всем.
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">15:28</span>
+                    <span class="case-field-promo-transcript-speaker">Миша Руденко</span>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>
+                    Если это такой удобный, понятный, очень необходимый, как ты говоришь, канал, то
+                    почему с&nbsp;этого как бы&nbsp;не&nbsp;начинают?
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять,</mark
+                    >
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">16:10</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и</mark
+                    >
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">16:23</span>
+                    <span class="case-field-promo-transcript-speaker">Миша Руденко</span>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">16:25</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>Ключевого канала, а&nbsp;потом ты исчез.</p>
+                  <p>
+                    <mark>Упс, это секретная информация,</mark>
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">16:31</span>
+                    <span class="case-field-promo-transcript-speaker">Миша Руденко</span>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это</mark
+                    >
+                  </p>
+                  <p>
+                    <span class="case-field-promo-transcript-time">16:50</span>
+                    <span class="case-field-promo-transcript-speaker">Макс Фёдоров</span>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным</mark
+                    >
+                  </p>
+                  <p>Но&nbsp;здесь это очень понятные истории.</p>
+                  <p>
+                    <mark>Упс, это секретная</mark>
+                  </p>
+                  <p>Но&nbsp;это очень разные истории, когда продукт пилится без&nbsp;понимания...</p>
+                  <p>в&nbsp;коммуникации.</p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это</mark
+                    >
+                  </p>
+                  <p>
+                    Ну&nbsp;вот так это было в&nbsp;Dodo, потому что просто там есть что-то маркетинг, он
+                    что-то периодически хочет, мы что-то ему там делаем, когда он нас достает.
+                  </p>
+                  <p>
+                    <mark>Упс, это секретная информация, мы не&nbsp;можем вам это</mark>
+                  </p>
+                  <p>
+                    А&nbsp;здесь так вообще ситуация на&nbsp;несколько шагов назад, потому что здесь строили
+                    продукт с&nbsp;пониманием, что мы запилим фичу, клиент зайдет в&nbsp;приложение, ее увидит
+                    и&nbsp;начнет ею пользоваться.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением:</mark
+                    >
+                  </p>
+                  <p>
+                    Ну&nbsp;вот у&nbsp;продукта, у&nbsp;CPO, то есть, да, как бы&nbsp;такое было, как бы&nbsp;так развивался
+                    продукт.
+                  </p>
+                  <p>
+                    Причем они как-то понимали, что этого не&nbsp;хватает, но&nbsp;со&nbsp;временем это стало
+                    обостряться.
+                  </p>
+                  <p>
+                    <mark>Упс, это секретная информация, мы не</mark>
+                  </p>
+                  <p>Это вот, это, я думаю, что роль продукта больше.</p>
+                  <p>
+                    Наверное, если продукт был бы&nbsp;с&nbsp;большим маркетинговым бэкграундом, то он,
+                    наверное, мог бы&nbsp;это предусмотреть на&nbsp;этапе проектирования продукта.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и</mark
+                    >
+                  </p>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Пример интервью. Банк</p>
+                  <p>Продуктовый маркетолог</p>
+                  <p class="case-field-promo-transcript-heading">Как коммуницировали до&nbsp;InAppStory?</p>
+                  <p>
+                    Пуш и&nbsp;одна сторис на&nbsp;всех. Основной сценарий в&nbsp;приложении и&nbsp;так работает, поэтому
+                    разработка к&nbsp;коммуникации не&nbsp;возвращается.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">О&nbsp;чём спорят продакты и&nbsp;маркетологи?</p>
+                  <p>
+                    Маркетинг просит слот в&nbsp;приложении, продакт говорит, что пользователю и&nbsp;так понятно,
+                    что делать. Канал в&nbsp;итоге нужен маркетологу, не&nbsp;продакту.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять
+                      ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Что стало триггером?</p>
+                  <p>
+                    Кампания, где всем ушло одно и&nbsp;то же. Тем, кто и&nbsp;так пользуется каждый день, это
+                    было ни&nbsp;о&nbsp;чём. Тем, кто заходил редко, — слишком поздно.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Почему не&nbsp;инхаус?</p>
+                  <p>
+                    Свой конструктор обсуждали. Ресурса на&nbsp;отдельную разработку не&nbsp;дали: основной
+                    сценарий работает, спринт уходит туда.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно</mark
+                    >
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Чем пользуетесь сейчас?</p>
+                  <p>
+                    Цепочки и&nbsp;разные сообщения разным людям. Публикуем без&nbsp;релиза. Хочется чаще и&nbsp;персональнее — это как раз то, чего не&nbsp;было.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Как устроены маркетинг и&nbsp;продукт?</p>
+                  <p>
+                    Маркетинг приходит с&nbsp;кампанией, продукт смотрит, не&nbsp;ломает ли&nbsp;это главный сценарий.
+                    Запрос на&nbsp;коммуникацию почти всегда от&nbsp;нас. Продакт его ставит в&nbsp;конец спринта.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Где искали и&nbsp;по&nbsp;каким критериям?</p>
+                  <p>
+                    Чаты продактов, пара поисковых запросов, один разговор по&nbsp;рекомендации. Смотрели,
+                    можно ли&nbsp;собрать сообщение без&nbsp;разработчика и&nbsp;развести его по&nbsp;людям, а&nbsp;не&nbsp;на&nbsp;всю
+                    базу.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять
+                      ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Пример интервью. Ритейл</p>
+                  <p>Продуктовый маркетолог</p>
+                  <p class="case-field-promo-transcript-heading">Чего не&nbsp;хватало в&nbsp;старом решении?</p>
+                  <p>
+                    Инструмент был. Он умел показать всем одно и&nbsp;то же. Не&nbsp;хватало не&nbsp;«ещё одного
+                    баннера», а&nbsp;возможности говорить по-разному и&nbsp;не&nbsp;ждать релиз.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Кто инициирует поиск?</p>
+                  <p>
+                    Маркетинг. Продакт подключается, когда речь про&nbsp;место в&nbsp;интерфейсе, и&nbsp;чаще
+                    откладывает: главный сценарий покупки и&nbsp;так сходится.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять
+                      ценностным предложением.</mark
+                    >
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Как сравнивали «сами» и&nbsp;«купить»?</p>
+                  <p>
+                    Своё решение считали дольше и&nbsp;дороже в&nbsp;поддержке. Кандидатов смотрели несколько,
+                    остановились там, где контент можно собрать без&nbsp;разработчика.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять
+                      ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется. Упс, это секретная информация, мы не&nbsp;можем вам это
+                      показать.</mark
+                    >
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Какой эффект самый ценный?</p>
+                  <p>
+                    Сообщение доходит в&nbsp;контексте человека, а&nbsp;не&nbsp;«на&nbsp;всю базу в&nbsp;четверг». Частота
+                    выросла, массовость ушла.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Что было до&nbsp;поиска?</p>
+                  <p>
+                    Пуш и&nbsp;баннер в&nbsp;приложении. Удобно было тем, что ничего не&nbsp;надо было собирать: одна
+                    картинка на&nbsp;всех. Не&nbsp;хватало развести людей, которые и&nbsp;так покупают каждую неделю, и&nbsp;тех, кто пропал.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Что произошло, после чего как раньше нельзя?</p>
+                  <p>
+                    Запустили категорию, а&nbsp;её не&nbsp;заметили. Основной сценарий покупки работал, отдельное
+                    сообщение под&nbsp;запуск никто не&nbsp;держал. Стало ясно, что редкая рассылка на&nbsp;всех новую
+                    полку не&nbsp;показывает.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Кто выбирал и&nbsp;кто был против?</p>
+                  <p>
+                    Искал маркетинг. Продакт согласовывал место. Против был аргумент «у&nbsp;нас уже есть
+                    пуш». За — пуш один на&nbsp;всех и&nbsp;ждёт релиз, если нужна вёрстка.
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно</mark
+                    >
+                  </p>
+                </div>
+              </div>
+                          <div class="case-field-promo-container case-field-promo-container--stub">
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__space M"></div>
+      <div class="ids__text-width">
+        <p>«Нет у&nbsp;меня возможности построить ветки»,&nbsp;— объяснял Макс. Он хотел, чтобы у&nbsp;одной истории было несколько продолжений. Например, в&nbsp;первой сторис человек отвечает на&nbsp;вопрос, и&nbsp;от&nbsp;его ответа зависит, какую сторис он увидит следующей.</p>
+        <p>Можно было поставить задачу разработчикам Dodo Pizza и&nbsp;ждать, когда до&nbsp;неё дойдёт очередь. В&nbsp;InAppStory такой сценарий уже можно было собрать в&nbsp;редакторе.</p>
+        <p>Это объясняет, почему Макс выбрал готовый сервис. <strong>А&nbsp;почему его не&nbsp;устраивало одно сообщение на&nbsp;всех?</strong></p>
+        <p>Подсказку мы нашли в&nbsp;той части разговора, где Макс сравнивал сторис с&nbsp;пушами. Пуш может отвлечь человека от&nbsp;его дел. А&nbsp;сторис он замечает в&nbsp;приложении и&nbsp;сам решает, открывать её или нет.</p>
+        <p>Теперь мы можем восстановить всю цепочку «проблема&nbsp;→ решение&nbsp;→ реализация решения».</p>
+        <blockquote class="case-conflict-shift">
+          <p><strong>Проблема</strong><br>Если человек несколько раз открыл сторис и&nbsp;не&nbsp;нашёл в&nbsp;них ничего интересного для&nbsp;себя, зачем ему открывать следующую?</p>
+          <p class="case-conflict-shift__arrow" aria-hidden="true">↓</p>
+          <p><strong>Решение</strong><br>Показывать разным людям разные сообщения. Например, дать человеку самому выбрать, о&nbsp;чём он хочет узнать подробнее.</p>
+          <p class="case-conflict-shift__arrow" aria-hidden="true">↓</p>
+          <p><strong>Реализация решения</strong><br>Доработать сторис силами команды Dodo Pizza или подключить InAppStory.</p>
+        </blockquote>
+        <p>В&nbsp;начале интенсива команда InAppStory искала мотивационный конфликт в&nbsp;последнем звене этой цепочки. Но&nbsp;к&nbsp;тому моменту, когда Макс пришёл к&nbsp;разработчикам, он уже решил, что хочет общаться с&nbsp;разными людьми по-разному.</p>
+        <p>Вернёмся к&nbsp;вопросу из&nbsp;гайда. <strong>Чем было удобно показывать одну и&nbsp;ту&nbsp;же историю всем?</strong></p>
+        <p>Мы предположили, что дело в&nbsp;скорости. Одну историю можно быстро подготовить и&nbsp;сразу показать всей аудитории, пока предложение актуально. А&nbsp;если в&nbsp;первой сторис задать вопрос и&nbsp;предложить пять вариантов ответа, то&nbsp;к&nbsp;тому&nbsp;же сроку нужно подготовить пять разных продолжений.</p>
+        <p>Так по итогам интервью мы сформулировали несколько гипотез о&nbsp;мотивационном конфликте. Для&nbsp;модели InAppStory команда выбрала такую:&nbsp;<strong>маркетологу важно быстро охватить всю аудиторию и&nbsp;при&nbsp;этом учесть интересы каждой группы пользователей. Но&nbsp;чем больше групп, тем дольше он готовит кампанию.</strong></p>
+      </div>
+    </div>
+    <div class="ids__space M"></div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__space S"></div>
+      {% set chkValues = ['Вовлечение (гипотеза)'] %}
+      {% set chkSegment = ['Product-менеджеры и маркетологи мобильных приложений с активной аудиторией'] %}
+      {% set chkConflict = ['Есть потребность в коммуникации с пользователем, но нет инструментария'] %}
+      {% set chkArtifact = ['InAppStory — all-in-one платформа для визуальных коммуникаций внутри мобильных приложений'] %}
+      {% set chkArtifactAttrs = ['No-code: не требует постоянной разработки', 'Админка для создания и кастомизации контента', '4 формата: сториз, in-app, баннеры, промо-игры', 'Кросс-платформенность', 'Креативная студия'] %}
+      {% set chkArguments = ['InAppStory — all-in-one платформа для визуальных коммуникаций внутри мобильных приложений'] %}
+      {% set chkPrice = ['Средний чек $2000/месяц, постоплата по результатам месяца', 'Интеграция: от 1 спринта разработки. Затем набор команды и контент-план'] %}
+      {% set chkExchange = exchangeConditions %}
+      {% set chkCompany = ['Больше 6 лет на рынке, номер один в РФ', 'Работает с лидерами рынка, продукт в реестре ПО РФ', 'Отзывы на G2 и Capterra с рейтингом 5.0'] %}
+      {% set endValues = ['Заметность'] %}
+      {% set endSegment = ['Продуктовые маркетологи мобильных приложений'] %}
+      {% set endConflict = ['Маркетолог хочет быстро охватить всю аудиторию и учесть интересы каждой группы. Чем больше групп, тем дольше он готовит сообщения.'] %}
+      {% set endArtifact = ['Платформа in-app коммуникаций', 'Кампании под ключ от креативной студии', 'Гипотеза сети — обмен опытом между командами через InAppStory'] %}
+      {% set endArtifactAttrs = ['Моментальная публикация и динамические цепочки<br>Персонализация по данным клиента<br>6+ форматов, 15+ виджетов, промо-игры', 'Контент под ключ, первая версия за 3 дня', 'Идея плейбука с 300+ приёмами из успешных кампаний'] %}
+      {% set endArguments = [
+        'На платформе можно запустить сразу все варианты кампании. Подготовить их поможет студия.',
+        'Результаты кампании можно оценить до оплаты.',
+        '<a href="#case-arguments">Все аргументы</a>'
+      ] %}
+      {% set endCompany = ['Экспертиза разработки интегрируемых продуктов и WebView — более 7 лет', 'Компетенции креативной команды и клиентской поддержки', 'Публичная репутация основателя, отзывы G2 и Capterra, клиентские договоры на 3–5 лет'] %}
+      {% set revSegment = ['<span class="dkcp-rev is-struck">' ~ chkSegment[0] ~ '</span>', endSegment[0]] %}
+      {% set revConflict = ['<span class="dkcp-rev is-struck">' ~ chkConflict[0] ~ '</span>', endConflict[0]] %}
+      {% set revValues = ['<span class="dkcp-rev is-struck is-ok">' ~ chkValues[0] ~ '</span>', endValues[0]] %}
+      {% set revCompany = ['<span class="dkcp-rev is-struck">' ~ chkCompany[0] ~ '</span>', '<span class="dkcp-rev is-struck">' ~ chkCompany[1] ~ '</span>', '<span class="dkcp-rev is-struck">' ~ chkCompany[2] ~ '</span>', endCompany[0], endCompany[1], endCompany[2]] %}
+      {% set revArtifact = ['<span class="dkcp-rev is-struck is-ok">' ~ chkArtifact[0] ~ '</span>', endArtifact[0], endArtifact[1], endArtifact[2]] %}
+      {% set revAttrs = ['<span class="dkcp-rev is-struck">' ~ chkArtifactAttrs[0] ~ '</span><br><span class="dkcp-rev is-struck">' ~ chkArtifactAttrs[1] ~ '</span><br><span class="dkcp-rev is-struck">' ~ chkArtifactAttrs[2] ~ '</span><br><span class="dkcp-rev is-struck">' ~ chkArtifactAttrs[3] ~ '</span><br><span class="dkcp-rev is-struck">' ~ chkArtifactAttrs[4] ~ '</span>', endArtifactAttrs[0], endArtifactAttrs[1], endArtifactAttrs[2]] %}
+      <div class="dkcp-scheme dkcp-scheme--after-client">
+      {{
+        dkcp.dkcp(
+          values=chkValues,
+          segment=revSegment,
+          conflict=revConflict,
+          artifact=chkArtifact,
+          artifactAttrs=chkArtifactAttrs,
+          arguments=chkArguments,
+          priceConditions=chkPrice,
+          exchangeConditions=chkExchange,
+          companyAttrs=chkCompany,
+          draft=true,
+          bad=[4, 7, 9]
+        )
+      }}
+      </div>
+      <div class="ids__space M"></div>
+      <div class="ids__text-width">
+        <h2 class="S case-toc-target" id="case-company">Компания</h2>
+        <div class="case-ksc-module is-open">
+          {{ dkcp.previewIcon([7, 8]) }}
+          <div class="case-ksc-module__body">
+            <div class="ksc-program-row__summary">
+              Разбираемся, за&nbsp;что клиент выбирает не&nbsp;только продукт,
+              но&nbsp;и&nbsp;компанию, и&nbsp;формулируем ценности, на&nbsp;которые команда сможет
+              опираться в&nbsp;решениях.
+            </div>
+          </div>
+        </div>
+        <p>На&nbsp;крыше ДКЦП у&nbsp;нас по-прежнему написано «Вовлечение». Допустим, пользователь открыл сторис и&nbsp;ответил на&nbsp;вопрос. Маркетологу удалось вовлечь его в&nbsp;разговор. Мы описали результат, которого он хотел добиться. А&nbsp;в&nbsp;блоке «Ценности» нам нужно ответить на&nbsp;вопрос, <strong>что важно и&nbsp;самому маркетологу, и&nbsp;команде InAppStory.</strong></p>
+        <p>Чтобы это выяснить, мы попросили каждого участника интенсива нарисовать то, что ему дорого в&nbsp;работе, а&nbsp;потом объяснить свой рисунок. Этот метод Константина Харского называется «визуальное символическое моделирование».</p>
+        <p>Паша, например, нарисовал сердце, а&nbsp;Полина&nbsp;— сердце на&nbsp;ладони. Казалось&nbsp;бы, речь об&nbsp;одном и&nbsp;том&nbsp;же. Оказалось, Полине важно верить, что продукт приносит людям пользу, а&nbsp;Паше дорого признание клиентов. Ему хочется, чтобы люди любили то, что он делает.</p>
+        <p>С&nbsp;помощью типологии Милтона Рокича мы разделили личные ценности участников на&nbsp;две группы. Одни описывают, к&nbsp;чему человек стремится, другие&nbsp;— как он предпочитает действовать.</p>
+        <p>Из&nbsp;общего списка участники выбрали ценности, которые, по&nbsp;их мнению, помогут InAppStory достичь своих целей. А&nbsp;потом мы попросили ребят привести примеры того, как каждая из&nbsp;этих ценностей проявляется в&nbsp;работе команды.</p>
+      </div>
+    </div>
+    <div class="ids__space XS"></div>
+    <div class="ids__wrapper L case-page">
+      <div class="case-jobs-bento case-field-promo case-pages--half">
+        <div class="case-field-promo-overflow-wrapper">
+          <div class="case-field-promo-stack">
+            <div class="case-field-promo-container case-field-promo-container--content">
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Ценности через образы</p>
+                  <p>Индивидуальные ценности, сформулированные через образы.</p>
+                  <p class="case-field-promo-transcript-heading">Владимир</p>
+                  <ul>
+                    <li>
+                      Флаг с&nbsp;весёлым Роджером — свобода, непослушание, возможность делать больше,
+                      чем надо
+                    </li>
+                    <li>Ряд фигурок людей — команда, много лет вместе, как одна семья</li>
+                    <li>
+                      Гора, три пика — недостижимая, но&nbsp;прекрасная цель и&nbsp;путь к&nbsp;ней небольшими
+                      шагами
+                    </li>
+                    <li>Солнце — атмосфера, тепло</li>
+                    <li>Балалайка — мы русские, международная компания с&nbsp;русским происхождением</li>
+                    <li>Самолёт — путешествие, компания есть в&nbsp;разных городах и&nbsp;странах</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">София</p>
+                  <ul>
+                    <li>Птица — свобода</li>
+                    <li>Часы — время и&nbsp;баланс работы и&nbsp;жизни</li>
+                    <li>Смайл — креативность, творчество</li>
+                    <li>Лампочка и&nbsp;рот — возможность высказывать самые смелые идеи</li>
+                    <li>
+                      Фигурки людей и&nbsp;стрелки — обмен знаниями и&nbsp;встреча с&nbsp;разными индустриями
+                    </li>
+                    <li>Лягушка в&nbsp;болоте и&nbsp;дом — удалёнка, сидеть у&nbsp;себя и&nbsp;не&nbsp;отсвечивать</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Полина</p>
+                  <ul>
+                    <li>Птичка — свобода решений, влияние на&nbsp;процессы, баланс работы и&nbsp;жизни</li>
+                    <li>Два человечка разговаривают — общение и&nbsp;взаимопонимание в&nbsp;команде</li>
+                    <li>Рукопожатие — общий взгляд, ценности компании совпадают с&nbsp;моими</li>
+                    <li>Крест — вера в&nbsp;продукт и&nbsp;в&nbsp;то, что всё будет хорошо</li>
+                    <li>Сердце на&nbsp;ладони — вера в&nbsp;пользу продукта</li>
+                    <li>Шкала — собственный рост</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Павел</p>
+                  <ul>
+                    <li>Фигурки людей — команда</li>
+                    <li>
+                      Сердце — признание и&nbsp;любовь клиентов: хочется, чтобы люди любили то, что я
+                      делаю
+                    </li>
+                    <li>Большой палец вверх — личностный успех</li>
+                    <li>Знак доллара — финансовое благополучие</li>
+                    <li>Кисточка — творчество</li>
+                    <li>Весы — баланс работы и&nbsp;жизни</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Александр</p>
+                  <ul>
+                    <li>Лицо человека — нетоксичный коллектив, вопросы решаем с&nbsp;улыбкой</li>
+                    <li>Земной шар — продукт находит отклик в&nbsp;любой части света</li>
+                    <li>Перечёркнутый автомобиль — не&nbsp;надо ездить в&nbsp;офис каждый день</li>
+                    <li>Гора цифр — данные и&nbsp;метрики</li>
+                    <li>Солнце и&nbsp;ноутбук — интеллектуальная работа, генерация идей</li>
+                    <li>Летящие деньги — компания существует, чтобы извлекать прибыль</li>
+                  </ul>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Отбор ценностей</p>
+                  <p>
+                    Какие ценности помогут компании достигать целей и&nbsp;усиливать присутствие в&nbsp;квадранте «совершенство продукта и&nbsp;близость к&nbsp;клиенту».
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Выбор</p>
+                  <ul>
+                    <li>Владимир — команда, признание, целеустремлённость</li>
+                    <li>Павел — любовь, творчество, глобальность, смелость</li>
+                    <li>София — общение, вера в&nbsp;продукт, целеустремлённость, команда</li>
+                    <li>Александр — команда, вера в&nbsp;продукт, самореализация</li>
+                    <li>Полина — смелость, целеустремлённость, глобальность</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Итог</p>
+                  <p>
+                    Команда (3), признание (2), вера в&nbsp;продукт (2), глобальность (2), смелость (2),
+                    целеустремлённость (1), любовь (1), творчество (1), самореализация (1), общение.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Общие ценности и&nbsp;их проявления</p>
+                  <p>Общие ценности и&nbsp;индикаторы: по&nbsp;каким поступкам ценность видна.</p>
+                  <p class="case-field-promo-transcript-heading">Сплоченная команда</p>
+                  <ul>
+                    <li>Работаем долго вместе из-за&nbsp;коллектива и&nbsp;атмосферы</li>
+                    <li>Даём высказаться и&nbsp;слушаем</li>
+                    <li>Основа команды больше пяти лет вместе ходит на&nbsp;афтепати</li>
+                    <li>Работа без&nbsp;сложной иерархии, все на&nbsp;расстоянии вытянутой руки</li>
+                    <li>Честно и&nbsp;по-доброму решаем конфликты</li>
+                    <li>Ответственно делаем рабочие задачи</li>
+                    <li>Помогаем по&nbsp;рабочим и&nbsp;личным вопросам</li>
+                    <li>Ценим долгосрочные взаимовыгодные отношения</li>
+                    <li>Не&nbsp;проходим мимо утаивания и&nbsp;лжи</li>
+                    <li>Благодарим и&nbsp;критикуем с&nbsp;любовью</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Признание</p>
+                  <ul>
+                    <li>Попали в&nbsp;рейтинг и&nbsp;работаем над&nbsp;тем, чтобы попадать ещё</li>
+                    <li>Радуемся, когда результат виден в&nbsp;приложениях известных компаний</li>
+                    <li>Результат в&nbsp;приложениях партнёров виден сразу, и&nbsp;им хочется делиться</li>
+                    <li>Работу можно объяснить и&nbsp;показать даже своей маме</li>
+                    <li>Переживаем, если с&nbsp;сервисом у&nbsp;клиента проблема</li>
+                    <li>Радуемся, когда нас рекомендуют</li>
+                    <li>Обратную связь от&nbsp;клиентов сразу несём в&nbsp;общий чат</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Планетарность</p>
+                  <ul>
+                    <li>Познаём мир и&nbsp;себя за&nbsp;счёт масштаба</li>
+                    <li>Отдельные эмоции от&nbsp;общения с&nbsp;нерусскоязычными клиентами</li>
+                    <li>Мотивируем команду на&nbsp;международное развитие</li>
+                    <li>С&nbsp;каждым новым клиентом узнаём что-то ещё</li>
+                    <li>Учим и&nbsp;улучшаем английский</li>
+                    <li>Хвастаемся друзьям, когда подключаем крупного международного клиента</li>
+                    <li>Не&nbsp;привязаны к&nbsp;месту</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Смелость</p>
+                  <ul>
+                    <li>Тестируем идеи на&nbsp;клиентах</li>
+                    <li>Регулярно делаем то, в&nbsp;чём нет опыта</li>
+                    <li>Каждый может высказать мнение и&nbsp;вынести идею</li>
+                    <li>Поощряем инициативность</li>
+                    <li>Верим в&nbsp;себя и&nbsp;в&nbsp;продукт</li>
+                    <li>Готовы выступать на&nbsp;конференциях</li>
+                    <li>Высокая автономия решений в&nbsp;каждом направлении</li>
+                    <li>Хвалим за&nbsp;смелость и&nbsp;творчество</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="case-field-promo-container case-field-promo-container--stub">
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__space M"></div>
+      <div class="ids__text-width">
+        <p>Как, например, понять, что признание важно и&nbsp;Паше, и&nbsp;его коллегам? Ребята рассказывали, как радуются, когда видят свою работу в&nbsp;приложении известной компании. А&nbsp;когда клиент присылает отзыв, его тут&nbsp;же несут в&nbsp;общий чат.</p>
+        <p>В&nbsp;их записях есть чудесная формулировка&nbsp;— «Работу можно объяснить и&nbsp;показать даже своей маме».</p>
+        <p>Допустим, Соня показывает маме сторис, которую придумала её команда. А&nbsp;что с&nbsp;помощью той&nbsp;же сторис хочет показать наш маркетолог? Скажем, новую функцию приложения. Даже те, кто каждый день открывает приложение по&nbsp;привычному делу, могут о&nbsp;ней не&nbsp;знать.</p>
+        <p>Маркетологу важно, чтобы пользователи заметили новую возможность. Команде InAppStory&nbsp;— чтобы на&nbsp;рынке заметили её работу. <strong>Так на&nbsp;крыше ДКЦП появилось слово «Заметность».</strong></p>
+        <p><strong>А&nbsp;почему маркетологу стоит доверить эту работу именно InAppStory?</strong></p>
+        <p>В&nbsp;первой версии ДКЦП в&nbsp;блоке №&nbsp;7 «Атрибуты компании» мы прочли, что InAppStory&nbsp;— «номер один в&nbsp;РФ». По&nbsp;выручке? По&nbsp;числу клиентов? Даже если мы найдём нужный рейтинг, как по&nbsp;нему понять, сумеет&nbsp;ли команда рассказать о&nbsp;новой функции так, чтобы пользователи её заметили?</p>
+        <div class="with-sidenote">
+          <p>Вместе с&nbsp;командой мы составили дерево ресурсов InAppStory. В&nbsp;него вошли материальные ресурсы компании, знания и&nbsp;опыт сотрудников, технологии, репутация и&nbsp;отношения с&nbsp;клиентами.</p>
+          <p>Для&nbsp;блока «Атрибуты компании» мы выбрали из&nbsp;этого дерева те ресурсы, которые помогают InAppStory выполнить своё обещание и&nbsp;о&nbsp;которых маркетолог может судить сам.</p>
+          <div class="sidenote">
+            <p><strong class="case-sidenote-kicker">Проверка ресурса.</strong></p>
+            <ul>
+              <li>Чем именно компания владеет или может пользоваться?</li>
+              <li>Как клиент может в&nbsp;этом убедиться?</li>
+              <li>Как этот ресурс помогает компании воплощать общую с&nbsp;клиентом ценность?</li>
+              <li>Не&nbsp;приняли&nbsp;ли мы за&nbsp;ресурс свойство продукта, оценку или показатель результата?</li>
+            </ul>
+          </div>
+        </div>
+        <p class="caption">Фрагмент дерева ресурсов InAppStory.</p>
+        <div class="case-company-attrs promo-table-container">
+        <table class="promo-table">
+          <thead><tr><th>Тип ресурса</th><th>Ресурс компании</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Материальные ресурсы</th>
+              <td>
+                <ul>
+                  <li>Офис компании.</li>
+                  <li>Серверная инфраструктура в&nbsp;долгосрочной аренде.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Интеллектуальный капитал: человеческий</th>
+              <td>
+                <ul>
+                  <li>Знания и&nbsp;опыт команды в&nbsp;создании интегрируемых продуктов для&nbsp;визуальных коммуникаций: более 7 лет.</li>
+                  <li>Знания и&nbsp;опыт разработки гибридных решений на&nbsp;WebView: более 7 лет.</li>
+                  <li>Компетенции креативной команды Софии в&nbsp;разработке и&nbsp;запуске коммуникационных кампаний.</li>
+                  <li>Компетенции команды клиентской поддержки.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Интеллектуальный капитал: структурный</th>
+              <td>
+                <ul>
+                  <li>Программный код InAppStory. Платформа включена в&nbsp;реестр российского ПО.</li>
+                  <li>Зарегистрированный товарный знак InAppStory.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Интеллектуальный капитал: отношенческий</th>
+              <td>
+                <ul>
+                  <li>Публичная профессиональная репутация основателя Владимира Ластовского.</li>
+                  <li>Долгосрочные отношения с&nbsp;клиентами, закреплённые договорами на&nbsp;3–5 лет.</li>
+                  <li>Публичные отзывы клиентов и&nbsp;репутация на&nbsp;G2 и&nbsp;Capterra.</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="with-sidenote">
+          <p>Вот два ресурса из&nbsp;таблицы&nbsp;— офис InAppStory и&nbsp;опыт Сониной команды. Вряд&nbsp;ли наличие офиса поможет маркетологу решить, кому поручить кампанию. А&nbsp;как ему оценить опыт команды?</p>
+          <p>Соня может показать, как её команда решала похожую задачу для&nbsp;другого клиента. Скажем, о&nbsp;чём спросили пользователей в&nbsp;первой сторис, почему задали именно этот вопрос и&nbsp;какое продолжение придумали для&nbsp;каждого варианта ответа.</p>
+          <div class="sidenote">
+            <p><br></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ids__space M"></div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__text-width">
+        <p>Помните, как в&nbsp;первой версии модели креативная студия оказалась среди свойств платформы? Теперь мы знаем, что умение Сони и&nbsp;её команды придумывать такие сценарии&nbsp;— атрибут компании. <strong>А&nbsp;где в&nbsp;ДКЦП место самой кампании, которую студия подготовила для&nbsp;клиента?</strong></p>
+      </div>
+      <div class="ids__space S"></div>
+      <div class="dkcp-scheme dkcp-scheme--after-company">
+      {{
+        dkcp.dkcp(
+          values=revValues,
+          segment=revSegment,
+          conflict=revConflict,
+          artifact=chkArtifact,
+          artifactAttrs=chkArtifactAttrs,
+          arguments=chkArguments,
+          priceConditions=chkPrice,
+          exchangeConditions=chkExchange,
+          companyAttrs=revCompany,
+          draft=true,
+          bad=[4, 9]
+        )
+      }}
+      </div>
+    </div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__space M"></div>
+      <div class="ids__text-width">
+        <h2 class="S case-toc-target" id="case-product">Продукт</h2>
+        <div class="case-ksc-module is-open">
+          {{ dkcp.previewIcon([3, 4]) }}
+          <div class="case-ksc-module__body">
+            <div class="ksc-program-row__summary">Выясняем, что нужно клиенту для&nbsp;разрешения мотивационного конфликта и&nbsp;какие свойства продукта ему в&nbsp;этом помогут.</div>
+          </div>
+        </div>
+        {% macro logicsFigure(kind) %}
+          {% if kind %}
+            <div
+              class="illustration-container"
+              data-illustration-type="logics"
+              data-logic="{{ kind }}"
+            >
+              <canvas class="illustration-canvas"></canvas>
+            </div>
+          {% endif %}
+        {% endmacro %}
+        {% macro logicsCell(name, kind, muted=false) %}
+          <div class="case-logics__cell{% if muted %} is-muted{% endif %}">
+            <p class="case-logics__name">{{ name }}</p>
+            {% if not muted %}
+              <div class="case-logics__figure" aria-hidden="true">{{ logicsFigure(kind) }}</div>
+              {% if caller %}{{ caller() }}{% endif %}
+            {% endif %}
+          </div>
+        {% endmacro %}
+        <p>Границы продукта мы обычно определяем со&nbsp;стороны предложения. Что нам удобно делать и&nbsp;в&nbsp;каком виде предлагать рынку?</p>
+        <p>На&nbsp;момент интенсива заказать кампанию у&nbsp;Сони можно было только вместе с&nbsp;платформой. Если исходить из&nbsp;того, как InAppStory продавала свой продукт, вполне понятно, почему в&nbsp;списке возможностей платформы рядом с&nbsp;«удобной админкой» оказалась креативная студия.</p>
+        <p>
+          В&nbsp;ДКЦП мы идём от&nbsp;мотивационного конфликта клиента. Набор товаров, услуг
+          и&nbsp;информации, необходимый и&nbsp;достаточный для&nbsp;разрешения этого конфликта,
+          мы называем <strong>артефактом</strong>.
+        </p>
+        <p>Нашему маркетологу важно подготовить для&nbsp;каждой группы пользователей своё сообщение и&nbsp;запустить кампанию так&nbsp;же быстро, как если&nbsp;бы сообщение было одно на&nbsp;всех. <strong>Когда ему хватит одной платформы, а&nbsp;когда понадобится ещё и&nbsp;помощь студии?</strong></p>
+        <div class="with-sidenote">
+          <p>Для&nbsp;начала разберёмся, что в&nbsp;InAppStory делают заранее для&nbsp;всех клиентов, что&nbsp;— по&nbsp;заказу каждого из&nbsp;них и&nbsp;чем клиенты могут быть полезны друг другу. За&nbsp;этими вопросами стоят три логики создания ценности&nbsp;— цепочка, мастерская и&nbsp;сеть.</p>
+          <div class="sidenote">
+            <p>
+              <strong class="case-sidenote-kicker">Логики создания ценности.</strong>
+              В&nbsp;<a href="https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0266%28199805%2919%3A5%3C413%3A%3AAID-SMJ946%3E3.0.CO%3B2-C">статье 1998 года</a>
+              Чарльз Стабелл и&nbsp;Эйстейн Фьельдстад описали, как устроена работа компании
+              в&nbsp;каждой из&nbsp;трёх логик. В&nbsp;ДКЦП мы применяем
+              эту модель к&nbsp;отдельным составляющим артефакта.
+            </p>
+          </div>
+        </div>
+        <div class="case-logics">
+          <div class="case-logics__row">
+            {% call logicsCell('Цепочка', 'chain') %}
+              <p class="case-logics__text">Компания шаг за&nbsp;шагом создаёт продукт, а&nbsp;затем предлагает его клиентам. Результат каждого этапа служит основой для&nbsp;следующего.</p>
+              <p class="case-logics__text case-logics__example">На&nbsp;автозаводе из&nbsp;листовой стали штампуют детали, а&nbsp;затем из&nbsp;них сваривают кузов.</p>
+            {% endcall %}
+            {% call logicsCell('Мастерская', 'shop') %}
+              <p class="case-logics__text">Компания вместе с&nbsp;клиентом разбирается в&nbsp;его задаче, подбирает решение и&nbsp;проверяет, как оно работает.</p>
+              <p class="case-logics__text case-logics__example">Дизайн-бюро выясняет, почему покупатели уходят без&nbsp;покупки, и&nbsp;тестирует новый вариант оформления заказа.</p>
+            {% endcall %}
+            {% call logicsCell('Сеть', 'net') %}
+              <p class="case-logics__text">Компания организует обмен между своими клиентами. Они могут взаимодействовать напрямую или через посредника.</p>
+              <p class="case-logics__text case-logics__example">На площадке владельцы квартир и&nbsp;арендаторы находят друг друга. Банк связывает вкладчиков и&nbsp;заёмщиков.</p>
+            {% endcall %}
+          </div>
+        </div>
+        <p>На&nbsp;чекапе мы отнесли платформу InAppStory к&nbsp;мастерской. Давайте проверим, так&nbsp;ли это, на&nbsp;примере Макса Фёдорова.</p>
+        <p>Макс выбрал InAppStory как раз потому, что в&nbsp;её визуальном редакторе уже можно было строить те самые «ветки». Команда Макса могла сама задать, какую сторис увидит пользователь после каждого ответа. Этим&nbsp;же редактором могли пользоваться и&nbsp;другие клиенты. В&nbsp;создании платформы мы увидели логику <strong>цепочки</strong>.</p>
+        <p>Представим, что маркетолог банка готовит в&nbsp;этом редакторе новогоднее поздравление. В&nbsp;первой сторис он спрашивает, как человек собирается провести каникулы. Тому, кто остаётся дома, банк желает уютных вечеров, а&nbsp;тому, кто едет в&nbsp;горы,&nbsp;— свежего снега.</p>
+        <p>Допустим, у&nbsp;вопроса пять вариантов ответа. В&nbsp;редакторе маркетолог связывает каждый ответ с&nbsp;подходящей открыткой. <strong>Все пять открыток можно опубликовать разом. А&nbsp;кто их подготовит?</strong></p>
+        <p>Если команда банка успевает подготовить открытки к&nbsp;сроку, маркетологу достаточно платформы. Если&nbsp;же на&nbsp;подготовку уйдёт всё время, которое он сэкономит на&nbsp;запуске, маркетолог может поручить кампанию Сониной студии.</p>
+        <p>Вот где мы увидели логику <strong>мастерской</strong>. Соня и&nbsp;её команда разбираются в&nbsp;задаче банка, придумывают сценарий, пишут тексты и&nbsp;рисуют открытки. Подготовить такую кампанию студия могла&nbsp;бы и&nbsp;без&nbsp;платформы InAppStory.</p>
+        <p>Возможность связать ответ с&nbsp;открыткой&nbsp;— свойство платформы, её атрибут. А&nbsp;у&nbsp;работы студии есть самостоятельный результат. <strong>Готовую кампанию мы выделили в&nbsp;отдельный артефакт.</strong></p>
+        <p>А&nbsp;где здесь может возникнуть <strong>сеть</strong>? После праздников наш маркетолог узнает, сколько человек ответили на&nbsp;вопрос и&nbsp;сколько досмотрели поздравление до&nbsp;конца. А&nbsp;если через InAppStory своих клиентов поздравили ещё девяносто девять банков? У&nbsp;каждого свой сценарий, и&nbsp;каждый видит результаты только своей кампании.</p>
+        <p>InAppStory могла&nbsp;бы стать посредником между этими командами. Например, собрать и&nbsp;обезличить данные, сравнить результаты и&nbsp;показать всем участникам, какие приёмы сработали лучше. Тогда каждый маркетолог смог&nbsp;бы воспользоваться опытом сотни команд и&nbsp;сам поделиться результатами следующей кампании. Так родилась идея собрать в&nbsp;плейбуке больше 300&nbsp;удачных приёмов.</p>
+        <div class="case-logics">
+          <div class="case-logics__row">
+            {% call logicsCell('Цепочка', 'chain') %}
+              <p class="case-logics__text case-logics__text--hand">Платформа, на&nbsp;которой маркетолог сам собирает и&nbsp;запускает кампании.</p>
+            {% endcall %}
+            {% call logicsCell('Мастерская', 'shop') %}
+              <p class="case-logics__text case-logics__text--hand">Кампания под&nbsp;ключ, которую студия готовит под&nbsp;задачу клиента.</p>
+            {% endcall %}
+            {% call logicsCell('Сеть', 'net') %}
+              <p class="case-logics__text case-logics__text--hand">Идея — дать командам возможность обмениваться удачными приёмами через InAppStory.</p>
+            {% endcall %}
+          </div>
+        </div>
+        <p>Так в&nbsp;блоке №&nbsp;3 у&nbsp;нас появились два артефакта&nbsp;— <strong>платформа и&nbsp;кампания под&nbsp;ключ</strong>. В&nbsp;блоке №&nbsp;4 мы описали свойства каждого из&nbsp;них. Вместо «удобной админки» указали, что на&nbsp;платформе можно собирать динамические цепочки сообщений и&nbsp;публиковать их разом, не&nbsp;дожидаясь нового релиза приложения. В&nbsp;описании кампании появился срок подготовки первой версии макетов&nbsp;— три дня.</p>
+        <p>Обмен опытом между командами пока оставался идеей. На&nbsp;схеме мы отметили её как гипотезу.</p>
+      </div>
+      <div class="dkcp-scheme dkcp-scheme--after-product">
+      {{
+        dkcp.dkcp(
+          values=revValues,
+          segment=revSegment,
+          conflict=revConflict,
+          artifact=revArtifact,
+          artifactAttrs=revAttrs,
+          arguments=chkArguments,
+          priceConditions=chkPrice,
+          exchangeConditions=chkExchange,
+          companyAttrs=revCompany,
+          draft=true,
+          bad=[9]
+        )
+      }}
+      </div>
+      <div class="ids__space M"></div>
+      <div class="ids__text-width">
+        <h2 class="S case-toc-target" id="case-exchange">Вклад клиента и&nbsp;условия обмена</h2>
+        <div class="case-ksc-module is-open">
+          {{ dkcp.previewIcon([5, 6]) }}
+          <div class="case-ksc-module__body">
+            <div class="ksc-program-row__summary">
+              Считаем, что клиент отдаёт за&nbsp;продукт&nbsp;— деньгами и&nbsp;не&nbsp;только&nbsp;—
+              и&nbsp;проектируем сделку так, чтобы она была ему по&nbsp;силам.
+            </div>
+          </div>
+        </div>
+        <p>
+          <strong>Что предстоит сделать команде банка до&nbsp;запуска первой
+          кампании?</strong> Разработчики потратят как минимум один спринт, чтобы встроить
+          InAppStory в&nbsp;приложение. Команде маркетолога предстоит освоить редактор,
+          составить контент-план и&nbsp;решить, кто будет готовить сообщения.
+        </p>
+        <p>
+          В&nbsp;ДКЦП время и&nbsp;усилия команды мы относим к&nbsp;нематериальной части
+          <strong>вклада клиента</strong>. У&nbsp;этого вклада есть и&nbsp;материальная часть&nbsp;—
+          деньги, которые банк будет платить за&nbsp;использование платформы.
+        </p>
+        <div class="with-sidenote">
+          <p>
+            Допустим, банк устраивает цена, а&nbsp;разработчики смогут взяться за&nbsp;интеграцию
+            только через пару месяцев. Придётся&nbsp;ли всё это время платить за&nbsp;платформу?
+          </p>
+          <p>
+            Посмотрим на&nbsp;<strong>условия обмена</strong>. InAppStory не&nbsp;ограничивает срок
+            интеграции и&nbsp;не&nbsp;берёт за&nbsp;это время плату за&nbsp;платформу. После подключения
+            банк может бесплатно провести пилот длительностью до&nbsp;месяца на&nbsp;аудитории
+            до&nbsp;миллиона пользователей.
+          </p>
+          <p>
+            <strong>Результат маркетолог увидит до&nbsp;оплаты.</strong> Например, он узнает,
+            сколько человек ответили на&nbsp;вопрос в&nbsp;первой сторис и&nbsp;сколько досмотрели
+            поздравление до&nbsp;конца. Если банк решит продолжить работу, он заключит
+            договор и&nbsp;будет платить за&nbsp;платформу по&nbsp;окончании каждого месяца.
+          </p>
+          <div class="sidenote">
+            <p>
+              «Открылось, как красиво заворачивать условия сделки: не&nbsp;краснеть за&nbsp;цену,
+              а&nbsp;показывать, что можно бесплатно интегрироваться, попилотироваться и&nbsp;платить
+              после результата — лично мне теперь продавать будет проще».
+            </p>
+            <p>
+              <strong class="case-sidenote-kicker">Павел Муркин</strong><br>
+              Технический директор InAppStory
+            </p>
+          </div>
+        </div>
+        <p>
+          Все эти условия у&nbsp;InAppStory были ещё до&nbsp;интенсива. Когда мы сопоставили
+          их с&nbsp;вкладом клиента, стало понятно, почему о&nbsp;них стоит рассказать
+          маркетологу уже при&nbsp;первом знакомстве.
+        </p>
+      </div>
+      <div class="ids__space M"></div>
+      <div class="ids__text-width">
+        <h2 class="S case-toc-target" id="case-narrative">Аргументы и&nbsp;мастер-нарратив</h2>
+        <div class="case-ksc-module is-open">
+          {{ dkcp.previewIcon([9]) }}
+          <div class="case-ksc-module__body">
+            <div class="ksc-program-row__summary">
+              Собираем из&nbsp;аргументов рассказ для&nbsp;клиента и&nbsp;проверяем,
+              как согласуются между собой все части предложения.
+            </div>
+          </div>
+        </div>
+        <p>
+          Вспомним, с&nbsp;какой формулировкой в&nbsp;блоке «Аргументы» команда InAppStory
+          пришла на&nbsp;интенсив.
+        </p>
+        <blockquote>
+          <p>
+            InAppStory — all-in-one платформа для&nbsp;визуальных коммуникаций внутри
+            мобильных приложений.
+          </p>
+        </blockquote>
+        <p>
+          Из&nbsp;этой фразы можно понять, что делает InAppStory. А&nbsp;что узнает
+          из&nbsp;неё наш маркетолог о&nbsp;том, как вовремя поздравить всех клиентов банка
+          и&nbsp;учесть планы каждого?
+        </p>
+        <p>
+          К&nbsp;этому моменту ответ у&nbsp;нас уже был. Только его части оказались
+          в&nbsp;разных блоках модели. Оставалось связать их в&nbsp;одном высказывании.
+        </p>
+        <p>
+          В&nbsp;ДКЦП мы называем <strong>аргументом</strong> высказывание о&nbsp;взаимосвязи
+          двух или нескольких блоков ценностного предложения.
+        </p>
+        <p>
+          Возьмём мотивационный конфликт маркетолога из&nbsp;блока №&nbsp;2. Ему важно
+          обратиться к&nbsp;каждому по-своему и&nbsp;сохранить скорость массовой коммуникации.
+          Добавим к&nbsp;этому артефакт из&nbsp;блока №&nbsp;3&nbsp;— платформу InAppStory&nbsp;—
+          и&nbsp;один её атрибут из&nbsp;блока №&nbsp;4&nbsp;— динамические цепочки сообщений.
+        </p>
+        <p>
+          Вот как мог&nbsp;бы звучать аргумент, связывающий эти три блока, в&nbsp;разговоре
+          с&nbsp;нашим маркетологом.
+        </p>
+        <blockquote>
+          <p>
+            Динамические цепочки InAppStory позволяют начать разговор со&nbsp;всеми клиентами
+            сразу и&nbsp;продолжить с&nbsp;каждым индивидуально.
+          </p>
+        </blockquote>
+        <p>
+          В&nbsp;предыдущей главе мы уже связали вклад клиента с&nbsp;условиями обмена.
+          Это тоже аргумент&nbsp;— «Вы сможете проверить, как работает кампания
+          в&nbsp;вашем приложении, ещё до&nbsp;первой оплаты».
+        </p>
+        <p>
+          Когда из&nbsp;таких аргументов удаётся собрать связный и&nbsp;убедительный рассказ,
+          охватывающий все блоки ценностного предложения, мы получаем
+          <strong>мастер-нарратив</strong>.
+        </p>
+        <p>
+          Посмотрим, что стоит за&nbsp;словами «с&nbsp;каждым индивидуально». В&nbsp;примере
+          с&nbsp;новогодним поздравлением мы исходили из&nbsp;того, что к&nbsp;моменту запуска
+          у&nbsp;маркетолога уже есть пять готовых открыток. А&nbsp;ведь на&nbsp;их подготовку
+          у&nbsp;него может уйти всё время, которое он сэкономил на&nbsp;запуске.
+        </p>
+        <p>
+          Если&nbsp;бы мы остановились на&nbsp;платформе, нам пришлось&nbsp;бы предположить,
+          что у&nbsp;каждого маркетолога есть команда, которая успеет подготовить
+          все варианты к&nbsp;сроку. Теперь мы можем объяснить, что делать, если такой
+          команды нет. Эту часть работы возьмёт на&nbsp;себя студия.
+        </p>
+        <p>
+          Так мы <strong>проверяем сходимость модели с&nbsp;помощью мастер-нарратива</strong>.
+          Бывает, что два убедительных по&nbsp;отдельности аргумента противоречат друг другу.
+          Или рассказ складывается, только если мы что-то додумываем за&nbsp;клиента.
+          Тогда мы возвращаемся к&nbsp;соответствующим блокам и&nbsp;уточняем их.
+        </p>
+        <p>
+          Собрать мастер-нарратив команде InAppStory помогал Женя Арутюнов,
+          арт-директор бюро и&nbsp;наставник по&nbsp;нарративам.
+        </p>
+        <p>
+          Женя показал, как выстроить рассказ для&nbsp;тех, кто читает внимательно,
+          и&nbsp;для&nbsp;тех, кто просматривает страницу по&nbsp;диагонали. Предложенную Женей
+          проверку можно провести прямо на&nbsp;этом кейсе. Если закрыть основной
+          текст, получится&nbsp;ли по&nbsp;заголовкам, выделениям и&nbsp;иллюстрациям понять,
+          о&nbsp;чём договорилась команда?
+        </p>
+        <p class="caption">
+          Черновики аргументов и&nbsp;материалы занятия. В&nbsp;черновиках участники
+          ещё пробуют разные формулировки и&nbsp;обсуждают, что войдёт в&nbsp;предложение.
+        </p>
+      </div>
+    </div>
+    <div class="ids__space XS"></div>
+    <div class="ids__wrapper L case-page">
+      <div class="case-jobs-bento case-field-promo case-pages--half">
+        <div class="case-field-promo-overflow-wrapper">
+          <div class="case-field-promo-stack">
+            <div class="case-field-promo-container case-field-promo-container--content">
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Черновики аргументов</p>
+                  <ul>
+                    <li>
+                      <strong>Сегмент и&nbsp;конфликт.</strong> Продуктовые маркетологи мобильных
+                      приложений хотят общаться интерактивно, а&nbsp;вынуждены редко и&nbsp;массово, потому
+                      что основной сценарий и&nbsp;так работает.
+                    </li>
+                    <li>
+                      <strong>Конфликт, артефакт и&nbsp;атрибут.</strong> Платформа in-app коммуникаций
+                      позволяет говорить часто и&nbsp;персонально за&nbsp;счёт моментальной публикации,
+                      динамических цепочек и&nbsp;персонализации по&nbsp;данным клиента.
+                    </li>
+                    <li>
+                      <strong>Сегмент и&nbsp;атрибуты.</strong> Продуктовому маркетологу особенно важно,
+                      что кампанию можно собрать без&nbsp;постоянной разработки и&nbsp;запустить за&nbsp;дни, а&nbsp;не&nbsp;за&nbsp;спринт.
+                    </li>
+                    <li>
+                      <strong>Артефакт и&nbsp;вклад.</strong> Платформа, мастерская и&nbsp;доступ к&nbsp;приёмам
+                      кампаний обходятся в&nbsp;средний чек около $2000 в&nbsp;месяц и&nbsp;интеграцию от&nbsp;одного
+                      спринта.
+                    </li>
+                    <li>
+                      <strong>Вклад и&nbsp;условия обмена.</strong> Интеграция бесплатная и&nbsp;без&nbsp;ограничения по&nbsp;времени, пилот — до&nbsp;месяца или миллиона пользователей, оплата —
+                      по&nbsp;результату пилотного месяца.
+                    </li>
+                    <li>
+                      <strong>Атрибуты компании и&nbsp;ценность.</strong> Команды Паши и&nbsp;Сони и&nbsp;личный
+                      бренд Владимира подтверждают, что заметность и&nbsp;сплоченная команда здесь не&nbsp;декларация: так они сами делают кампании и&nbsp;так их видно.
+                    </li>
+                    <li>
+                      <strong>Ценность и&nbsp;сегмент.</strong> Для&nbsp;продуктового маркетолога заметность —
+                      не&nbsp;лозунг компании, а&nbsp;то, чего он хочет для&nbsp;своих сообщений: чтобы новое в&nbsp;приложении вообще увидели.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Нарративное конструирование</p>
+                  <p>
+                    Так вышло, что мы хорошо воспринимаем истории — лучше, чем абстрактную инфу. Не&nbsp;умеем оценивать правдивость фактов, но&nbsp;довольно хорошо умеем оценивать
+                    убедительность нарратива.
+                  </p>
+                  <p>
+                    <em
+                      >Именно поэтому оценка сходимости тоже строится на&nbsp;небольших нарративах — мы
+                      говорим «ребята из&nbsp;маркетинга хотели бы&nbsp;почаще делать в&nbsp;апчике интерактивные
+                      штуки, но&nbsp;им не&nbsp;дают» — чтобы проверить, убедительно ли&nbsp;это.</em
+                    >
+                  </p>
+                  <p>
+                    Получается, что мастер-нарратив — это способ проверки ценностного предложения на&nbsp;убедительность.
+                  </p>
+                  <p>Сначала на&nbsp;себе:</p>
+                  <ul>
+                    <li>удерживает ли&nbsp;это моё внимание</li>
+                    <li>верю ли&nbsp;я сказанному</li>
+                    <li>соответствует ли&nbsp;это моим ценностям</li>
+                    <li>соответствует ли&nbsp;это моим целям</li>
+                  </ul>
+                  <p>
+                    Потом внутри команды — можем ли&nbsp;мы договориться, что вот в&nbsp;этот нарратив мы
+                    верим, он соответствует нашим целям (которые соответствуют ценностям).
+                  </p>
+                  <p>Потом — снаружи. (И&nbsp;если да, значит ЦП будет работать в&nbsp;рынке.)</p>
+                  <p>
+                    Но&nbsp;нарратив — это не&nbsp;только инструмент проверки. Это ещё и&nbsp;своего рода самоцель.
+                    Убедительный нарратив становится сильным мемом и&nbsp;начинает жить своей жизнью —
+                    если удаётся его атрибутировать собой, это ведёт к&nbsp;органическому росту.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Манифест</p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                  <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше
+                      расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно
+                      управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать
+                      у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Как его втащить</p>
+                  <p>
+                    1. Чтобы писать для&nbsp;внимательного читателя, нужна хорошая фактура. (За&nbsp;это
+                    отвечает ДКЦП)
+                  </p>
+                  <p>Шаблоны аргументов</p>
+                  <p><em>О&nbsp;клиенте и&nbsp;конфликте (1 + 2):</em></p>
+                  <p>
+                    Мы заметили, что <strong>[представители КС]</strong> часто сталкиваются с&nbsp;проблемой, что хочется <strong>[желательный образ действия]</strong>, а&nbsp;получается <strong>[нежелательный образ действия]</strong>
+                  </p>
+                  <p><em>О&nbsp;конфликте, артефакте и&nbsp;атрибуте артефакта (2 + 3 + 4):</em></p>
+                  <p>
+                    <strong>[Продукт]</strong>, у&nbsp;которого есть <strong>[атрибуты]</strong> помогает
+                    <strong>[представителям КС]</strong> у&nbsp;которых
+                    <strong>[мотивационный конфликт]</strong>
+                  </p>
+                  <p>
+                    Если вы хотите <strong>[желательный образ действия]</strong>, а&nbsp;сейчас
+                    <strong>[нежелательный образ действия]</strong>,
+                    <strong>[наш продукт]</strong> поможет, потому что мы можем
+                    <strong>[атрибуты артефакта]</strong>
+                  </p>
+                  <p>О&nbsp;клиенте и&nbsp;артефакте (1 + 3):</p>
+                  <p>Об&nbsp;артефакте и&nbsp;материальном вкладе (3 + 5):</p>
+                  <p>Об&nbsp;условиях обмена и&nbsp;нематериальном вкладе (5 + 6):</p>
+                  <p>О&nbsp;ценности и&nbsp;атрибутах компании (8 + 7):</p>
+                  <p>О&nbsp;клиенте и&nbsp;ценности (1 + 8):</p>
+                  <p>Об&nbsp;атрибуте и&nbsp;ценности (4 + 8):</p>
+                  <p>
+                    2.
+                    <strong
+                      >Чтобы писать для&nbsp;внимательного читателя, нужно делать связное
+                      повествование.</strong
+                    >
+                  </p>
+                  <p>
+                    <em
+                      >Контрольная проверка на&nbsp;связность: текст можно копипейстнуть в&nbsp;блокнот, без&nbsp;стилей, прочитать подряд и&nbsp;всё будет понятно.</em
+                    >
+                  </p>
+                  <p>
+                    3.
+                    <strong
+                      >Чтобы писать для&nbsp;диагонального читателя, нужно хорошо структурировать
+                      информацию и&nbsp;управлять вниманием</strong
+                    >
+                    — писать хорошие заголовки, хорошо разбивать текст на&nbsp;абзацы, выделять фрагменты,
+                    разбивать на&nbsp;блоки, превращать текст в&nbsp;таблицу, инфографику, иллюстрацию.
+                  </p>
+                  <p>
+                    <em
+                      >Контрольная проверка на&nbsp;структурированность: вёрстку можно заскриншотить,
+                      «зацензурить» чёрными полосками основной текст, и&nbsp;основные мысли можно будет
+                      понять по&nbsp;заголовкам, акцентированному тексту, иллюстрациям и&nbsp;подписям к&nbsp;ним.</em
+                    >
+                  </p>
+                  <p>
+                    4.
+                    <strong
+                      >Чтобы хорошо структурировать информацию, нужно уметь работать одновременно с&nbsp;текстом и&nbsp;вёрсткой.</strong
+                    >
+                    Иногда одновременно с&nbsp;моделью, текстом и&nbsp;вёрсткой. (Вёрстка — это и&nbsp;визуальное, и&nbsp;техническое. То есть, иногда надо работать в&nbsp;четырёх слоях: модель, текст, дизайн,
+                    реализация.)
+                  </p>
+                  <p>
+                    5.
+                    <strong
+                      >Чтобы управлять вниманием, нужно уметь любой текст сделать короче или длиннее
+                      без&nbsp;потери качества.</strong
+                    >
+                  </p>
+                  <p>
+                    5.1. Чтобы сделать любой текст короче, нужно а) знать, что главное, б) владеть
+                    редакторским кунг-фу.
+                  </p>
+                  <p>
+                    5.2. Чтоб сделать любой текст длиннее, нужен запас фактуры — примеров, аргументов,
+                    подробностей.
+                  </p>
+                  <p>
+                    6.
+                    <strong
+                      >Чтобы управлять вниманием, нужно уметь любой текст делать более
+                      структурированным или более линейным — без&nbsp;потери качества.</strong
+                    >
+                    На&nbsp;практике это означает, что если текст передаёт какую-то последовательность
+                    данных, это можно представить табличкой, или серией одинаковых по&nbsp;структуре
+                    блоков. Ну&nbsp;или наоборот, свернуть таблицу в&nbsp;одно предложение, рассказав самое
+                    главное.
+                  </p>
+                  <p>А&nbsp;ещё:</p>
+                  <ul>
+                    <li>2.3. Визуализировать данные.</li>
+                    <li>2.4. Находить визуальные метафоры.</li>
+                    <li>2.5. И&nbsp;документальные изображения</li>
+                  </ul>
+                  <p class="case-field-promo-transcript-heading">Примеры</p>
+                  <ul>
+                    <li>
+                      <a href="https://intuition.team/ru/how-to-design-with-code"
+                        >intuition.team/ru/how-to-design-with-code</a
+                      >
+                    </li>
+                    <li>
+                      <a href="https://intuition.team/ru/news">intuition.team/ru/news</a>
+                    </li>
+                    <li>
+                      <a href="https://intuition.team/ru/design-bureau"
+                        >intuition.team/ru/design-bureau</a
+                      >
+                    </li>
+                    <li>
+                      <a href="https://intuition.team/ru/i">intuition.team/ru/i</a>
+                    </li>
+                    <li>
+                      <a href="https://intuition.team/ru/complex-designer"
+                        >intuition.team/ru/complex-designer</a
+                      >
+                    </li>
+                    <li>
+                      <a href="https://brandbook.dodopizza.info/">brandbook.dodopizza.info</a>
+                    </li>
+                    <li>
+                      <a href="https://new.ponedelnik.ru/ksc-open/">new.ponedelnik.ru/ksc-open</a>
+                    </li>
+                    <li>
+                      <a href="https://gladlax.ru/services">gladlax.ru/services</a>
+                    </li>
+                    <li>
+                      <a href="https://intuition.news/ru/dodo-jobs"
+                        >intuition.news/ru/dodo-jobs</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="case-field-promo-container case-field-promo-container--stub">
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__text-width">
+        <p>
+          В&nbsp;качестве домашнего задания каждый участник команды написал свою версию
+          мастер-нарратива InAppStory.
+        </p>
+        <p>
+          В&nbsp;начале интенсива руководители по-разному отвечали на&nbsp;вопрос, для&nbsp;кого
+          и&nbsp;зачем они делают свой продукт. Теперь у&nbsp;них перед глазами была одна
+          и&nbsp;та&nbsp;же модель. <strong>Удалось&nbsp;ли им договориться?</strong>
+        </p>
+        <p>
+          Для&nbsp;этого достаточно было положить рядом тексты участников и&nbsp;прочитать их.
+        </p>
+      </div>
+    </div>
+    <div class="ids__space XS"></div>
+    <div class="ids__wrapper L case-page">
+      <div class="case-jobs-bento case-field-promo case-pages--half">
+        <div class="case-field-promo-overflow-wrapper">
+          <div class="case-field-promo-stack">
+            <div class="case-field-promo-container case-field-promo-container--content">
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Нарратив Полины Барабановой</p>
+                  <p>Полина Барабанова, CMO</p>
+                  <p class="case-field-promo-transcript-heading">
+                    Manage user attention inside your app
+                  </p>
+                  <p>
+                    Make your messages frequent, timely, and relevant. Turn passive users into
+                    engaged customers — without relying on in-house development.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">
+                    If users don’t see your message, it literally doesn’t exist
+                  </p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                  <p class="case-field-promo-transcript-heading">
+                    What you want / What actually happens
+                  </p>
+                  <p>Users see key messages — messages are ignored.</p>
+                  <p>Features get discovered — features stay unused.</p>
+                  <p>Personalized / trigger-based communication — same messaging for everyone.</p>
+                  <p>Continuous interaction — one-off campaigns.</p>
+                  <p>Predictable user flows — random user behavior.</p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                  <p class="case-field-promo-transcript-heading">
+                    How do you get users to see your messages?
+                  </p>
+                  <p>Drive action at every moment in your app.</p>
+                  <p>
+                    <strong>Make communication visible.</strong> Highlight new products, offers, and
+                    updates in a format users actually open.
+                  </p>
+                  <p>
+                    <strong>Turn rare messages into continuous interaction.</strong> Stay present
+                    with users between key moments.
+                  </p>
+                  <p>
+                    <strong>Build habits that grow LTV.</strong> Make your app part of users’
+                    routine.
+                  </p>
+                  <p>
+                    <strong>Make communication personal.</strong> Show relevant offers based on user
+                    behavior.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">
+                    Control how users see your messages
+                  </p>
+                  <p>
+                    InAppStory is a no-code tool to create in-app content that lets you control
+                    when, where, and how users interact with your content.
+                  </p>
+                  <p>
+                    <strong>Use multiple formats in one place.</strong> Stories, banners, pop-ups,
+                    bottom sheets, full screens, 15+ widgets.
+                  </p>
+                  <p>
+                    <strong>Personalize content.</strong> Show relevant messages based on real user
+                    behavior.
+                  </p>
+                  <p>
+                    <strong>Add interactive mechanics.</strong> Use games and interactive formats to
+                    drive engagement.
+                  </p>
+                  <p><strong>Launch and optimize communication faster.</strong></p>
+                  <p class="case-field-promo-transcript-heading">Let our team run it for you</p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно</mark
+                    >
+                  </p>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Нарратив Владимира Ластовского</p>
+                  <p>Владимир Ластовский, CEO и&nbsp;ко-фаундер</p>
+                  <p class="case-field-promo-transcript-heading">
+                    Увеличивайте LTV за&nbsp;счёт in-app коммуникаций
+                  </p>
+                  <p>
+                    Запускайте интерактивные, персонализированные in-app коммуникации и&nbsp;промо-игры,
+                    чтобы новое становилось заметным и&nbsp;ваши самые ценные пользователи возвращались
+                    снова.
+                  </p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно</mark
+                    >
+                  </p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                  <p class="case-field-promo-transcript-heading">
+                    Что это значит на&nbsp;практике для&nbsp;пользователей
+                  </p>
+                  <p>
+                    <strong>Заметно.</strong> Пользователь видит важное в&nbsp;нужный момент — не&nbsp;выходя
+                    из&nbsp;приложения.
+                  </p>
+                  <p>
+                    <strong>Релевантно.</strong> Каждый видит то, что соответствует его контексту и&nbsp;намерению.
+                  </p>
+                  <p>
+                    <strong>Понятно, что делать.</strong> Пользователь сразу понимает следующий шаг.
+                  </p>
+                  <p>
+                    Теперь у&nbsp;вас есть всё, чтобы управлять вниманием внутри продукта. Интерактив,
+                    форматы, персонализация, автоматизация и&nbsp;коммерческие флоу — в&nbsp;одной платформе.
+                  </p>
+                  <p>
+                    <strong>6 нативных in-app плейсментов.</strong> Stories, баннеры, попапы, bottom
+                    sheets, full-screen и&nbsp;toast-уведомления — формат под&nbsp;момент и&nbsp;намерение
+                    пользователя, чтобы новое точно заметили.
+                  </p>
+                  <p>
+                    <strong>17+ интерактивных механик.</strong> Опросы, квизы, эмоджи, реакции —
+                    превращают просмотр в&nbsp;эмоцию.
+                  </p>
+                  <p>
+                    <strong>12+ промо-игр.</strong> Колесо, слайсер, адвент, memory — механики,
+                    которые поднимают вовлечение и&nbsp;конверсию.
+                  </p>
+                  <p>
+                    <strong>Триггерные цепочки по&nbsp;поведению.</strong> Автосценарии по&nbsp;событиям:
+                    правильный формат в&nbsp;правильный момент.
+                  </p>
+                  <p>
+                    <strong>Флоу до&nbsp;покупки.</strong> Товарные данные, диплинки и&nbsp;логика переходов —
+                    чтобы доводить до&nbsp;покупки внутри приложения.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Быстрый успех кампаний</p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Нарратив Павла Муркина</p>
+                  <p>Павел Муркин, CPO/CTO</p>
+                  <p>ЦА: продуктологи мобильных приложений.</p>
+                  <p class="case-field-promo-transcript-heading">Ищешь способ растить LTV?</p>
+                  <p>
+                    Мы предлагаем инструмент для&nbsp;коммуникаций внутри мобильного приложения — сториз,
+                    баннеры, боттом-шиты, попапы и&nbsp;игры — чтобы эффективнее растить LTV.
+                  </p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно</mark
+                    >
+                  </p>
+                  <p>
+                    1. Молодая компания с&nbsp;простым продуктом: можно позволить себе ничего не&nbsp;делать.
+                  </p>
+                  <p>2. Делаем всё сами, невзирая на&nbsp;затраты времени и&nbsp;сил.</p>
+                  <p>3. Покупаем готовое решение и&nbsp;сразу запускаем.</p>
+                  <p class="case-field-promo-transcript-heading">Как может быть</p>
+                  <p class="case-field-promo-transcript-heading">Плохо / Хорошо</p>
+                  <p>Суперапп с&nbsp;кучей однотипных иконок — интерфейс приложения с&nbsp;лентой сториз.</p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                  <p>
+                    Захардкоженный онбординг со&nbsp;скидкой 100500% — персональное предложение ко&nbsp;дню
+                    рождения с&nbsp;обращением по&nbsp;имени.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="case-field-promo-image case-field-promo-image--transcript case-field-promo-image--checkup"
+                data-checkup-source
+              >
+                <div class="case-field-promo-transcript">
+                  <p class="case-field-promo-transcript-title">Нарратив Софии Кузьминой</p>
+                  <p>София Кузьмина, руководитель креативной студии</p>
+                  <p class="case-field-promo-transcript-heading">
+                    Хочешь выделяться, запоминаться, удивлять
+                  </p>
+                  <p>
+                    Общаться с&nbsp;пользователями часто, по&nbsp;делу, вовремя. Управлять вниманием, а&nbsp;не&nbsp;просто «выполнять KPI». Запускать персонализированные кампании, которые
+                    вовлекают и&nbsp;приносят накопительный эффект.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Сейчас</p>
+                  <p>
+                    Получается запускать только редкие, ресурсозатратные спецпроекты, которые тонут
+                    в&nbsp;общем флоу? Уныло. Редко. Дорого.
+                  </p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                  <p>
+                    InAppStory — all-in-one платформа для&nbsp;визуальных коммуникаций внутри мобильных
+                    приложений. Мы вернём бренду заметность.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">У&nbsp;нас есть</p>
+                  <p>
+                    <strong>Моментальная публикация контента</strong> в&nbsp;вашем приложении.
+                  </p>
+                  <p><strong>Динамические цепочки коммуникаций.</strong></p>
+                  <p>
+                    <strong>Возможность отражать уникальные данные клиентов</strong> в&nbsp;in-app
+                    коммуникациях.
+                  </p>
+                  <p><strong>15+ виджетов.</strong></p>
+                  <p>
+                    <strong>6+ форматов</strong> in-app коммуникаций в&nbsp;одной платформе.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">А&nbsp;ещё</p>
+                  <p><strong>300+ best practices</strong> успешных кампаний.</p>
+                  <p>
+                    <strong>Создание контент-плана</strong> людьми с&nbsp;опытом 7+ лет (первая версия
+                    креативов за&nbsp;3 дня!).
+                  </p>
+                  <p><strong>Администрирование контента</strong> за&nbsp;вас (под&nbsp;ключ).</p>
+                  <p><strong>Конструктор промо-игр.</strong></p>
+                  <p><strong>Аналитика.</strong></p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно</mark
+                    >
+                  </p>
+                  <p>
+                    Продакт-менеджеры и&nbsp;маркетологи топовых мобильных приложений с&nbsp;аудиторией от&nbsp;50
+                    тысяч уже используют InAppStory. Не&nbsp;чтобы «внедрить маркетинговый инструмент». А&nbsp;чтобы высвободить команду разработки для&nbsp;реального роста продукта. Чтобы
+                    перестать быть «тем отделом, который дёргает программистов ради баннеров». Чтобы
+                    наконец стать заметными — без&nbsp;боли, превозмогания и&nbsp;бесконечных интеграций.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">С&nbsp;вас</p>
+                  <p>Один спринт команды разработки — на&nbsp;интеграцию.</p>
+                  <p>Набор и&nbsp;обучение команды — чтобы уверенно работать в&nbsp;платформе.</p>
+                  <p>
+                    Регулярное создание контент-плана и&nbsp;обновление контента + постанализ.
+                  </p>
+                  <p class="case-field-promo-transcript-heading">С&nbsp;нас</p>
+                  <p>Бесплатный и&nbsp;неограниченный период интеграции.</p>
+                  <p>
+                    Бесплатный период пилотного запуска (до&nbsp;1 мес, до&nbsp;1 млн пользователей).
+                  </p>
+                  <p>Результат до&nbsp;оплаты — в&nbsp;рамках пилотного месяца.</p>
+                  <p>On-premise размещение (если вам так спокойнее).</p>
+                  <p>Постоплата по&nbsp;результатам каждого месяца за&nbsp;реальный результат.</p>
+                  <p>Страховка профессиональной ответственности на&nbsp;1 млн €.</p>
+                  <p>
+                    Средний чек — $2000/мес. 1 спринт на&nbsp;интеграцию. ∞ количество запусков кампаний.
+                  </p>
+                  <p>Разовый запуск своими силами — $5000 и&nbsp;100+ часов команды.</p>
+                  <p>Уникальный спецпроект от $15 000.</p>
+                                    <p>
+                    <mark
+                      >Упс, это секретная информация, мы не&nbsp;можем вам это показать. Давайте лучше расскажем про&nbsp;ДКЦП? Это модель и&nbsp;методология, с&nbsp;помощью которых можно управлять ценностным предложением: анализировать его у&nbsp;конкурентов, создавать у&nbsp;себя и&nbsp;менять, когда потребуется.</mark
+                    >
+                  </p>
+                  <p>
+                    Не&nbsp;просто «показы», «охваты» и&nbsp;галочки в&nbsp;отчёте. А&nbsp;реальное присутствие — когда
+                    пользователь видит вас в&nbsp;нужный момент, в&nbsp;нужном контексте, снова и&nbsp;снова. Когда
+                    ваш бренд не&nbsp;сливается с&nbsp;фоном, а&nbsp;запоминается. Чтобы пользователи возвращались.
+                    Чтобы внутри компании говорили: «О, это сработало, давай ещё».
+                  </p>
+                  <p class="case-field-promo-transcript-heading">Мы ценим заметность</p>
+                  <p>Её создают:</p>
+                  <p>Люди, которым не&nbsp;всё равно.</p>
+                  <p>Опыт, который просто есть — 7+ лет.</p>
+                  <p>
+                    Доверие, которое подтверждают лидерство на&nbsp;рынке РФ и&nbsp;международные рейтинги.
+                  </p>
+                  <p>Масштаб, который позволяет работать по&nbsp;всему миру.</p>
+                  <p>
+                    100+ компаний уже начали управлять вниманием пользователя. Интеграция —
+                    бесплатно. Пилотный месяц — бесплатно. Вы платите, только когда увидели
+                    результат.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="case-field-promo-container case-field-promo-container--stub">
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+              <div class="case-field-promo-image"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ids__space M"></div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__text-width">
+        <p>
+          Полина начала с&nbsp;внимания пользователей, Владимир и&nbsp;Павел&nbsp;— с&nbsp;того,
+          как увеличить доход от&nbsp;клиента за&nbsp;всё время его отношений с&nbsp;компанией
+          (LTV), а&nbsp;Соня&nbsp;— с&nbsp;желания выделиться и&nbsp;запомниться.
+          За&nbsp;этими разными началами мы увидели <strong>общую задачу маркетолога&nbsp;—
+          помочь пользователю заметить в&nbsp;приложении то, что ему пригодится.</strong>
+        </p>
+        <p>
+          Мастер-нарратив служит прототипом текста о&nbsp;ценностном предложении.
+          Команда InAppStory использовала его при&nbsp;работе над&nbsp;сайтом.
+          Для&nbsp;кейса мы собрали свою версию из&nbsp;аргументов участников.
+          Условия работы с&nbsp;InAppStory приводим на&nbsp;момент интенсива.
+        </p>
+        <p>
+          Попробуйте сначала прочитать только правую колонку. Понятно&nbsp;ли,
+          что получит маркетолог, как это поможет ему разрешить мотивационный
+          конфликт и&nbsp;что от&nbsp;него потребуется взамен? Слева мы показали,
+          какие блоки ДКЦП связывает каждый аргумент, и&nbsp;дали его шаблон.
+        </p>
+      </div>
+      <div class="ids__space S"></div>
+      <div class="promo-table-container case-narrative-table case-toc-target" id="case-arguments">
+        <table class="promo-table" aria-label="Мастер-нарратив InAppStory и разбор аргументов">
+          <colgroup>
+            <col class="case-narrative-table__col-template" />
+            <col />
+          </colgroup>
+          <tbody>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Клиент и&nbsp;ценность, 1+8</p>
+                <p>Для&nbsp;[клиента] важна [ценность].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>Вам как продуктовому маркетологу важно, чтобы пользователи замечали новые продукты, функции и&nbsp;предложения в&nbsp;мобильном приложении. Даже те, кто каждый день решает в&nbsp;нём привычные задачи, могут о&nbsp;них не&nbsp;знать.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Клиент и&nbsp;мотивационный конфликт, 1+2</p>
+                <p>Чтобы достичь [общей цели], [клиенту] нужно [барьер]. Поэтому он предпочитает [привычный образ действия, ОД], хотя при&nbsp;этом ему трудно [драйвер].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>Чтобы пользователи заметили ваше предложение, вам нужно быстро охватить всю аудиторию, пока оно актуально. Поэтому вы готовите одно сообщение для&nbsp;всех, хотя в&nbsp;нём трудно учесть интересы каждой группы пользователей.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Клиент и&nbsp;мотивационный конфликт, 1+2</p>
+                <p>Для&nbsp;той&nbsp;же цели [клиенту] нужно [драйвер]. Поэтому он хочет [желаемый образ действия, ОД′], но&nbsp;тогда ему трудно [барьер].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>Вам также важно учесть интересы разных групп, чтобы каждый увидел, чем предложение полезно именно ему. Вы хотите подготовить для&nbsp;каждой группы своё сообщение, но&nbsp;чем больше вариантов, тем дольше вы их готовите и&nbsp;тем выше риск опоздать с&nbsp;запуском.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Клиент и&nbsp;артефакт, 1+3</p>
+                <p>Достаточно один раз подключить [артефакт], и&nbsp;дальше [клиент] может работать с&nbsp;ним самостоятельно.</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>Разработчикам достаточно один раз встроить платформу InAppStory в&nbsp;мобильное приложение. Дальше вы сами запускаете кампании, не&nbsp;дожидаясь очередного релиза.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Конфликт, артефакт и&nbsp;его атрибуты, 2+3+4</p>
+                <p>[Артефакт] благодаря [атрибутам артефакта] позволяет одновременно [барьер] и&nbsp;[драйвер].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>В&nbsp;визуальном редакторе платформы InAppStory вы связываете сообщения в&nbsp;динамические цепочки и&nbsp;запускаете сразу все варианты кампании. Так вы быстро охватываете всю аудиторию, а&nbsp;каждый пользователь видит продолжение, которое зависит от&nbsp;его действий и&nbsp;ответов.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Атрибут артефакта и&nbsp;ценность, 4+8</p>
+                <p>[Атрибут артефакта] помогает воплотить [ценность].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>Возможность показать сообщение в&nbsp;ответ на&nbsp;действие пользователя повышает шансы, что он заметит предложение именно тогда, когда оно ему пригодится.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Клиент и&nbsp;второй артефакт, 1+3</p>
+                <p>[Клиент] может также заказать у&nbsp;нас [артефакт].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>К&nbsp;моменту запуска все варианты сообщений должны быть готовы. Если ваша команда не&nbsp;успевает их подготовить, вы можете заказать кампанию под&nbsp;ключ в&nbsp;креативной студии InAppStory.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Артефакт и&nbsp;его атрибуты, 3+4</p>
+                <p>Мы подготовим [артефакт] под&nbsp;ключ. Срок подготовки первой версии&nbsp;— [атрибут артефакта].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>Мы разработаем сценарий кампании, напишем тексты и&nbsp;оформим сообщения. Первую версию макетов вы получите через три дня.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Атрибуты компании и&nbsp;ценность, 7+8</p>
+                <p>Нас с&nbsp;вами объединяет [ценность]. О&nbsp;том, как мы её воплощаем, можно судить по&nbsp;[атрибутам компании].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>Вам важно, чтобы пользователи замечали ваши предложения, а&nbsp;нам&nbsp;— чтобы клиенты видели наш вклад в&nbsp;их работу. О&nbsp;том, как они его оценивают, можно судить по&nbsp;их отзывам на&nbsp;G2 и&nbsp;Capterra.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Артефакт и&nbsp;материальный вклад, 3+5</p>
+                <p>В&nbsp;обмен на&nbsp;[материальный вклад] вы получаете доступ к&nbsp;[артефакту].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>За&nbsp;доступ к&nbsp;платформе вы платите ежемесячно. Сумма зависит от&nbsp;числа активных пользователей приложения за&nbsp;месяц и&nbsp;выбранных инструментов. Средний чек&nbsp;— $2000 в&nbsp;месяц.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Нематериальный вклад и&nbsp;условия обмена, 5+6</p>
+                <p>Учитывая ваш [нематериальный вклад], мы предлагаем [условия обмена].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>Чтобы начать работу с&nbsp;InAppStory, разработчикам понадобится как минимум один спринт на&nbsp;интеграцию, а&nbsp;вашей команде предстоит освоить редактор и&nbsp;организовать подготовку контента. Пока идёт интеграция, вы не&nbsp;платите за&nbsp;платформу, сколько&nbsp;бы времени она ни&nbsp;заняла.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Условия обмена и&nbsp;ценность, 6+8</p>
+                <p>Благодаря [условиям обмена] вы можете ещё до&nbsp;покупки проверить, как проявляется [ценность].</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>После интеграции вы можете бесплатно провести пилот длительностью до&nbsp;месяца на&nbsp;аудитории до&nbsp;миллиона пользователей. Ещё до&nbsp;покупки вы увидите, сколько человек открыли сообщение о&nbsp;новом предложении и&nbsp;сколько им воспользовались.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="case-narrative-table__template">
+                <p class="case-narrative-table__group">Материальный вклад и&nbsp;условия обмена, 5+6</p>
+                <p>По&nbsp;[условиям обмена] вы вносите [материальный вклад] только после того, как оцените результат.</p>
+              </td>
+              <td class="case-narrative-table__text">
+                <p>Решение о&nbsp;покупке вы принимаете по&nbsp;результатам пилота. После заключения договора вы оплачиваете использование платформы по&nbsp;окончании каждого месяца.</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ids__space M"></div>
+    <div class="ids__wrapper case-featured case-standard case-page">
+      <div class="ids__text-width">
+        <h2 class="S case-toc-target" id="case-final-model">Как изменилась модель InAppStory</h2>
+        <p>
+          Проследите, что стало с&nbsp;Сониной студией. В&nbsp;первой модели она замыкала
+          список свойств платформы в&nbsp;блоке №&nbsp;4. В&nbsp;итоговой модели результат
+          её работы появился в&nbsp;блоке №&nbsp;3. <strong>Студия может подготовить все
+          варианты кампании, а&nbsp;маркетолог&nbsp;— запустить их разом на&nbsp;платформе.</strong>
+        </p>
+        <p>
+          В&nbsp;итоговой модели мы оставили только то, что клиент мог получить
+          на&nbsp;момент интенсива. Идею обмена опытом между командами ещё предстояло проверить.
+        </p>
+      </div>
+      <div class="case-model-comparison" data-case-model="after">
+        <div class="case-model-comparison__bar">
+          <div class="promo-switcher" role="group" aria-label="Модель InAppStory до и после интенсива">
+            <button
+              type="button"
+              class="promo-switcher__item"
+              aria-pressed="false"
+              aria-controls="case-model-versions"
+              data-case-model-version="before"
+            >
+              Было
+            </button>
+            <button
+              type="button"
+              class="promo-switcher__item is-active"
+              aria-pressed="true"
+              aria-controls="case-model-versions"
+              data-case-model-version="after"
+            >
+              Стало
+            </button>
+          </div>
+        </div>
+        <div class="dkcp-scheme dkcp-scheme--final" id="case-model-versions">
+          {{ initialModel | safe }}
+          {{
+            dkcp.dkcp(
+              values=endValues,
+              segment=endSegment,
+              conflict=endConflict,
+              artifact=[endArtifact[0], endArtifact[1]],
+              artifactAttrs=[endArtifactAttrs[0], endArtifactAttrs[1]],
+              arguments=endArguments,
+              priceConditions=[
+                'Средний чек — $2000 в месяц. Плата зависит от числа активных пользователей за месяц и выбранных инструментов.',
+                'На интеграцию — от одного спринта разработки. Обучение команды и подготовка контента.'
+              ],
+              exchangeConditions=[
+                'Интеграция без платы за платформу и без ограничения по времени.',
+                'Бесплатный пилот до месяца на аудитории до миллиона пользователей.',
+                'Результат до оплаты. Если клиент продолжает работу — договор и ежемесячная постоплата.'
+              ],
+              companyAttrs=endCompany,
+              draft=true
+            )
+          }}
+        </div>
+      </div>
+    </div>
+    <div class="ids__space L"></div>
+    <div class="ids__wrapper L case-featured case-page">
+      <h2 class="case-toc-target" id="case-reviews">Что изменилось для&nbsp;команды</h2>
+      <div class="ids__text-width">
+        <p>
+          В&nbsp;начале интенсива руководители InAppStory хотели договориться,
+          для&nbsp;кого и&nbsp;зачем они делают свой продукт. Вот что они сами рассказали
+          по&nbsp;окончании работы.
+        </p>
+      </div>
+      <div class="ids__space XS"></div>
+      {% set inappstoryExcerpts = true %}
+      <div class="reviews-grid">
+        <div class="wide">{% include 'reviews/vladimir-lastovskiy.html' %}</div>
+        <div>{% include 'reviews/polina-barabanova.html' %}</div>
+        <div>{% include 'reviews/aleksandr.html' %}</div>
+        <div>{% include 'reviews/pavel-murkin.html' %}</div>
+        <div>{% include 'reviews/sofiya-kuzmina.html' %}</div>
+      </div>
+    </div>
+
+    <div class="ids__wrapper L case-page">
+      <div class="ids__space L"></div>
+      <div class="ids__text-width">
+        <h2 class="case-toc-target" id="case-people">Люди</h2>
+      </div>
+
+      <div class="case-people">
+        <div class="author-box case-people__team-wide">
+          <p><strong class="author-box__team">Команда Понедельника</strong></p>
+        </div>
+        <div class="author-box case-people__team-east">
+          <p><strong class="author-box__team">Команда InAppStory</strong></p>
+        </div>
+        <div class="author-box case-people__col-1">
+          <ul>
+            <li>
+              <span class="name"><span>Михаил Руденко</span></span
+              >, методолог, наставник по&nbsp;ДКЦП
+            </li>
+            <li>
+              <span class="name"><span>Сергей Степанов</span></span
+              >, руководитель проекта
+            </li>
+            <li>
+              <span class="name"><span>Вера Харченко</span></span
+              >, фасилитатор, наставник по&nbsp;исследованиям
+            </li>
+            <li>
+              <span class="name"><span>Богдан Бурдин</span></span
+              >, аналитик-картограф
+            </li>
+          </ul>
+        </div>
+        <div class="author-box case-people__col-2">
+          <ul>
+            <li>
+              <span class="name"><span>Женя Арутюнов</span></span
+              >, арт-директор, наставник по&nbsp;нарративам
+            </li>
+            <li>
+              <span class="name"><span>Дарья Коченова</span></span
+              >, редактор
+            </li>
+            <li>
+              <span class="name"><span>Кристина Кострова</span></span
+              >, администратор, супервайзер поля
+            </li>
+          </ul>
+        </div>
+        <div class="case-people__col-3">
+          <div class="author-box">
+            <ul>
+              <li>
+                <span class="name"><span>Владимир Ластовский</span></span
+                >, CEO и&nbsp;ко-фаундер
+              </li>
+              <li>
+                <span class="name"><span>Александр Никитин</span></span
+                >, COO
+              </li>
+              <li>
+                <span class="name"><span>Полина Барабанова</span></span
+                >, CMO
+              </li>
+              <li>
+                <span class="name"><span>Павел Муркин</span></span
+                >, CPO/CTO
+              </li>
+              <li>
+                <span class="name"><span>София Кузьмина</span></span
+                >, руководитель креативной студии
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="ids__space L"></div>
+    </div>
+
+    <div class="ids__wrapper L case-featured case-standard case-page">
+      <button
+        class="lets-talk-button contact-form-trigger case-kids-cta case-ksc-cta"
+        type="button"
+        data-cf-title="Культура создания ценности"
+        data-cf-tariff="Записаться"
+        data-cf-submit="Отправить заявку"
+        data-cf-show-headcount="true"
+        data-cf-slug="ksc"
+      >
+        Заказать&nbsp;КСЦ для&nbsp;своей&nbsp;команды
+      </button>
+      <div class="ids__space L"></div>
+    </div>
   </div>
-</div>
+  <script type="module">
+    const note = document.querySelector("#case-ice-cream");
+    const clip = note.querySelector("video");
+    const play = note.querySelector("button");
+    function showPoster() {
+      const focused = document.activeElement === clip;
+      clip.controls = false;
+      play.hidden = false;
+      if (focused) play.focus({ preventScroll: true });
+    }
+    showPoster();
+    play.addEventListener("click", () => {
+      clip.controls = true;
+      play.hidden = true;
+      clip.focus({ preventScroll: true });
+      clip.play().catch(showPoster);
+    });
+    clip.addEventListener("ended", () => {
+      showPoster();
+      clip.load();
+    });
+  </script>
+  <script type="module" src="/assets/illustrations/init.js"></script>
 {% endblock %}

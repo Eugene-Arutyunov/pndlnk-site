@@ -279,6 +279,473 @@
   font-style: italic;
 }
 
+.case-inappstory p.caption,
+.case-inappstory figure figcaption {
+  color: color-mix(in srgb, var(--ids__text) 55%, transparent);
+}
+
+.case-inappstory .case-tight-list li {
+  margin-bottom: 0.15em;
+}
+
+.case-inappstory .case-hand-line {
+  font-family: var(--hand);
+  font-size: 0.8em;
+  line-height: 1.1;
+  color: var(--ids__ink);
+}
+
+.case-inappstory .case-hand-list--keep .case-hand-line {
+  color: var(--ids__ink);
+}
+
+.case-inappstory .case-hand-list--drop .case-hand-line {
+  color: var(--ids__pndlnk-red);
+}
+
+.case-inappstory .case-hand-list--mixed .case-hand-line {
+  color: color-mix(in srgb, var(--ids__text) 45%, transparent);
+}
+
+@media (hover: hover) {
+  .case-inappstory .case-hand-list--mixed:hover .case-hand-line--keep {
+    color: var(--ids__ink);
+  }
+
+  .case-inappstory .case-hand-list--mixed:hover .case-hand-line--drop {
+    color: var(--ids__pndlnk-red);
+  }
+}
+
+/* На десктопе держим оглавление в одну строку. */
+@media (width >= 960px) {
+  .case-inappstory .article-title-nav.case-summary__nav {
+    flex-wrap: nowrap;
+    gap: 0.55em;
+  }
+
+  .case-inappstory .article-title-nav.case-summary__nav .title-nav-item {
+    font-size: 0.74em;
+    white-space: nowrap;
+  }
+
+  .case-inappstory .article-title-nav.case-summary__nav .title-nav-item.accent .promo-link {
+    padding-left: 1em;
+    padding-right: 1em;
+  }
+}
+
+.case-inappstory .case-list-note {
+  font-size: 0.8em;
+  color: color-mix(in srgb, var(--ids__text) 55%, transparent);
+}
+
+.case-inappstory .case-sidenote-kicker {
+  color: var(--ids__pndlnk-red);
+}
+
+.case-inappstory .dkcp-component--draft .dkcp-definition {
+  color: color-mix(in srgb, var(--ids__text) 45%, transparent);
+}
+
+.case-model-comparison {
+  margin-top: var(--ids__gap-m);
+
+  & .case-model-comparison__bar {
+    position: sticky;
+    top: var(--sticky-nav-height, 3rem);
+    z-index: 1;
+    padding-block: var(--ids__gap-s);
+    background: var(--ids__background);
+    /* Свитчер берёт типографику из окружения. Здесь он стоит без
+       .promo-table-container, поэтому повторяем её моно и кегль */
+    font-family: var(--mono);
+    font-size: 0.75em;
+
+    @media (width < 768px) {
+      font-size: 0.7em;
+    }
+  }
+
+  /* Обе версии занимают одни и те же строки. Высоту каждой задаёт более длинная запись. */
+  & .dkcp-scheme--final {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    & > .dkcp-component {
+      grid-area: 1 / 1;
+    }
+
+    @supports (grid-template-rows: subgrid) {
+      & > .dkcp-component {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: 1 / span 4;
+      }
+
+      & .dkcp-facade {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 2;
+      }
+
+      & .dkcp-bottom {
+        display: grid;
+      }
+
+      @media (width < 768px) {
+        & > .dkcp-component {
+          grid-row: 1 / span 6;
+        }
+
+        & .dkcp-facade {
+          grid-row: span 4;
+        }
+
+        & .dkcp-row.columns {
+          grid-template-rows: subgrid;
+          grid-row: span 3;
+        }
+      }
+    }
+  }
+
+  & .dkcp-component:first-child {
+    visibility: hidden;
+  }
+
+  &[data-case-model="before"] {
+    & .dkcp-component:first-child {
+      visibility: visible;
+    }
+
+    & .dkcp-component:last-child {
+      visibility: hidden;
+    }
+  }
+}
+
+.case-inappstory .case-page #case-reviews {
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--sticky-nav-height, 3rem) + var(--ids__gap-s));
+}
+
+@media (width < 768px) {
+  .case-inappstory .review-author {
+    flex-wrap: wrap;
+  }
+
+  .case-inappstory .review-name {
+    flex-basis: min-content;
+  }
+
+  .case-inappstory #case-final-model,
+  .case-inappstory .case-page #case-reviews {
+    scroll-margin-top: calc(var(--sticky-nav-height, 3rem) + var(--ids__gap-m));
+  }
+
+  /* В итоговой схеме читаем каждую пару блоков рядом, а аргументы — во всю ширину. */
+  .case-inappstory .dkcp-scheme--final {
+    & .dkcp-row.columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    & .dkcp-row.columns > .dkcp-block {
+      width: auto;
+      min-height: 0;
+    }
+
+    & .dkcp-row.columns > .arguments {
+      grid-column: 1 / -1;
+    }
+
+    & .dkcp-block :is(.dkcp-digit, .dkcp-title, .dkcp-definition) {
+      font-size: 0.8em; /* шаг шкалы --smaller */
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+.case-inappstory .dkcp-scheme--after-client .dkcp-component--draft :is(.segment, .conflict) .dkcp-definition p:not(:has(.is-struck)),
+.case-inappstory .dkcp-scheme--after-company .dkcp-component--draft :is(.segment, .conflict, .values, .company) .dkcp-definition p:not(:has(.is-struck)),
+.case-inappstory .dkcp-scheme--after-product .dkcp-component--draft :is(.segment, .conflict, .values, .company, .artifact, .artifact-attrs) .dkcp-definition p:not(:has(.is-struck)),
+.case-inappstory .dkcp-scheme--final .dkcp-component--draft:last-child .dkcp-definition {
+  color: var(--ids__ink);
+}
+
+.case-inappstory .dkcp-scheme--final .dkcp-component--draft:first-child .dkcp-definition {
+  color: var(--ids__text);
+}
+
+/* Две строки в ценности не влезают в крышу и садятся на её нижнюю грань. */
+.case-inappstory .dkcp-component--draft:has(.dkcp-top .dkcp-definition p + p) {
+  margin-top: 6.7em;
+}
+
+.case-inappstory .dkcp-component--draft .dkcp-top:has(.dkcp-definition p + p)::before {
+  top: -5.83em;
+  height: 6em;
+}
+
+.case-inappstory .dkcp-component--draft .dkcp-top:has(.dkcp-definition p + p) .dkcp-block {
+  margin-top: -5.8em;
+}
+
+.case-inappstory .dkcp-component--draft .dkcp-block--bad .dkcp-definition {
+  color: var(--ids__pndlnk-red);
+}
+
+.case-inappstory .dkcp-component--draft .dkcp-definition .is-struck {
+  text-decoration: line-through;
+  text-decoration-skip-ink: none;
+}
+
+.case-inappstory .dkcp-component--draft .dkcp-definition .is-struck:not(.is-ok) {
+  color: var(--ids__pndlnk-red);
+}
+
+.case-inappstory .dkcp-definition p:has(.is-struck) + p:not(:has(.is-struck)) {
+  margin-top: 0.55em;
+}
+
+.case-inappstory .case-page .case-jobs-bento.case-field-promo .case-field-promo-image--checkup {
+  margin-right: calc(17.5em * -2 / 3);
+}
+
+.case-inappstory .case-page .case-jobs-bento.case-field-promo .case-field-promo-image--checkup:last-child {
+  margin-right: 0;
+}
+
+/* Плотность стопки: --case-page-cover — доля ширины страницы, которую закрывает следующая.
+   0.5 оставляет видимой половину предыдущей. Класс у страниц модулей «Компания» и «Аргументы». */
+.case-inappstory .case-pages--half {
+  --case-page-cover: 0.5;
+}
+
+.case-inappstory .case-page .case-jobs-bento.case-field-promo.case-pages--half .case-field-promo-image--checkup {
+  margin-right: calc(17.5em * var(--case-page-cover) * -1);
+}
+
+.case-inappstory .case-page .case-jobs-bento.case-field-promo.case-pages--half .case-field-promo-image--checkup:last-child {
+  margin-right: 0;
+}
+
+.case-inappstory .case-field-promo-image--checkup .case-checkup-verdict {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  font-size: 1em;
+  line-height: 1.2;
+  text-align: right;
+  background-color: var(--ids__background);
+}
+
+.case-inappstory .case-field-promo-image--checkup .case-field-promo-transcript-title:has(+ .case-checkup-verdict) {
+  padding-right: 9em;
+}
+
+.case-inappstory figure figcaption {
+  opacity: 1;
+}
+
+.case-inappstory .case-ksc-module:not(:has(.ksc-program-row__products-detail)) {
+  padding-bottom: 0.85em;
+}
+
+.ids__wrapper.case-page:not(.L) .ids__text-width .case-company-attrs.promo-table-container {
+  width: 100%;
+  max-width: none;
+  margin-top: 1.15em;
+}
+
+.case-inappstory .case-company-attrs .promo-table tbody th {
+  width: 11em;
+  padding: 0.5em 1em 0.8em 0;
+  border-bottom: 1px solid var(--ids__border);
+  vertical-align: top;
+  text-align: left;
+  font-weight: 600;
+}
+
+.case-inappstory .case-company-attrs .promo-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.case-inappstory .case-company-attrs .promo-table tbody td ul {
+  margin: 0;
+  padding-left: 1.15em;
+}
+
+.case-inappstory .case-company-attrs .promo-table tbody td li + li {
+  margin-top: 0.35em;
+}
+
+.case-inappstory .case-logics {
+  margin: 1.1em 0 1.5em;
+  padding-top: 0;
+}
+
+.case-inappstory .case-logics__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.1em;
+  align-items: stretch;
+}
+
+/* Ячейка наследует строки ряда (subgrid): название, иллюстрация, описание
+   и пример стоят на общих горизонталях во всех трёх ячейках, какой бы длины
+   ни были тексты */
+.case-inappstory .case-logics__cell {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  align-content: start;
+  border-top: 2px solid var(--ids__text);
+  border-left: 2px solid var(--ids__text);
+  padding: 0.65em 0.7em 0.85em;
+}
+
+.case-inappstory .case-logics__name {
+  margin: 0 0 0.55em;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.case-inappstory .case-logics__figure {
+  margin-bottom: 0.65em;
+}
+
+/* Канвас-иллюстрация логики (assets/illustrations/logics), формат 3:2 */
+.case-inappstory .case-logics__figure .illustration-container {
+  aspect-ratio: 3 / 2;
+}
+
+.case-inappstory .case-logics__text {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.75em;
+  line-height: 1.25;
+  color: color-mix(in srgb, var(--ids__text) 55%, transparent);
+}
+
+/* Пример под описанием — через пустую строку */
+.case-inappstory .case-logics__example {
+  margin-top: 1.25em;
+}
+
+/* Подпись «от руки»: то, чем логику заполнили для конкретной компании */
+.case-inappstory .case-logics__text--hand {
+  font-family: var(--hand);
+  font-size: 0.8em;
+  line-height: 1.15;
+  color: var(--ids__ink);
+}
+
+.case-inappstory .case-logics__cell.is-muted {
+  border-top-color: color-mix(in srgb, var(--ids__text) 28%, transparent);
+  border-left-color: color-mix(in srgb, var(--ids__text) 28%, transparent);
+}
+
+@media (width < 700px) {
+  .case-inappstory .case-logics__row {
+    grid-template-columns: 1fr;
+    row-gap: 1.1em;
+  }
+
+  /* В одну колонку общие горизонтали не нужны */
+  .case-inappstory .case-logics__cell {
+    display: block;
+  }
+
+  .case-inappstory .case-logics__cell {
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+
+  /* В одну колонку плитки уже ряда и идут лесенкой:
+     первая у левого края, вторая по центру, третья у правого */
+  .case-inappstory .case-logics__cell {
+    width: 60%;
+    justify-self: start;
+
+    &:nth-child(2) {
+      justify-self: center;
+    }
+
+    &:nth-child(3) {
+      justify-self: end;
+    }
+  }
+
+  .case-inappstory .case-logics__figure {
+    width: 90%;
+  }
+}
+
+/* Цепочка вопросов — блоккуот: кегль и интерлиньяж его, без псевдокурсива */
+.case-inappstory .case-conflict-shift p {
+  margin: 0;
+}
+
+.case-inappstory .case-conflict-shift__arrow {
+  margin: 0.2em 0;
+  font-size: 1em;
+  line-height: 1;
+  color: color-mix(in srgb, var(--ids__text) 55%, transparent);
+}
+
+/* Строка программы KSC под заголовком модуля: схема дворца + аннотация */
+.case-page .case-ksc-module {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1em;
+  background: color-mix(in srgb, var(--ids__surface) 30%, transparent);
+  padding: 0.85em 1em 0.35em;
+  margin: 0 0 1.15em;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  line-height: 1.35;
+}
+
+.case-page .case-ksc-module__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.case-page .case-ksc-module .dkcp-preview {
+  display: block;
+  flex: 0 0 auto;
+  margin-top: 0.15em;
+}
+
+.case-page .case-ksc-module .dkcp-preview-icon {
+  display: block;
+  width: 4.2em;
+  height: auto;
+}
+
+.case-page .case-ksc-module .ksc-program-row__products-detail {
+  display: block;
+}
+
+.case-page .case-ksc-module .ksc-program-row__products-detail-inner {
+  overflow: visible;
+  opacity: 1;
+}
+
+.case-page .case-ksc-module .ksc-program-row__products-detail-inner::before {
+  margin: 0.7em 0;
+}
+
+.case-page .case-ksc-module .ksc-program-row__products-detail-inner::after {
+  display: none;
+}
+
 .case-page figure {
   margin-top: calc(var(--ids__density) * 1.1em);
 }
@@ -326,6 +793,33 @@
 /* Цитата — просто крупная, без псевдокурсива; кегль — ступень p.loud */
 .case-page blockquote {
   font-size: 1.5em;
+}
+
+.case-page blockquote.case-quote-attribution {
+  position: relative;
+  padding-bottom: 2.2em;
+}
+
+.case-page .case-quote-attribution__author {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0;
+  font-size: 0.45em;
+  line-height: 1.2;
+  font-style: normal;
+  color: color-mix(in srgb, var(--ids__text) 70%, transparent);
+}
+
+.case-page .case-quote-attribution__photo {
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .case-page .case-ssp-cjm {
@@ -512,6 +1006,95 @@
 .ids__wrapper.case-page:not(.L) .case-video-featured--text {
   width: 100%;
   max-width: none;
+}
+
+/* Таблица мастер-нарратива: слева шаблон фразы, справа готовый текст.
+   Обычная promo-table (плашка, моно, тонкие линейки, см. dkcp-page.css);
+   шире текстовой колонки. Исключение одно — правая колонка: это сам
+   нарратив, он набран текстовым шрифтом и крупно */
+.ids__wrapper.case-page:not(.L) .promo-table-container.case-narrative-table {
+  width: 128%;
+  max-width: none;
+
+  @media (width < 768px) {
+    width: 100%;
+  }
+}
+
+.case-page .promo-table-container.case-narrative-table {
+  & .promo-table {
+    table-layout: fixed;
+  }
+
+  /* Паддинги в rem: в колонках разный кегль. Колонки выровнены по верху
+     прописных первой строки, а не по базовой линии: верхние паддинги
+     подобраны так, чтобы мелкий шаблон и крупный текст начинались на одной
+     высоте. Нижний паддинг больше у правой ячейки — она всегда выше левой */
+  & .promo-table > tbody > tr > td {
+    padding: 0.9rem 1rem 0.7rem 0;
+    vertical-align: top;
+  }
+
+  & .case-narrative-table__col-template {
+    width: 34%;
+  }
+
+  & .promo-table > tbody > tr > td.case-narrative-table__text {
+    padding-top: 0.8rem;
+    padding-bottom: 1.6rem;
+  }
+
+  & .case-narrative-table__text {
+    padding-right: 0;
+    font-family: var(--gothic);
+    /* 1.35 кегля основного текста (кегль плашки — 0.75em) */
+    font-size: 1.8em;
+    line-height: 1.2;
+  }
+
+  & .promo-table td p {
+    margin: 0;
+  }
+
+  & .case-narrative-table__text p + p {
+    margin-top: 0.6em;
+  }
+
+  & .case-narrative-table__text ul {
+    margin: 0.4em 0 0;
+    padding-left: 0;
+  }
+
+  & .case-narrative-table__text li + li {
+    margin-top: 0.4em;
+  }
+
+  /* Название аргумента — в ячейке шаблона, перед первым шаблоном группы */
+  & .promo-table td p.case-narrative-table__group {
+    margin-bottom: 0.5em;
+    font-weight: 700;
+  }
+
+  /* На мобиле колонки встают друг под друга: шаблон, под ним текст;
+     линейка — под парой */
+  @media (width < 768px) {
+    & .promo-table,
+    & .promo-table > tbody,
+    & .promo-table > tbody > tr,
+    & .promo-table > tbody > tr > td {
+      display: block;
+      width: 100%;
+    }
+
+    & .promo-table > tbody > tr > td.case-narrative-table__template {
+      padding-bottom: 0.2rem;
+      border-bottom: none;
+    }
+
+    & .promo-table > tbody > tr > td.case-narrative-table__text {
+      padding-top: 0;
+    }
+  }
 }
 
 /* Сноски чуть правее края текста/таблиц — небольшой зазор */
@@ -707,5 +1290,18 @@
   .promo-table thead th:last-child,
   .promo-table tbody td:last-child {
     padding-right: 0;
+  }
+}
+
+/* На кнопке КСЦ длинная подпись переносится после названия программы. */
+button.lets-talk-button.case-kids-cta.case-ksc-cta {
+  white-space: normal;
+  line-height: 1.05;
+}
+
+@media (width < 768px) {
+  button.lets-talk-button.case-kids-cta.case-ksc-cta {
+    font-size: 1.45em;
+    padding: 0.4em 0.6em;
   }
 }

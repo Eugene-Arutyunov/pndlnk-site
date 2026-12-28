@@ -1,5 +1,5 @@
 {% macro caseMeta(page, topSpace=true, h1Space='M', h1Class='') %}
-  {% set slug = page.url | projectSlugFromUrl %}
+  {% set slug = 'inappstory' if page.url == '/cases/in-app-story/' else (page.url | projectSlugFromUrl) %}
   {% set p = projects | projectBySlug(slug) %}
   {% if p %}
   {% if topSpace %}<div class="ids__space XL"></div>{% endif %}
